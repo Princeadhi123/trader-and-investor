@@ -1,0 +1,4 @@
+* text=auto
+# Trained models and data: byte for byte as they were made
+backend/engine/models/** -text
+backend/engine/models/** linguist-generated

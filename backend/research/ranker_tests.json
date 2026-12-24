@@ -1,0 +1,248 @@
+{
+ "tests": {
+  "accounts": {
+   "2012 to 2019": {
+    "months": 96,
+    "order": 0.013661758003849271,
+    "t_order": 1.2257452272592422,
+    "best": 0.032046593514814675,
+    "t_best": 0.15339145523969688
+   },
+   "2020 to now": {
+    "months": 83,
+    "order": 0.004397146776135287,
+    "t_order": 0.3967335607874823,
+    "best": 0.2895696419811739,
+    "t_best": 0.7023202374132224
+   }
+  },
+  "momentum": {
+   "2012 to 2019": {
+    "months": 96,
+    "order": -0.0009416000394553951,
+    "t_order": -0.04288900416966667,
+    "best": 0.006048595257325391,
+    "t_best": 0.022511807622641097
+   },
+   "2020 to now": {
+    "months": 83,
+    "order": 0.005899563652961024,
+    "t_order": 0.26404759537616407,
+    "best": 0.36403664139724473,
+    "t_best": 0.49092650380676534
+   }
+  },
+  "straight line": {
+   "2012 to 2019": {
+    "months": 96,
+    "order": 0.009405097505431876,
+    "t_order": 0.5844901276466613,
+    "best": 0.03794234583085646,
+    "t_best": 0.13852945040693618
+   },
+   "2020 to now": {
+    "months": 83,
+    "order": 0.0008100079654889252,
+    "t_order": 0.05291172074053691,
+    "best": -0.07453757407107113,
+    "t_best": -0.23636820201345415
+   }
+  },
+  "prices": {
+   "2012 to 2019": {
+    "months": 96,
+    "order": 0.01731575962179604,
+    "t_order": 1.4527529862036723,
+    "best": -0.16883717901467052,
+    "t_best": -0.7036893509978837
+   },
+   "2020 to now": {
+    "months": 83,
+    "order": 0.011113022043516753,
+    "t_order": 0.8617427222064981,
+    "best": 0.24849152376651143,
+    "t_best": 0.566159849500341
+   }
+  },
+  "texts": {
+   "2020 to now": {
+    "months": 83,
+    "order": 0.007772035827640675,
+    "t_order": 0.653939915947563,
+    "best": 0.42314549522208394,
+    "t_best": 0.9793136507883926
+   }
+  }
+ },
+ "chance": {
+  "groups": 5,
+  "size": 5,
+  "same": 0.8233888888888888,
+  "2012 to 2019": {
+   "order": [
+    0.012357435812755821,
+    0.014287810487296474
+   ],
+   "best": [
+    -0.08923541303558602,
+    0.02278972513792657
+   ]
+  },
+  "2020 to now": {
+   "order": [
+    0.003620806046148507,
+    0.004600011300469945
+   ],
+   "best": [
+    0.050040126509147555,
+    0.1944672732544148
+   ]
+  }
+ },
+ "importance": [
+  [
+   "Traded amount",
+   5.8
+  ],
+  [
+   "Free cash flow for the price",
+   4.4
+  ],
+  [
+   "Ups and downs, 1 year",
+   3.9
+  ],
+  [
+   "Return, 3 years before the last",
+   3.9
+  ],
+  [
+   "Company size",
+   3.9
+  ],
+  [
+   "Gross profit on assets",
+   3.8
+  ],
+  [
+   "Ups and downs of its own",
+   3.8
+  ],
+  [
+   "Jump on its last earnings report",
+   3.8
+  ],
+  [
+   "Sales growth",
+   3.8
+  ],
+  [
+   "New shares issued",
+   3.8
+  ],
+  [
+   "Profit for the price",
+   3.7
+  ],
+  [
+   "Sales for the price",
+   3.7
+  ],
+  [
+   "Debt",
+   3.6
+  ],
+  [
+   "Return, 12 months before the last",
+   3.5
+  ],
+  [
+   "Profit not backed by cash",
+   3.4
+  ],
+  [
+   "Moves with the market",
+   3.3
+  ],
+  [
+   "Margin improvement",
+   3.2
+  ],
+  [
+   "Profit margin",
+   3.1
+  ],
+  [
+   "Asset growth",
+   2.9
+  ],
+  [
+   "Book value for the price",
+   2.9
+  ],
+  [
+   "Profit growth",
+   2.7
+  ],
+  [
+   "Ups and downs, 3 months",
+   2.7
+  ],
+  [
+   "Profit on equity",
+   2.3
+  ],
+  [
+   "Return, 3 months",
+   2.0
+  ],
+  [
+   "Close to its 1-year high",
+   1.8
+  ],
+  [
+   "Return, 6 months before the last",
+   1.7
+  ],
+  [
+   "Above its 200-day average",
+   1.7
+  ],
+  [
+   "Traded more than usual",
+   1.6
+  ],
+  [
+   "Better than its industry",
+   1.6
+  ],
+  [
+   "Return, 1 week",
+   1.6
+  ],
+  [
+   "Industry, 6 months",
+   1.4
+  ],
+  [
+   "Return, 1 month",
+   1.3
+  ],
+  [
+   "Usual return in the coming month",
+   1.0
+  ],
+  [
+   "Industry, 1 month",
+   0.8
+  ],
+  [
+   "Days since its last earnings report",
+   0.8
+  ],
+  [
+   "Largest daily jump in a month",
+   0.7
+  ]
+ ]
+}

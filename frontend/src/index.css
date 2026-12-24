@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Text colors reach a contrast of 4.5 on page and card in both modes, the edge of fields and switches 3. --c1 to --c4 are the chart lines, checked for color blindness */
+  :root {
+    color-scheme: light;
+    --ink: 15 23 42; --ink-2: 71 85 105; --ink-3: 95 111 134;
+    --page: 244 246 250; --side: 255 255 255; --card: 255 255 255; --raised: 238 242 247;
+    --up: 4 120 87; --down: 200 30 30; --warn: 166 95 0; --accent: 29 111 209; --fill: 29 111 209; --edge: 0.5;
+    --c1: #2a78d6; --c2: #d95926; --c3: #008f73; --c4: #a344c0;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ink: 241 245 249; --ink-2: 163 176 194; --ink-3: 132 148 170;
+    --page: 7 9 15; --side: 12 16 24; --card: 17 24 39; --raised: 26 35 50;
+    --up: 52 211 153; --down: 248 113 113; --warn: 251 191 36; --accent: 90 167 247; --fill: 35 116 214; --edge: 0.36;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #c264d9;
+  }
+  body { @apply bg-page text-ink antialiased; font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  /* An iPhone zooms in on a field whose text is smaller than 16px */
+  @media (pointer: coarse) { input, select { font-size: 16px !important; } }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+}
+
+@layer components {
+  .card { @apply bg-card border border-line rounded-xl min-w-0; }
+  .num { font-variant-numeric: tabular-nums; }
+  .btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium border border-line text-ink-2 transition-colors hover:text-ink hover:bg-ink/5 disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-main { @apply btn bg-fill border-transparent text-white hover:bg-fill hover:text-white hover:brightness-90; }
+  .field { @apply bg-raised border border-edge rounded-lg px-3 py-2 text-[13px] text-ink w-full; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold border border-line bg-ink/5 text-ink-2 whitespace-nowrap; }
+
+  .table { @apply w-full text-[13px]; }
+  .table th { @apply text-left text-[11px] font-medium text-ink-3 px-3 py-2 border-b border-line whitespace-nowrap; }
+  .table td { @apply px-3 py-2.5 border-b border-ink/5; }
+  .table tr:last-child td { @apply border-b-0; }
+  .table.tight th, .table.tight td { @apply px-2.5; }
+  .table th:first-child, .table td:first-child { @apply pl-5; }
+  .table th:last-child, .table td:last-child { @apply pr-5; }
+  .table .right { @apply text-right num whitespace-nowrap; }
+}
