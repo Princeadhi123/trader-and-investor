@@ -49,7 +49,8 @@ fi
 
 echo "== Packages"
 apt-get update -q
-DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3-venv libgomp1 nginx fail2ban
+# SUSPEND: without it Ubuntu may restart services of other programs after an installation
+DEBIAN_FRONTEND=noninteractive NEEDRESTART_SUSPEND=1 apt-get install -y -q python3-venv libgomp1 nginx fail2ban
 
 echo "== Python libraries"
 cd "$folder/backend"
