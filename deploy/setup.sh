@@ -4,7 +4,8 @@
 #   sudo bash deploy/setup.sh https://203.0.113.10          a server of its own
 #   sudo bash deploy/setup.sh https://203.0.113.10:8443     next to another program that has port 443 already
 #
-# Ports 80 and the one above have to be open in the firewall. 80 is for the free certificate.
+# The port above has to be open in the firewall, and port 80 for the free certificate. If the server has a certificate for the
+# address already, from another program, that one is used and port 80 is left alone.
 set -euo pipefail
 
 address="${1:-}"
@@ -17,7 +18,8 @@ if [[ $EUID -ne 0 || -z "$user" || "$user" == root ]]; then
     echo "Run this with sudo, as the normal user the engine will belong to."; exit 1
 fi
 folder="$(cd "$(dirname "$0")/.." && pwd)"
-fill() { sed -e "s|@USER@|$user|g" -e "s|@FOLDER@|$folder|g" -e "s|@NAME@|$name|g" -e "s|@PORT@|$port|g" -e "s|@CERT@|/etc/letsencrypt/live/$name|g" -e "s|@ADDRESS@|$address|g" "$folder/deploy/$1"; }
+cert="/etc/letsencrypt/live/$name"
+fill() { sed -e "s|@USER@|$user|g" -e "s|@FOLDER@|$folder|g" -e "s|@NAME@|$name|g" -e "s|@PORT@|$port|g" -e "s|@CERT@|$cert|g" -e "s|@ADDRESS@|$address|g" "$folder/deploy/$1"; }
 
 echo "== What is here already"
 if ! python3 -c 'import sys; sys.exit(not (3, 11) <= sys.version_info[:2] <= (3, 13))'; then
@@ -27,7 +29,16 @@ free() {                                               # free PORT, or taken onl
     local by; by="$(ss -ltnpH "sport = :$1" | grep -v "\"$2\"" || true)"
     if [[ -n "$by" ]]; then echo "Port $1 is used by another program, so nothing was changed:"; echo "$by"; exit 1; fi
 }
-free 80 nginx
+certificate() {                                        # the folder of a valid certificate for this address, if there is one
+    local file kind=-checkhost; if [[ "$name" =~ ^[0-9.]+$ ]]; then kind=-checkip; fi
+    for file in /etc/letsencrypt/live/*/fullchain.pem; do
+        if [[ -f "$file" ]] && openssl x509 -in "$file" -noout -checkend 0 > /dev/null && openssl x509 -in "$file" -noout "$kind" "$name" | grep -q 'does match'; then
+            dirname "$file"; return
+        fi
+    done
+}
+found="$(certificate)"
+if [[ -n "$found" ]]; then cert="$found"; echo "Using the certificate in $cert"; else free 80 nginx; fi
 free "$port" nginx
 if ! systemctl is-active -q trader; then free 8010 none; fi
 others="$(grep -lE "^\s*listen\s+([^;]*:)?$port\b" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/* 2>/dev/null | grep -vE '/(trader|default)$' || true)"
@@ -64,19 +75,23 @@ shipped="$(dpkg-query -W -f='${Conffiles}' nginx-common | awk '$1 == "/etc/nginx
 if [[ -e /etc/nginx/sites-enabled/default && "$(md5sum < /etc/nginx/sites-enabled/default | cut -d' ' -f1)" == "$shipped" ]]; then
     rm /etc/nginx/sites-enabled/default                # Ubuntu's example page, but never a page of yours
 fi
-if ! grep -lE '^\s*listen\s+(\[::\]:)?80\b' /etc/nginx/sites-enabled/* 2>/dev/null | grep -qv '/trader-port80$'; then
+if [[ -z "$found" ]] && ! grep -lE '^\s*listen\s+(\[::\]:)?80\b' /etc/nginx/sites-enabled/* 2>/dev/null | grep -qv '/trader-port80$'; then
     fill nginx-port80.conf > /etc/nginx/sites-available/trader-port80
     ln -sf /etc/nginx/sites-available/trader-port80 /etc/nginx/sites-enabled/trader-port80
 fi
 nginx -t -q
 systemctl enable -q nginx
 systemctl reload-or-restart nginx
-if [[ ! -f "/etc/letsencrypt/live/$name/fullchain.pem" ]]; then
+if [[ -z "$found" ]]; then
     command -v certbot > /dev/null || snap install --classic certbot
     if [[ "$name" =~ ^[0-9.]+$ ]]; then what=(--preferred-profile shortlived --ip-address "$name"); else what=(-d "$name"); fi
     # It asks for your e-mail address and whether you accept the terms of Let's Encrypt
-    certbot certonly --webroot -w /var/www/letsencrypt "${what[@]}" --deploy-hook "/usr/bin/systemctl reload nginx"
+    certbot certonly --webroot -w /var/www/letsencrypt "${what[@]}" --cert-name "$name"
 fi
+# After every renewal, whoever asked for the certificate, the web server has to read the new one
+mkdir -p /etc/letsencrypt/renewal-hooks/deploy
+printf '#!/bin/sh\nexec /usr/bin/systemctl reload nginx\n' > /etc/letsencrypt/renewal-hooks/deploy/trader
+chmod 755 /etc/letsencrypt/renewal-hooks/deploy/trader
 
 echo "== Web server, login guard and engine"
 fill nginx.conf > /etc/nginx/sites-available/trader

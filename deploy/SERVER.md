@@ -121,7 +121,9 @@ A CSC project has a limited number of cores and addresses. If they are used up, 
 lsb_release -d; free -h; df -h /; sudo ss -ltnp
 ```
 
-- In step 2 only add the rule for port 8443 to that server's security group. Port 80 has to be open too.
+- In step 2 only add the rule for port 8443 to that server's security group.
+- Leave out `sudo apt upgrade`: it can restart what the other program uses.
 - In all other steps use that server's address, and your usual key for it. In step 3 and in the browser the address is `https://203.0.113.10:8443`.
-- `setup.sh` looks first whether a port is taken, and then stops without changing anything. It leaves the other program's files alone, and uses its certificate if there is one for the same address.
-- The engine runs as the same user as the other program. The service file keeps it from writing anywhere but into its own `data` folder.
+- `setup.sh` looks first whether a port is taken, and then stops without changing anything. It leaves the other program's files alone.
+- If the server has a certificate from Let's Encrypt for the same address, the engine uses it too, and port 80 stays with the other program. That also works if the other program runs in Docker, such as Research Radar.
+- The engine runs as the same user as the other program. The service file keeps it from writing anywhere but into its own `data` folder, and stops the engine first if the server runs out of memory.
