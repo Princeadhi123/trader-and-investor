@@ -99,3 +99,11 @@ backend/tests        python -m pytest   (needs requirements-dev.txt)
 frontend             the dashboard: npm install, npx vite build
 deploy               everything for a server
 ```
+
+## Credits and copyright
+
+- The day trader's tools in `backend/skill` come from the [day-trader skill](https://github.com/Princeadhi123/day-trader-skill) by Jake Schincariol, under the MIT license in that folder.
+- [backend/research/README.md](backend/research/README.md) names the sources of the data and the studies.
+- Built with the help of Claude Code.
+
+Everything else: © 2026 Princeadhi123, all rights reserved. You are welcome to read it. Please ask before you use or copy it.
