@@ -26,7 +26,10 @@ def _flag(name: str, default: bool) -> bool:
     return default if not value else value in ("1", "true", "yes", "on")
 
 
-HOST = os.getenv("HOST", "") or "127.0.0.1"
+# On a server: the address you type into the browser, https://name or https://name:port. A web server in front answers there and
+# passes everything on. Then nobody gets in without the password, and the engine itself listens to that web server only
+PUBLIC_ADDRESS = os.getenv("PUBLIC_ADDRESS", "").strip().lower().rstrip("/").removesuffix(":443")
+HOST = "127.0.0.1" if PUBLIC_ADDRESS else os.getenv("HOST", "") or "127.0.0.1"
 PORT = int(_number("PORT", 8010))
 DATABASE_PATH = Path(os.getenv("DATABASE_PATH", "") or "data/trading.db")
 if not DATABASE_PATH.is_absolute():

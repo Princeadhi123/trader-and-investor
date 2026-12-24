@@ -1,0 +1,48 @@
+# systemd service. deploy/setup.sh fills in USER and FOLDER and puts it into /etc/systemd/system
+[Unit]
+Description=Paper trading engine for stocks and funds
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=@USER@
+Group=@USER@
+WorkingDirectory=@FOLDER@/backend
+ExecStart=@FOLDER@/backend/venv/bin/python main.py
+# The daily note and the copies of the accounts go by the clock at home
+Environment=TZ=Europe/Helsinki PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+Restart=on-failure
+RestartSec=20
+TimeoutStopSec=60
+
+# If the program is ever broken into, these keep the intruder away from the rest of the server and from
+# the program itself. It can only write to data/, which holds the accounts and prices
+NoNewPrivileges=true
+CapabilityBoundingSet=
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@FOLDER@/backend/data
+InaccessiblePaths=-/home/@USER@/.ssh
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+MemoryDenyWriteExecute=true
+ProtectProc=invisible
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -2,8 +2,12 @@
 
     python main.py --open               also opens the dashboard in your browser
     python main.py --forget-password    for when you forgot it
+    python main.py --set-password       chooses one here, which a server needs
+    python main.py --pack FILE          puts your accounts into one file, to move to another computer
+    python main.py --unpack FILE        and takes them out there
 """
 import asyncio
+import getpass
 import json
 import logging
 import mimetypes
@@ -24,7 +28,7 @@ from fastapi.responses import JSONResponse, Response
 
 from api import auth
 from api.routes import router
-from engine import accounts, config
+from engine import accounts, config, move
 from engine.db import Database
 from engine.trading_engine import TradingEngine
 
@@ -164,15 +168,57 @@ def reserve(host: str, port: int) -> Optional[socket.socket]:
         return None
 
 
+def run_move(held, work, files: list[str]) -> int:
+    if not held:
+        print("Stop the engine first. Otherwise it goes on trading while its accounts are moved.")
+    elif len(files) != 1:
+        print("Say which file:  python main.py --pack accounts.zip")
+    else:
+        try:
+            print(work(Path(files[0])))
+            return 0
+        except (move.MoveError, OSError) as exc:
+            print(f"Nothing was changed. {exc}")
+    return 1
+
+
+def ask_password() -> str:
+    """Typed twice, and not shown. An error says what was wrong with it."""
+    first = getpass.getpass(f"New password, at least {accounts.min_length()} characters: ")
+    if getpass.getpass("The same again: ") != first:
+        raise accounts.LoginError("The two are not the same.")
+    return first
+
+
 def main() -> int:
+    if config.PUBLIC_ADDRESS and not auth.readable(config.PUBLIC_ADDRESS):
+        print("PUBLIC_ADDRESS in backend/.env has to look like https://203.0.113.10 or https://my-name.example:8443")
+        return 1
+    if "--set-password" in sys.argv:
+        database = Database()
+        try:
+            new = ask_password()
+            if accounts.min_length() <= len(new) <= accounts.MAX_LENGTH:            # the old one is only given up for a good one
+                accounts.forget_password(database)
+            accounts.Accounts(database).set_password(new)
+            print("The password is set. Everybody who was signed in has to sign in again.")
+            return 0
+        except (accounts.LoginError, EOFError, KeyboardInterrupt) as exc:
+            print(f"Nothing was changed. {exc}")
+            return 1
+        finally:
+            database.close()
     if "--forget-password" in sys.argv:
         database = Database()
         print("The password is gone. Open the dashboard to choose a new one." if accounts.forget_password(database) else "No password was set.")
         database.close()
         return 0
     host = {"0.0.0.0": "127.0.0.1", "::": "::1"}.get(config.HOST, config.HOST)
-    address = f"http://{f'[{host}]' if ':' in host else host}:{config.PORT}"
+    address = config.PUBLIC_ADDRESS or f"http://{f'[{host}]' if ':' in host else host}:{config.PORT}"
     held = lock(config.DATABASE_PATH.with_suffix(".lock"))      # two engines would trade the same accounts twice
+    for action, work in (("--pack", move.pack), ("--unpack", move.unpack)):
+        if action in sys.argv:
+            return run_move(held, work, sys.argv[sys.argv.index(action) + 1:])
     if not held:
         print(f"The engine is already running. The dashboard is at {address}")
         if "--open" in sys.argv:
@@ -191,6 +237,8 @@ def main() -> int:
         while not server.started:
             time.sleep(0.2)
         print(f"The dashboard is at {address}", flush=True)
+        if config.PUBLIC_ADDRESS and not app.state.accounts.has_password:
+            print("Nobody can sign in yet. Choose the password:  python main.py --set-password", flush=True)
         if "--open" in sys.argv:
             webbrowser.open(address)
     threading.Thread(target=announce, daemon=True).start()

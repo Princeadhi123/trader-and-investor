@@ -96,7 +96,7 @@ export const PARTS = {
   },
   web: {
     title: 'Dashboard|server', flat: 'Dashboard server', sub: 'password, if you set one', wide: [886, 166, 160, 464], tall: [12, 868, 336, 56],
-    text: 'Sends the dashboard to your browser and passes on what you change. It answers this computer only, refuses requests that other websites start, and asks for your password if you chose one.',
+    text: 'Sends the dashboard to your browser and passes on what you change. It answers this computer only, or on a server everybody who has your password. It refuses requests that other websites start, and asks for your password if you chose one.',
     tech: 'FastAPI, accounts.py, auth.py',
   },
 }

@@ -28,7 +28,7 @@ def client(db, monkeypatch):
 
 
 def test_the_first_visit_asks_and_not_now_is_respected(client):
-    assert client.get("/api/session").json() == {"password_set": False, "first_visit": True, "signed_in": True}
+    assert client.get("/api/session").json() == {"password_set": False, "first_visit": True, "signed_in": True, "on_server": False, "min_length": 8}
     client.post("/api/session/skip")
     assert client.get("/api/session").json()["first_visit"] is False and client.get("/api/events").status_code == 200
 
@@ -42,7 +42,7 @@ def test_with_a_password_everything_is_closed_until_you_sign_in(client):
     with pytest.raises(WebSocketDisconnect) as refused, client.websocket_connect(LIVE) as socket:
         socket.receive_json()
     assert refused.value.code == 1008
-    assert client.post("/api/session", json={"password": "wrong"}).status_code == 400
+    assert client.post("/api/session", json={"password": "wrong"}).status_code == 401      # deploy/fail2ban-filter.conf looks for it
     assert client.post("/api/session", json={"password": SECRET}).status_code == 200
     assert client.get("/api/events").status_code == 200
     with client.websocket_connect(LIVE) as socket:
@@ -119,7 +119,7 @@ def test_guessing_is_slowed_down(client, monkeypatch):
     client.put("/api/session/password", json={"password": SECRET})
     client.cookies.clear()
     answers = [client.post("/api/session", json={"password": f"guess {i}"}).status_code for i in range(accounts.TRIES + 1)]
-    assert answers == [400] * accounts.TRIES + [429]
+    assert answers == [401] * accounts.TRIES + [429]
     assert client.post("/api/session", json={"password": SECRET}).status_code == 429        # the right one has to wait too
 
 

@@ -2,7 +2,7 @@
 
 Without a password only this computer can open the dashboard. With one, every request needs a session. The password
 is stored as a scrypt hash, and sessions as hashes too, so the database never contains anything that opens the door.
-Forgotten?  python main.py --forget-password   on this computer removes it.
+Forgotten?  python main.py --forget-password   on this computer removes it. On a server --set-password chooses a new one.
 """
 import hashlib
 import hmac
@@ -11,10 +11,11 @@ import threading
 import time
 from typing import Optional
 
+from engine import config
 from engine.db import Database
 
 KEY = "login"
-MIN_LENGTH, MAX_LENGTH = 8, 200
+MIN_LENGTH, MIN_ON_SERVER, MAX_LENGTH = 8, 12, 200
 SESSION_DAYS = 30
 MAX_SESSIONS = 20
 TRIES, TRIES_SECONDS = 5, 15 * 60                  # wrong passwords before the next one has to wait
@@ -29,6 +30,10 @@ class TooManyTries(LoginError):
     pass
 
 
+def min_length() -> int:
+    return MIN_ON_SERVER if config.PUBLIC_ADDRESS else MIN_LENGTH
+
+
 def _hash(password: str, salt: bytes) -> bytes:
     return hashlib.scrypt(password.encode(), salt=salt, dklen=32, **SCRYPT)
 
@@ -41,7 +46,7 @@ class Accounts:
     def __init__(self, db: Database):
         self.db = db
         self._lock = threading.Lock()              # one check at a time: also slows down guessing
-        self._failed: list[float] = []
+        self._failed: dict[str, list[float]] = {}  # visitor -> when it typed a wrong password
 
     def _state(self) -> dict:
         return self.db.get(KEY) or {}
@@ -56,25 +61,27 @@ class Accounts:
         return bool(self._state())
 
     # ── Password ─────────────────────────────────────────────────────────────
-    def _check(self, password: str) -> None:
+    def _check(self, password: str, visitor: str = "") -> None:
         now, state = time.monotonic(), self._state()
-        self._failed = [t for t in self._failed if now - t < TRIES_SECONDS]
-        if len(self._failed) >= TRIES:
-            wait = int((TRIES_SECONDS - (now - self._failed[0])) // 60) + 1
+        recent = {v: [t for t in times if now - t < TRIES_SECONDS] for v, times in self._failed.items()}
+        self._failed = {v: times for v, times in recent.items() if times}
+        failed = self._failed.get(visitor, [])
+        if len(failed) >= TRIES:
+            wait = int((TRIES_SECONDS - (now - failed[0])) // 60) + 1
             raise TooManyTries(f"Too many wrong passwords. Try again in {wait} minutes.")
         known = _hash(password[:MAX_LENGTH], bytes.fromhex(state["salt"]))
         if not hmac.compare_digest(known, bytes.fromhex(state["hash"])):
-            self._failed.append(now)
+            self._failed[visitor] = [*failed, now]
             raise LoginError("That password is not right.")
-        self._failed = []
+        self._failed.pop(visitor, None)
 
-    def set_password(self, new: str, current: str = "") -> str:
+    def set_password(self, new: str, current: str = "", visitor: str = "") -> str:
         """Choose or change the password. All other devices are signed out. Returns a new session."""
         with self._lock:
             if self.has_password:
-                self._check(current)
-            if not MIN_LENGTH <= len(new) <= MAX_LENGTH:
-                raise LoginError(f"Use at least {MIN_LENGTH} characters.")
+                self._check(current, visitor)
+            if not min_length() <= len(new) <= MAX_LENGTH:
+                raise LoginError(f"Use at least {min_length()} characters.")
             salt = secrets.token_bytes(16)
             self.db.set(KEY, {"salt": salt.hex(), "hash": _hash(new, salt).hex(), "sessions": {}})
             return self._open_session()
@@ -99,11 +106,11 @@ class Accounts:
         self.db.set(KEY, state)
         return token
 
-    def sign_in(self, password: str) -> str:
+    def sign_in(self, password: str, visitor: str = "") -> str:
         with self._lock:
             if not self.has_password:
-                raise LoginError("No password has been chosen yet.")
-            self._check(password)
+                raise LoginError("No password has been chosen yet." + (" Run  python main.py --set-password  on the server." if config.PUBLIC_ADDRESS else ""))
+            self._check(password, visitor)
             return self._open_session()
 
     def sign_out(self, token: Optional[str]) -> None:

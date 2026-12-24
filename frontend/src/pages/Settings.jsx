@@ -22,10 +22,10 @@ function Password() {
       <form onSubmit={save} className="grid sm:grid-cols-2 gap-3 max-w-xl">
         <Username />
         {set && <PasswordField label="Current password" value={form.current} onChange={v => setForm({ ...form, current: v })} />}
-        <PasswordField label="New password, at least 8 characters" value={form.fresh} onChange={v => setForm({ ...form, fresh: v })} fresh />
+        <PasswordField label={`New password, at least ${data.min_length} characters`} value={form.fresh} onChange={v => setForm({ ...form, fresh: v })} fresh />
         <div className="sm:col-span-2 flex flex-wrap items-center gap-3">
-          <button className="btn-main" disabled={form.fresh.length < 8 || (set && !form.current)}>{set ? 'Change password' : 'Set password'}</button>
-          {set && <button type="button" className="btn" disabled={!form.current} title="Type your current password first"
+          <button className="btn-main" disabled={form.fresh.length < data.min_length || (set && !form.current)}>{set ? 'Change password' : 'Set password'}</button>
+          {set && !data.on_server && <button type="button" className="btn" disabled={!form.current} title="Type your current password first"
             onClick={() => act(() => send('POST', '/session/remove', { current: form.current }), 'Removed.')}>Remove password</button>}
           {message && <span role="status" className={`text-[13px] ${message.bad ? 'text-down' : 'text-ink-2'}`}>{message.text}</span>}
         </div>

@@ -123,6 +123,6 @@ export default function App() {
     </div>
   )
   if (session.first_visit) return <Welcome onDone={check} />
-  if (!session.signed_in) return <Login onDone={check} />
+  if (!session.signed_in) return <Login onDone={check} onServer={session.on_server} />
   return <Dashboards onSignOut={session.password_set ? () => send('DELETE', '/session').finally(check) : null} />
 }

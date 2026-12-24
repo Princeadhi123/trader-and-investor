@@ -19,6 +19,10 @@ Only one engine can run at a time, because two would trade the same accounts twi
 
 The first visit offers to set a password. You can skip that, and set, change or remove it under *Settings* later. It is stored on this computer only, as a hash. If you forget it, stop the engine and run `python main.py --forget-password` in the `backend` folder. The light and dark switch is on the sign-in page, in the menu and in *Settings*.
 
+## Run it on a server
+
+It can also run on an Ubuntu server, such as CSC's cPouta, and be opened from anywhere over HTTPS with your password. [deploy/SERVER.md](deploy/SERVER.md) has the steps, including how your accounts move there.
+
 ## Three separate accounts
 
 | Account | Starts with | What it does |
@@ -93,4 +97,5 @@ backend/skill        the day-trader skill's own tools, unchanged
 backend/research     training of the models, and every test: python -m research.arena, python -m research.evaluate
 backend/tests        python -m pytest   (needs requirements-dev.txt)
 frontend             the dashboard: npm install, npx vite build
+deploy               everything for a server
 ```
