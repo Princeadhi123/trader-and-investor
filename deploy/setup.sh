@@ -106,13 +106,12 @@ systemctl enable -q fail2ban
 systemctl restart fail2ban
 fill trader.service > /etc/systemd/system/trader.service
 systemctl daemon-reload
-systemctl enable -q trader
 if systemctl is-active -q trader; then systemctl restart trader; fi
 
 echo
 echo "Ready. What is left, in $folder/backend:"
-echo "  1. your keys:      nano .env"
+echo "  1. your keys:      deploy/keys.ps1 on your own computer, or: nano .env"
 echo "  2. your accounts:  venv/bin/python main.py --unpack ~/accounts.zip"
 echo "  3. a password:     venv/bin/python main.py --set-password"
-echo "  4. start it:       sudo systemctl restart trader"
+echo "  4. start it:       sudo systemctl enable --now trader"
 echo "Then open $address"

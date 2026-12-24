@@ -63,15 +63,13 @@ It installs a web server with a free certificate, blocks people who guess passwo
 
 ## 4. Your keys
 
-On the server:
+On your computer. It sends the Snowflake and Alpaca keys and your own settings from `backend\.env` straight to the server, and shows only their names:
 
-```bash
-nano ~/stock-trader-and-investor/backend/.env
+```powershell
+powershell -ExecutionPolicy Bypass -File deploy\keys.ps1 ubuntu@203.0.113.10 -Key "$HOME\.ssh\trader"
 ```
 
-Type in `ALPACA_KEY_ID` and `ALPACA_SECRET_KEY`. For Snowflake, leave `SNOWFLAKE_ENV_FILE` empty and add two lines, `SNOWFLAKE_ACCOUNT_HOST=` and `SNOWFLAKE_PAT=`, with the values from your file at home. Only your user can read this file. If your Snowflake token is limited to certain addresses, allow the server's address there.
-
-Also copy the lines you changed at home, such as `CORE_NASDAQ`. Leave `PUBLIC_ADDRESS` as it is.
+Only your user on the server can read them, in `backend/.env`. If your Snowflake token is limited to certain addresses, allow the server's address there.
 
 ## 5. Your accounts
 
@@ -100,8 +98,10 @@ venv/bin/python main.py --set-password
 ```
 
 ```bash
-sudo systemctl restart trader
+sudo systemctl enable --now trader
 ```
+
+In this order: `--unpack` replaces everything there, also a password.
 
 Open `https://203.0.113.10` and sign in. All positions, trades and prices are there. If something is wrong, the engine at home still has everything as it was.
 
