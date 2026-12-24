@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trader &amp; Investor: results</title>
+<meta name="description" content="Paper trading of US stocks, euro funds and commodities. Three kinds of trading AI, each tested next to the same trade without AI and next to buying and waiting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231240e0'/%3E%3Cpath d='M6 21l7-7 5 5 8-9M20 10h6v6' fill='none' stroke='white' stroke-width='2.6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#191919,#efefef);--soft:light-dark(#5c5c5c,#a6a6a6);
+--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#dfe3ee,#29314a);--strip:light-dark(#1240e0,#16309a);--accent:light-dark(#1240e0,#8fa8ff);
+--blue:light-dark(#257de0,#338ced);--orange:light-dark(#f47230,#e76624);--teal:light-dark(#00a884,#00a888);--pink:light-dark(#b0287a,#d6409f);--gray:light-dark(#858585,#929292);
+--arch-ink:var(--ink);--arch-soft:var(--soft);--arch-box:var(--bg);--arch-zone:light-dark(#f6f8fd,#0e1322);--arch-group:var(--zone);--arch-line:light-dark(#c3cbdd,#37415f);--arch-flow:var(--accent);--arch-badge:light-dark(#1240e0,#3355d1);--arch-onbadge:#fff;--arch-pick:light-dark(#dfe7ff,#1c2747)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:28px;margin-bottom:20px}h3{font-size:19px;margin-bottom:8px}
+p{margin:0;max-width:70ch}a{color:var(--accent)}
+.strip{background:var(--strip);color:#fff}.strip p{margin-top:12px;font-size:17px}.strip a{color:#fff}.strip nav a{white-space:nowrap}.strip nav{margin-top:14px;font-size:16px}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.go a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #fff9;font-weight:600;text-decoration:none}.go a:first-child{background:#fff;color:#1240e0;border-color:#fff}
+.controls{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:end;margin-bottom:18px}
+fieldset{border:0;padding:0;margin:0}legend,.lab{font-size:13px;color:var(--soft);padding:0;margin-bottom:5px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--zone);padding:3px;border-radius:8px}
+.seg label{position:relative;cursor:pointer}.seg input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;width:100%;height:100%}
+.seg span{display:flex;align-items:center;min-height:38px;padding:0 14px;border-radius:6px;font-size:15px;font-weight:500;white-space:nowrap}
+.seg input:checked+span{background:var(--strip);color:#fff}.seg input:focus-visible+span,button:focus-visible,.go a:focus-visible,#chart:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.go a:focus-visible{outline-color:#fff}
+#amount{font:inherit;width:130px;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.plot{position:relative}#chart{display:block;width:100%;height:clamp(300px,48vh,460px);touch-action:pan-y;border-radius:4px}
+#chart text{font:13px Inter,system-ui,sans-serif;fill:var(--soft)}#chart .name{fill:var(--ink);font-weight:500}
+#tip{position:absolute;top:8px;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;box-shadow:0 6px 20px #0002;white-space:nowrap}
+#tip[hidden]{display:none}#tip div{display:flex;align-items:center;gap:8px}#tip i,td i{width:16px;height:3px;border-radius:2px;flex:none;display:inline-block}#tip b{margin-left:auto;padding-left:14px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-top:20px}table{border-collapse:collapse;width:100%}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}th{font-size:13px;font-weight:500;color:var(--soft)}
+th:first-child,td:first-child{text-align:left}td label{display:flex;align-items:center;gap:10px;min-height:28px;cursor:pointer}td input{width:18px;height:18px;accent-color:var(--strip);flex:none;margin:0}
+tr.off td:not(:first-child){color:var(--soft)}.note{font-size:14px;color:var(--soft);margin-top:14px}
+.zone{background:var(--zone)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 36px}.grid p{font-size:15.5px}
+section{scroll-margin-top:8px}section>.in>h2+p{color:var(--soft)}
+.long td:not(:first-child){white-space:nowrap;font-weight:500}.long small{display:block;font-size:12.5px;font-weight:400;color:var(--soft)}.long td:first-child{font-weight:600}.long td:first-child small{max-width:52ch;line-height:1.45;margin-top:2px}.long tr.me td:first-child{color:var(--accent)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px 56px;margin-top:32px}
+ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
+@media(max-width:600px){.long thead{display:none}.long,.long tbody{display:block}.long tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}.long td{padding:0!important;border:0;text-align:left}.long td:not(:first-child){white-space:normal}.long td:first-child{grid-column:1/-1;font-size:15px}.long td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:400;color:var(--soft)}th,td{padding:9px 5px;font-size:13.5px}td label{gap:7px}.wide{display:none}td i{width:10px}.seg span{padding:0 11px}}
+</style>
+</head>
+<body>
+<header class="strip band"><div class="in">
+<h1>Three kinds of trading AI, and none has proven better than a simple rule</h1>
+<p>Trader &amp; Investor trades US stocks, euro funds and commodities with paper money. Each AI method runs next to the same trade without AI and next to buying and waiting. Every result on this page is a backtest after trading costs.</p>
+<div class="go"><a href="https://195.148.75.113:8443/">Open the live dashboard</a><a href="https://github.com/Princeadhi123/trader-and-investor">Code on GitHub</a></div>
+<nav aria-label="On this page"><a href="#live">What runs now</a> · <a href="#architecture">How it works</a> · <a href="#strategies">Strategies</a> · <a href="#ai">Does the AI help?</a> · <a href="#investor">Investor account</a> · <a href="#trader">Trader account</a> · <a href="#day">Day trading</a> · <a href="#dropped">Tried and dropped</a></nav>
+</div></header>
+
+<main>
+<section class="band" aria-label="Results explorer"><div class="in">
+<div class="controls">
+<fieldset><legend>What to look at</legend><div class="seg" id="market"></div></fieldset>
+<fieldset><legend>Period</legend><div class="seg" id="period"></div></fieldset>
+<fieldset><legend>Show</legend><div class="seg" id="view"></div></fieldset>
+<fieldset><legend>Trading costs</legend><div class="seg" id="cost"></div></fieldset>
+<div><label class="lab" for="amount">Starting amount (€)</label><input id="amount" type="number" inputmode="numeric" min="1" max="100000000" value="10000"></div>
+</div>
+<div class="plot"><svg id="chart" tabindex="0" role="img" aria-label="Line chart of the selected strategies. Use the left and right arrow keys to read values."></svg><div id="tip" hidden></div></div>
+<div class="scroll"><table><thead><tr><th>Strategy</th><th>Return</th><th class="wide">A year</th><th class="wide">Ends with</th><th>Worst drop</th><th>Sharpe</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="note" id="note"></p>
+</div></section>
+
+<section class="band zone" id="live"><div class="in"><h2>What runs now</h2><div class="grid">
+<div><h3>Paper money at real prices</h3><p>No broker is connected and the program cannot place a real order. The accounts opened on 23 and 24 December 2026, so they are far too young to judge.</p></div>
+<div><h3>Investor, €10,000</h3><p>Half of the money follows Core Trend: Nasdaq 100 (XNAS) and semiconductors (SMH). The other half follows Global Momentum: the five strongest of 18 euro funds.</p></div>
+<div><h3>Trader, $10,000</h3><p>AI Suppliers holds the large US companies that sell into AI data centers. Snowflake finds them in the companies’ own earnings reports.</p></div>
+<div><h3>AI arena, ten accounts</h3><p>€10,000 each. Three AI methods in three markets, next to the same trade without AI and next to buying and waiting.</p></div>
+<div><h3>Day trader, only practice</h3><p>$10,000. At most three trades a day, all closed before the market closes. Its rule lost money in tests, so it does not count towards the total.</p></div>
+<div><h3>It costs little to run</h3><p>The prices from Yahoo Finance and Alpaca are free. The AI on Snowflake costs a few dollars a month, and more while the day trader checks the news. The server is extra.</p></div>
+</div></div></section>
+
+<section class="band" id="architecture"><div class="in"><h2>How it works</h2>
+<div id="arch"><img src="architecture-light.svg" alt="How the program works, from prices and company reports to paper trades" style="width:100%"></div>
+</div></section>
+
+<section class="band zone" id="strategies"><div class="in"><h2>What each strategy does</h2><div class="grid">
+<div><h3>Core Trend</h3><p>Holds XNAS and SMH, each only while it is above its 200-day average. A band of 3% keeps it from jumping in and out.</p></div>
+<div><h3>Global Momentum</h3><p>Holds the five strongest of 18 euro funds: stocks from several regions, gold, silver, copper, oil and bonds.</p></div>
+<div><h3>AI Suppliers (AI)</h3><p>A text encoder makes a shortlist from thousands of earnings reports, and an LLM confirms what each company sells. All confirmed companies are held.</p></div>
+<div><h3>AI Stock Ranker (AI)</h3><p>Decision trees rank all S&amp;P 500 companies by 36 figures, such as price moves and accounts. It holds the 20 best and decides once a month.</p></div>
+<div><h3>LLM Analyst (AI)</h3><p>Mistral Large 3 and Qwen3-Next 80B read a file on each of 150 large companies once a month and score it. The 20 best scores are held.</p></div>
+<div><h3>Trend Encoder (AI)</h3><p>A small Transformer, trained on 74 markets, decides once a week how much of each fund or commodity to hold.</p></div>
+<div><h3>Stock Momentum and Trend Rule</h3><p>The same trades without AI. They are the measuring sticks: an AI method is only worth it if it beats its twin.</p></div>
+</div></div></section>
+
+<section class="band" id="ai"><div class="in"><h2>Does the AI help?</h2>
+<p>Not by the evidence so far. The table shows growth a year for each AI method and its twin without AI. A t-value under 2 means that the difference can easily be chance.</p>
+<div class="scroll"><table class="long" id="t-duels"></table></div>
+<ul style="margin-top:22px">
+<li><b>Since 2020, both methods that can be tested that far back did worse</b> than their twins. For commodities the gap is unlikely to be chance.</li>
+<li><b>The Trend Encoder was careful at the wrong time.</b> It had much less invested than the rule, above all in 2021, when the rule made 26% in both markets.</li>
+<li><b>The LLM Analyst was ahead in 2026,</b> the only year it can be tested on. The LLMs may remember older years. One year is far too short for proof.</li>
+<li><b>Buying and waiting is hard to beat.</b> Since 2020, holding all 18 funds made more than both the AI and the rule, with a larger drop on the way.</li>
+</ul></div></section>
+
+<section class="band zone" id="investor"><div class="in"><h2>The investor account gave up profit for smaller drops</h2>
+<p>Holding XNAS and SMH the whole time made the most money since 2016. The investor account made less, but its largest drop was about half as deep.</p>
+<div class="scroll"><table class="long" id="t-investor"></table></div>
+<p class="note">Growth a year in euros, after costs. Core Trend was chosen on 2007 to 2015 only, and the years after that confirmed it.</p>
+<div class="pair"><div><h3>Which trend rule?</h3><table class="long" id="t-rule"></table><p class="note">The rule of the <a href="https://github.com/Princeadhi123/Crypto-trading-bot">crypto trading bot</a> was tried first. It leaves stock funds too often and buys them back higher.</p></div>
+<div><h3>How many funds?</h3><table class="long" id="t-top"></table><p class="note">Neighbouring settings give similar results, so five is not a lucky number.</p></div></div>
+</div></section>
+
+<section class="band" id="trader"><div class="in"><h2>AI Suppliers did as well as the AI theme itself</h2>
+<p>It grew about as fast as simply holding XNAS and SMH, and much faster than the average stock. So most of its profit came from the theme and not from clever picking.</p>
+<div class="scroll"><table class="long" id="t-trader"></table></div>
+<ul style="margin-top:22px">
+<li><b>This is not a fair test.</b> About 20 versions were compared, and the strategy was chosen after seeing all of these years. The live paper account is its first real test.</li>
+<li><b>The theme was written down in 2026,</b> when everybody knew that AI infrastructure had won. The LLM may know that too.</li>
+<li><b>Fewer companies often made more,</b> but fell by almost half on the way. That is why all confirmed companies are held.</li>
+</ul></div></section>
+
+<section class="band zone" id="day"><div class="in"><h2>Day trading lost money in every version</h2>
+<p>The rule buys stocks that break out of their first 15 minutes and sells them the same day. It was tested on 43 days, all for which free 5-minute prices exist. The result is counted in risks: −0.1 means that a trade risking $50 lost $5 on average.</p>
+<div class="scroll"><table class="long" id="t-day"></table></div>
+<p class="note">All eight versions lost money even without costs. Published studies found gains with this rule until 2023, and two months are a short test. The tools come from the <a href="https://github.com/Jakeschincariol/day-trader-skill">day-trader skill</a> by Jake Schincariol.</p>
+</div></section>
+
+<section class="band" id="dropped"><div class="in"><h2>Tried and dropped</h2><div class="grid">
+<div><h3>LLMs that vote every week</h3><p>Three models voted on every position of Global Momentum in 572 weeks. The result was slightly worse than the plain rule. The votes are still collected and shown, but not traded.</p></div>
+<div><h3>Reading the news to predict prices</h3><p>4,371 earnings releases were tested for the 20 trading days after each one. Neither the encoder, the first jump of the price nor the LLM’s score predicted what came next.</p></div>
+<div><h3>Chart patterns</h3><p>Breakouts, bull flags, oversold bounces and six more, on 150 stocks. None had an advantage that held in both periods.</p></div>
+<div><h3>Many small breakout rules</h3><p>The Donchian Ensemble, which works for the crypto bot, made only 3% a year on these funds from 2016 to 2026.</p></div>
+<div><h3>AI agents that trade on their own</h3><p>Most of them lost money in public contests, so none was built.</p></div>
+<div><h3>Ready-made forecasting models</h3><p>One of them, Kronos, brought no gain in the crypto bot’s test, so none was built in here.</p></div>
+</div></div></section>
+
+<section class="band zone"><div class="in"><h2>Read this before trusting the numbers</h2><ul>
+<li>These are backtests, not real trades. Past results do not predict future profit.</li>
+<li>Many rules were compared here, and the best of many always looks a little too good. Expect less than these tables show.</li>
+<li>Many companies that went bankrupt or were taken over have no free prices: 26% of the S&amp;P 500’s members of 2012 and 9% of those of 2020 are missing. That flatters every method that picks stocks.</li>
+<li>Costs follow the price list of Interactive Brokers, plus slippage: 0.05% for euro funds, 0.15% for commodity notes that trade little and 0.03% for large US stocks.</li>
+<li>Before a euro fund existed, its US twin in euros stands in for it. Taxes are left out.</li>
+<li>European prices arrive 15 to 20 minutes late, because the exchanges sell their live prices.</li>
+</ul><p style="margin-top:22px"><a href="https://195.148.75.113:8443/">Live dashboard</a> · <a href="https://github.com/Princeadhi123/trader-and-investor">Code and setup on GitHub</a> · <a href="https://github.com/Princeadhi123/trader-and-investor/blob/main/backend/research/README.md">All tests and their limits</a> · <a href="https://princeadhi123.github.io/Crypto-trading-bot/">The crypto trading bot</a></p>
+<p class="note">For information only. This is not investment advice.</p></div></section>
+</main>
+
+<script type="module">import{mount}from"./architecture.js";mount(document.getElementById("arch"))</script>
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const MARKETS=[['investor','Investor'],['trader','Trader'],['stocks','AI: US stocks'],['funds','AI: world funds'],['commodities','AI: commodities']];
+// line -> name, colour
+const S={investor:['Investor account','ink'],core_trend:['Core Trend','blue'],global_momentum:['Global Momentum','orange'],hold_core:['Hold XNAS + SMH','teal'],sp500:['Hold S&P 500','gray'],
+  stock_ranker:['AI Stock Ranker (AI)','blue'],llm_analyst:['LLM Analyst (AI)','pink'],ai_suppliers:['AI Suppliers (AI)','ink'],stock_momentum:['Stock Momentum, no AI','orange'],hold_sp500:['Hold S&P 500','gray'],
+  trend_encoder:['Trend Encoder (AI)','blue'],trend_rule:['Trend Rule, no AI','orange'],hold_funds:['Hold all 18 funds','gray'],
+  trend_encoder_commodities:['Trend Encoder (AI)','blue'],trend_rule_commodities:['Trend Rule, no AI','orange'],hold_commodities:['Hold all 14','gray']};
+const NOTES={investor:'The investor account is half Core Trend and half Global Momentum.',trader:'AI Suppliers was chosen after seeing all of these years, so this is not a fair test.',
+  stocks:'20 stocks at a time from the S&P 500, chosen once a month. The LLM Analyst is only shown for 2026, because its models may remember older years. AI Suppliers holds all the companies it finds and was chosen after seeing these years.',
+  funds:'18 euro funds on stocks, bonds and commodities, decided once a week.',commodities:'14 commodity notes in euros, decided once a week.'};
+const off=new Set(),st={market:'investor',period:null,view:'value',cost:'1',amount:10000};
+const opts={market:MARKETS,view:[['value','Account value'],['drop','Drop from peak']],cost:[['1','Normal'],['2','Double']]};
+const pct=(v,d=1)=>(v<0?'−':v>0?'+':'')+Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+'%',eur=v=>'€'+Math.round(v).toLocaleString('en-US');
+const day=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const color=k=>`var(--${S[k][1]})`;
+let now=null,geo=null;
+
+function slice(){
+  const run=RESULTS.runs[st.market][st.period][st.cost],out={dates:run.dates,t:run.dates.map(d=>Date.parse(d)),s:{}};
+  for(const k in run.lines){const v=run.lines[k].map(x=>x/1e4),[ret,year,worst,sharpe]=run.figures[k];let peak=0;
+    out.s[k]={v,drop:v.map(x=>{peak=Math.max(peak,x);return(x/peak-1)*100}),ret,year,worst,sharpe}}
+  return out}
+const el=(n,at,txt)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;return e};
+const val=(k,i)=>st.view==='value'?now.s[k].v[i]*st.amount:now.s[k].drop[i];
+const fmt=v=>st.view==='value'?eur(v):pct(v);
+const compact=v=>st.view==='drop'?(v?'−'+Math.abs(v):0)+'%':v>=1e6?'€'+ +(v/1e6).toFixed(2)+'M':v>=1e4?'€'+ +(v/1e3).toFixed(1)+'K':'€'+ +v.toFixed(2);
+const nice=x=>{const p=10**Math.floor(Math.log10(x));return[1,2,2.5,5,10].find(m=>m*p>=x)*p};
+
+function draw(){
+  const svg=$('chart'),W=svg.clientWidth,H=svg.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.replaceChildren();
+  const keys=Object.keys(now.s).filter(k=>!off.has(k)),named=W>720,L=58,R=named?200:12,T=12,B=28,n=now.dates.length;
+  let lo=1/0,hi=-1/0;for(const k of keys)for(let i=0;i<n;i++){const v=val(k,i);lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  if(!keys.length){svg.append(el('text',{x:W/2,y:H/2,'text-anchor':'middle'},'Tick a strategy below to show it'));geo=null;return}
+  if(st.view==='drop')hi=0;const step=nice((hi-lo||1)/5);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi===lo)hi+=step;
+  const t0=now.t[0],t1=now.t[n-1],at=t=>L+(W-L-R)*(t-t0)/(t1-t0),x=i=>at(now.t[i]),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);
+  for(let v=lo;v<=hi+step/2;v+=step)svg.append(el('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),el('text',{x:L-8,y:y(v)+4,'text-anchor':'end'},compact(Math.round(v*1e6)/1e6)));
+  const from=new Date(t0),months=(t1-t0)/2.63e9,each=[1,2,3,6,12,24,48].find(m=>months/m*66<W-L-R)||48;
+  for(let m=from.getUTCFullYear()*12+from.getUTCMonth()+1;Date.UTC(Math.floor(m/12),m%12)<=t1;m++){if(each>12?m%12||Math.floor(m/12)%(each/12):m%each)continue;
+    const t=Date.UTC(Math.floor(m/12),m%12),p=at(t);if(p<W-R-16&&p>L+14)svg.append(el('text',{x:p,y:H-8,'text-anchor':'middle'},each>=12?Math.floor(m/12):new Date(t).toLocaleDateString('en-GB',{month:'short',year:'2-digit',timeZone:'UTC'})))}
+  if(st.view==='value'&&st.amount>=lo&&st.amount<=hi)svg.append(el('line',{x1:L,x2:W-R,y1:y(st.amount),y2:y(st.amount),stroke:'var(--soft)','stroke-width':1.5,'stroke-dasharray':'6 4'}));
+  for(const k of[...keys].reverse())svg.append(el('polyline',{points:now.t.map((_,i)=>x(i).toFixed(1)+','+y(val(k,i)).toFixed(1)).join(' '),fill:'none',stroke:color(k),'stroke-width':S[k][1]==='ink'?3:2,'stroke-linejoin':'round'}));
+  if(named){const e=keys.map(k=>({k,y:y(val(k,n-1))})).sort((a,b)=>a.y-b.y);e.forEach(o=>o.t=o.y);
+    for(let r=0;r<80;r++){for(let i=0;i<e.length-1;i++){const o=19-(e[i+1].t-e[i].t);if(o>0){e[i].t-=o/2;e[i+1].t+=o/2}}const over=e.at(-1).t-(H-B);if(over>0)e.at(-1).t-=over;if(e[0].t<T+4)e[0].t=T+4}
+    for(const o of e)svg.append(el('path',{d:`M${W-R+3},${o.y} L${W-R+14},${o.t} H${W-R+24}`,fill:'none',stroke:color(o.k),'stroke-width':2}),el('text',{x:W-R+30,y:o.t+4,class:'name'},S[o.k][0]))}
+  const cross=el('g',{});svg.append(cross);geo={x,y,at,L,R,W,n,keys,cross,i:n-1}}
+
+function point(i){
+  if(!geo)return;i=Math.max(0,Math.min(geo.n-1,i));geo.i=i;const px=geo.x(i);geo.cross.replaceChildren(el('line',{x1:px,x2:px,y1:12,y2:$('chart').clientHeight-28,stroke:'var(--soft)'}));
+  for(const k of geo.keys)geo.cross.append(el('circle',{cx:px,cy:geo.y(val(k,i)),r:4.5,fill:color(k),stroke:'var(--bg)','stroke-width':2}));
+  const tip=$('tip');tip.replaceChildren();const h=document.createElement('strong');h.textContent=day(now.dates[i]);tip.append(h);
+  for(const k of[...geo.keys].sort((a,b)=>val(b,i)-val(a,i))){const d=document.createElement('div'),c=document.createElement('i'),b=document.createElement('b');c.style.background=color(k);b.textContent=fmt(val(k,i));d.append(c,S[k][0],b);tip.append(d)}
+  tip.hidden=false;const w=tip.offsetWidth;tip.style.left=Math.max(0,px+w+16>geo.W?px-w-14:px+14)+'px'}
+const hide=()=>{$('tip').hidden=true;geo?.cross.replaceChildren()};
+
+function rows(){
+  $('rows').replaceChildren(...Object.keys(now.s).map(k=>{const m=now.s[k],tr=document.createElement('tr'),td=document.createElement('td'),lab=document.createElement('label'),cb=document.createElement('input'),sw=document.createElement('i');
+    cb.type='checkbox';cb.id='s-'+k;cb.checked=!off.has(k);cb.onchange=()=>{cb.checked?off.delete(k):off.add(k);tr.className=cb.checked?'':'off';hide();draw()};
+    sw.style.background=color(k);lab.append(cb,sw,S[k][0]);td.append(lab);tr.append(td);tr.className=off.has(k)?'off':'';
+    for(const[t,c]of[[pct(m.ret)],[pct(m.year),'wide'],[eur(m.v.at(-1)*st.amount),'wide'],[pct(m.worst)],[m.sharpe.toFixed(2).replace('-','−')]]){const e=document.createElement('td');e.textContent=t;if(c)e.className=c;tr.append(e)}return tr}));
+  $('note').textContent=`${day(now.dates[0])} to ${day(now.dates.at(-1))}. ${NOTES[st.market]} Sharpe is return compared with its ups and downs; higher is better.`}
+function update(){now=slice();hide();rows();draw()}
+function buttons(g,list){$(g).replaceChildren(...list.map(([v,t])=>{const l=document.createElement('label'),i=document.createElement('input'),s=document.createElement('span');i.type='radio';i.name=g;i.id=g+'-'+v;i.value=v;i.checked=st[g]===v;
+  i.onchange=()=>{st[g]=v;if(g==='market')periods();update()};s.textContent=t;l.append(i,s);return l}))}
+function periods(){const list=Object.keys(RESULTS.runs[st.market]);if(!list.includes(st.period))st.period=list[0];buttons('period',list.map(p=>[p,p]))}
+for(const g in opts)buttons(g,opts[g]);periods();
+$('amount').oninput=e=>{const v=+e.target.value;if(v>0&&v<=1e8){st.amount=v;update()}};
+const c=$('chart'),near=e=>{if(!geo)return;const p=e.clientX-c.getBoundingClientRect().left;let best=0;for(let i=1;i<geo.n;i++)if(Math.abs(geo.x(i)-p)<Math.abs(geo.x(best)-p))best=i;point(best)};
+c.onpointermove=near;c.onpointerdown=near;c.onpointerleave=hide;c.onblur=hide;
+c.onkeydown=e=>{const d={ArrowLeft:-5,ArrowRight:5,Home:-1e9,End:1e9}[e.key];if(d&&geo){e.preventDefault();point(geo.i+d)}};
+update();new ResizeObserver(()=>{hide();draw()}).observe(c);
+
+// The tables, from the files behind the research notes
+const tag=(n,text,at={})=>{const e=document.createElement(n);if(text!=null)e.textContent=text;for(const k in at)e.setAttribute(k,at[k]);return e};
+const minus=t=>t.replace(/(^|\s)-(?=\d)/g,'$1−');
+const fill=(id,heads,rows)=>{const head=tag('thead'),body=tag('tbody'),tr=tag('tr');tr.append(...heads.map(h=>tag('th',h)));head.append(tr);
+  body.append(...rows.map(({name,small,cells,me})=>{const r=tag('tr'),first=tag('td',name);if(small)first.append(tag('small',small));r.append(first,...cells.map(([big,sub],i)=>{const td=tag('td',big,{'data-l':heads[i+1]});if(sub)td.append(tag('small',sub));return td}));if(me)r.className='me';return r}));$(id).append(head,body)};
+const growth=(id,title,{skip=[],short}={})=>{const t=RESULTS.tables[title];fill(id,['Growth a year',...t.columns.slice(1)],t.rows.filter(r=>!skip.includes(r[0])).map((r,i)=>({name:r[0].replace(/ \(.*used\)| \(half.*\)| \(the crypto.*\)/,''),me:/used|Investor account/.test(r[0]),
+  cells:r.slice(1).map(c=>{const p=c.split(' / ');return p.length<3?['–']:[minus(p[0]),`drop ${minus(p[2])}`+(short?'':`, Sharpe ${p[1]}`)]})})))};
+growth('t-investor','The investor account',{skip:['Donchian Ensemble']});growth('t-rule','Which trend rule',{short:1});growth('t-top','How many markets to hold',{short:1});growth('t-trader','AI Suppliers, the trader account');
+const d=RESULTS.tables['The day trader: opening-range breakouts'];
+fill('t-day',d.columns,d.rows.map(r=>({name:r[0].replace(' (used)',''),me:/used/.test(r[0])&&/volume/.test(r[0]),cells:r.slice(1).map(c=>[minus(c)])})));
+const ERAS=[['2012 to 2019','2012–2019'],['2020 to now','2020–2026'],['2026 only','2026 only']],PLACE={stocks:'US stocks',funds:'World funds',commodities:'Commodities'};
+fill('t-duels',['AI method','2012–2019','2020–2026','2026 alone'],Object.entries(RESULTS.duels).flatMap(([m,list])=>list.map(x=>({name:S[x.ai][0].replace(' (AI)',''),small:`${PLACE[m]}, against ${S[x.plain][0].replace(', no AI','')}`,
+  cells:ERAS.map(([key,label])=>{const p=x.periods[key],run=RESULTS.runs[m][label]?.['1'].figures;return p?[`${pct(run[x.ai][1])} against ${pct(run[x.plain][1])}`,`t-value ${minus(p.t.toFixed(1).replace('-0.0','0.0'))}`]:['–']})}))));
+}
+</script>
+</body>
+</html>
