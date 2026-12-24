@@ -2,7 +2,7 @@
 
 The engine then works day and night, also while your computer is off, and you open the dashboard from anywhere with your password. These steps are for [cPouta](https://pouta.csc.fi), and work the same on any other Ubuntu server from step 3 on.
 
-**Only one engine may run.** Two would trade the same paper accounts in two different ways. Stop the one at home before you move the accounts, and do not start it again.
+**Only one engine may run.** Two would trade the same paper accounts in two different ways. Stop the one at home before you move the accounts. After `--pack` it does not start there any more, unless you say `python main.py --here`.
 
 ## 1. A key for signing in
 

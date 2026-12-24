@@ -5,6 +5,7 @@
     python main.py --set-password       chooses one here, which a server needs
     python main.py --pack FILE          puts your accounts into one file, to move to another computer
     python main.py --unpack FILE        and takes them out there
+    python main.py --here               starts here all the same after they were packed
 """
 import asyncio
 import getpass
@@ -219,6 +220,12 @@ def main() -> int:
     for action, work in (("--pack", move.pack), ("--unpack", move.unpack)):
         if action in sys.argv:
             return run_move(held, work, sys.argv[sys.argv.index(action) + 1:])
+    if "--here" in sys.argv:
+        move.stay()
+    if move.moved():
+        print(f"The accounts were moved to another computer on {move.moved()}, and the engine there trades them. A second one here would trade "
+              "them differently.\nIf the other one is switched off for good:  python main.py --here")
+        return 0
     if not held:
         print(f"The engine is already running. The dashboard is at {address}")
         if "--open" in sys.argv:

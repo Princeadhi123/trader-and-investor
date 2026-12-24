@@ -1,7 +1,9 @@
 """Takes the accounts, prices and scores to another computer, in one file:  python main.py --pack FILE,  there  --unpack FILE.
 
-The password is left behind, and so are the keys in .env. An unpacked file never replaces accounts that have traded.
+The password is left behind, and so are the keys in .env. An unpacked file never replaces accounts that have traded. After packing,
+the engine does not start here any more, because two engines would trade the same accounts in two different ways:  --here  allows it.
 """
+import datetime as dt
 import shutil
 import sqlite3
 import tempfile
@@ -13,6 +15,7 @@ from engine.accounts import KEY
 
 ACCOUNTS = "trading.db"
 LEFT = {"backups"}                                             # folders
+MOVED = "moved.txt"                                            # there since the accounts were packed
 LEFT_ENDINGS = (".log", ".lock", "-wal", "-shm", ".part", ".tmp")
 LARGEST = 5_000_000_000                                        # bytes, when unpacked
 
@@ -62,7 +65,7 @@ def pack(target: Path) -> str:
             file.write(copy, ACCOUNTS)
             for path in sorted(p for p in config.DATA_DIR.rglob("*") if p.is_file()):
                 name = path.relative_to(config.DATA_DIR)
-                if path == config.DATABASE_PATH or name.as_posix() == ACCOUNTS or LEFT & set(name.parts) or path.name.endswith(LEFT_ENDINGS):
+                if path == config.DATABASE_PATH or name.as_posix() == ACCOUNTS or LEFT & set(name.parts) or path.name == MOVED or path.name.endswith(LEFT_ENDINGS):
                     continue
                 if path.suffix == ".db":
                     copy.unlink()
@@ -73,8 +76,19 @@ def pack(target: Path) -> str:
         part.replace(target)
     finally:
         part.unlink(missing_ok=True)
+    (config.DATA_DIR / MOVED).write_text(dt.date.today().isoformat(), encoding="utf-8")
     return (f"{target} holds the accounts with {trades} orders ({target.stat().st_size / 1e6:,.0f} MB). The password and your keys are not in it. "
-            "Do not start the engine here again once it runs on the other computer.")
+            "The engine does not start here any more, unless you say  python main.py --here")
+
+
+def moved() -> str:
+    """The day the accounts were packed here, or nothing."""
+    path = config.DATA_DIR / MOVED
+    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
+
+
+def stay() -> None:
+    (config.DATA_DIR / MOVED).unlink(missing_ok=True)
 
 
 def unpack(source: Path) -> str:
@@ -103,4 +117,5 @@ def unpack(source: Path) -> str:
             for ending in ("-wal", "-shm"):
                 target.with_name(target.name + ending).unlink(missing_ok=True)
             (Path(folder) / name).replace(target)
+    stay()
     return f"The accounts are here, with {trades} orders. Next: python main.py --set-password"

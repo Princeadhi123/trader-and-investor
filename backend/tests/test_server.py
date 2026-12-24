@@ -166,5 +166,19 @@ def test_a_strange_file_changes_nothing(old, tmp_path, names):
     assert not list(new.iterdir()) and not (tmp_path / "evil.py").exists()
 
 
+def test_after_the_move_no_second_engine_starts(old, tmp_path, monkeypatch, capsys):
+    move.pack(tmp_path / "accounts.zip")
+    monkeypatch.setattr(main.sys, "argv", ["main.py", "--open"])
+    monkeypatch.setattr(main, "reserve", lambda host, port: None)                   # as far as a start gets in this test
+    monkeypatch.setattr(main.webbrowser, "open", lambda address: pytest.fail("nothing to open"))
+    assert main.main() == 0 and "--here" in capsys.readouterr().out
+    assert move.MOVED not in zipfile.ZipFile(tmp_path / "accounts.zip").namelist()
+    monkeypatch.setattr(main.sys, "argv", ["main.py", "--here"])
+    assert main.main() == 1 and "is not free" in capsys.readouterr().out and not move.moved()
+    old("new")
+    move.unpack(tmp_path / "accounts.zip")
+    assert not move.moved()
+
+
 def test_a_running_engine_is_not_packed(capsys, tmp_path):
     assert main.run_move(None, move.pack, [str(tmp_path / "a.zip")]) == 1 and "Stop the engine first" in capsys.readouterr().out
