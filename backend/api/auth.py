@@ -98,6 +98,8 @@ def _try(action, *args, refused: int = 400):
 def state(request: Request):
     """What the dashboard shows first: the welcome page, the sign-in page or the dashboard."""
     accounts = accounts_of(request)
+    if config.PUBLIC_ADDRESS and not allowed(request):
+        return {"signed_in": False, "first_visit": False}      # anybody can ask this, so it says nothing else
     return {"password_set": accounts.has_password, "first_visit": not accounts.asked and not config.PUBLIC_ADDRESS,
             "signed_in": allowed(request), "on_server": bool(config.PUBLIC_ADDRESS), "min_length": min_length()}
 

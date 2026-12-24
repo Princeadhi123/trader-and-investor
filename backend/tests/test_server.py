@@ -35,7 +35,7 @@ def visitor(address):
 
 # ── Who gets in ──────────────────────────────────────────────────────────────
 def test_without_a_password_nobody_gets_in_or_can_choose_one(client):
-    assert client.get("/api/session").json() == {"password_set": False, "first_visit": False, "signed_in": False, "on_server": True, "min_length": 12}
+    assert client.get("/api/session").json() == {"signed_in": False, "first_visit": False}          # no clue for strangers
     for method, path in (("get", "/api/status"), ("get", "/api/trades"), ("post", "/api/session/skip"), ("post", "/api/session/remove"), ("put", "/api/session/password")):
         answer = getattr(client, method)(path, **({"json": {"password": SECRET}} if method != "get" else {}))
         assert answer.status_code == 401, path

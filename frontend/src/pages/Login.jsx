@@ -53,7 +53,8 @@ function useSubmit(work, onDone) {
 /** For password managers, which look for a user name next to the password */
 export const Username = () => <input type="text" name="username" autoComplete="username" value="Trader and Investor" readOnly hidden />
 
-export function Login({ onDone, onServer }) {
+/** `atHome`: only on your own computer it says how to get back in. On a server, strangers see this page too. */
+export function Login({ onDone, atHome }) {
   const [password, setPassword] = useState('')
   const [{ busy, error }, submit] = useSubmit(() => send('POST', '/session', { password }), onDone)
   return (
@@ -64,10 +65,10 @@ export function Login({ onDone, onServer }) {
         {error && <Notice error>{error}</Notice>}
         <button className="btn-main w-full !py-2.5" disabled={busy || !password}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
-      <details className="mt-4 text-xs text-ink-3">
+      {atHome && <details className="mt-4 text-xs text-ink-3">
         <summary className="cursor-pointer hover:text-ink">Forgot the password?</summary>
-        <p className="mt-2 leading-relaxed">Run <code className="text-ink-2">python main.py {onServer ? '--set-password' : '--forget-password'}</code> in the backend folder {onServer ? 'on the server' : 'on this computer'}. Your accounts and trades stay as they are.</p>
-      </details>
+        <p className="mt-2 leading-relaxed">Run <code className="text-ink-2">python main.py --forget-password</code> in the backend folder on this computer. Your accounts and trades stay as they are.</p>
+      </details>}
     </Frame>
   )
 }
