@@ -9,24 +9,29 @@ const COMPUTER = { wide: [14, 136, 1052, 538], tall: [4, 104, 352, 836] }
 const GROUP = { wide: [204, 276, 654, 124], tall: [56, 224, 256, 240] }
 
 export const PARTS = {
+  alpaca: {
+    title: 'Alpaca', short: 'backup', sub: 'backup, US only', wide: [34, 20, 130, 72], tall: [6, 8, 82, 58],
+    text: 'A second source for the prices of US stocks and ETFs. It is asked only when Yahoo has no answer or shows a strange price. It also knows their splits and dividends, but has no European funds. Data is only read: no order is ever sent there.',
+    tech: 'Free IEX prices of Alpaca, alpaca.py. Needs two free keys in backend/.env',
+  },
   yahoo: {
-    title: 'Yahoo Finance', short: 'prices', flat: 'Yahoo', sub: 'prices of 600 stocks and funds', wide: [34, 20, 330, 72], tall: [12, 8, 112, 58],
-    text: 'Free prices of US stocks, euro funds and commodity notes. US prices are almost live, Xetra is about 15 minutes late and Milan about 20. If Yahoo stops answering, US prices can come from Alpaca. Without that backup the engine waits instead of guessing.',
+    title: 'Yahoo Finance', short: 'prices', flat: 'Yahoo', sub: '600 stocks and funds', wide: [174, 20, 200, 72], tall: [94, 8, 80, 58],
+    text: 'Free prices of US stocks, euro funds and commodity notes. US prices are almost live, Xetra is about 15 minutes late and Milan about 20. If Yahoo stops answering, Alpaca helps out with US prices. For everything else the engine waits instead of guessing.',
     tech: 'Chart service of Yahoo Finance, market_data.py',
   },
   sec: {
-    title: 'SEC and ECB', short: 'reports', flat: 'SEC, ECB', sub: 'company reports, euro rate', wide: [394, 20, 210, 72], tall: [132, 8, 100, 58],
+    title: 'SEC and ECB', short: 'reports', flat: 'SEC, ECB', sub: 'company reports, euro rate', wide: [394, 20, 210, 72], tall: [180, 8, 78, 58],
     text: 'The US stock exchange authority publishes every company report the moment it is filed. The European Central Bank publishes the official euro and dollar rate of each day.',
     tech: 'SEC EDGAR, ECB reference rates',
   },
   snowflake: {
-    title: 'Snowflake', short: 'AI models', sub: 'LLMs and text encoder', wide: [634, 20, 212, 72], tall: [240, 8, 112, 58],
+    title: 'Snowflake', short: 'AI models', sub: 'LLMs and text encoder', wide: [634, 20, 212, 72], tall: [264, 8, 90, 58],
     text: 'Runs the language models. A text encoder turns earnings reports into numbers, and open-weight LLMs read and score companies. Everything else works without it.',
     tech: 'Snowflake Cortex: Arctic Embed, Mistral Large 3, Qwen3-Next 80B, Gemma 4 31B',
   },
   browser: {
     title: 'Your browser', sub: 'light or dark', wide: [886, 20, 160, 72], tall: [60, 984, 240, 56],
-    text: 'Shows the dashboard. You can close it at any time: the engine keeps working as long as its window is open.',
+    text: 'Shows the dashboard. You can close it at any time: the engine keeps working without it. On a server, that is also true while your own computer is off.',
     tech: 'React, Vite, Tailwind CSS, Recharts',
   },
   live: {
@@ -51,7 +56,7 @@ export const PARTS = {
   },
   encoder: {
     title: 'Trend|Encoder', sub: 'AI: Transformer', wide: [344, 312, 118, 76], tall: [66, 295, 236, 36], strategy: true,
-    text: 'A small Transformer that decides each week how much of every fund or commodity to hold. It was trained on this computer with 74 markets, for each year on earlier years only.',
+    text: 'A small Transformer that decides each week how much of every fund or commodity to hold. It was trained on your own computer with 74 markets, for each year on earlier years only.',
     tech: 'Trained in PyTorch, runs in NumPy, trend_encoder.py',
   },
   ranker: {
@@ -86,7 +91,7 @@ export const PARTS = {
   },
   orders: {
     title: 'Paper orders', short: 'open markets', sub: 'fresh price, real costs', wide: [224, 560, 230, 70], tall: [148, 592, 164, 56],
-    text: 'Sells first, then buys with the free cash, never with borrowed money. Every order pays the commission a broker would charge and a little slippage. No order leaves this computer.',
+    text: 'Sells first, then buys with the free cash, never with borrowed money. Every order pays the commission a broker would charge and a little slippage. No order leaves this program.',
     tech: 'trading_engine.py, book.py, costs.py',
   },
   accounts: {
@@ -95,17 +100,18 @@ export const PARTS = {
     tech: 'SQLite, data/trading.db',
   },
   web: {
-    title: 'Dashboard|server', flat: 'Dashboard server', sub: 'password, if you set one', wide: [886, 166, 160, 464], tall: [12, 868, 336, 56],
-    text: 'Sends the dashboard to your browser and passes on what you change. It answers this computer only, or on a server everybody who has your password. It refuses requests that other websites start, and asks for your password if you chose one.',
-    tech: 'FastAPI, accounts.py, auth.py',
+    title: 'Dashboard|server', flat: 'Dashboard server', sub: 'sign-in and pages', wide: [886, 166, 160, 464], tall: [12, 868, 336, 56],
+    text: 'Sends the dashboard to your browser and passes on what you change. On a server, a web server in front encrypts the connection, and nobody gets in without your password. On your own computer it answers only that computer. Requests that other websites start are refused.',
+    tech: 'FastAPI, accounts.py, auth.py. On a server also Nginx with HTTPS',
   },
 }
 
 // Arrows. `badge` is where the step number goes, `label` is [x, y, text-anchor]
 const LINKS = {
-  live: { label: 'latest trades', wide: { path: [[114, 92], [114, 166]], badge: [114, 118], label: [131, 122] }, tall: { path: [[40, 66], [40, 132]], badge: [40, 88] } },
-  daily: { label: 'after each close', wide: { path: [[314, 92], [314, 166]], badge: [314, 118], label: [331, 122] }, tall: { path: [[118, 66], [118, 96], [160, 96], [160, 132]], badge: [139, 96] } },
-  report: { label: 'new filings', wide: { path: [[519, 92], [519, 166]], badge: [519, 118], label: [536, 122] }, tall: { path: [[210, 66], [210, 96], [262, 96], [262, 132]], badge: [236, 96] } },
+  backup: { label: 'if needed', wide: { path: [[74, 92], [74, 166]], badge: [74, 118], label: [91, 122] }, tall: { path: [[36, 66], [36, 132]], badge: [36, 88] } },
+  live: { label: 'latest trades', wide: { path: [[184, 92], [184, 166]], badge: [184, 118], label: [201, 122] }, tall: { path: [[104, 66], [104, 132]], badge: [104, 88] } },
+  daily: { label: 'after each close', wide: { path: [[314, 92], [314, 166]], badge: [314, 118], label: [331, 122] }, tall: { path: [[150, 66], [150, 132]], badge: [150, 88] } },
+  report: { label: 'new filings', wide: { path: [[519, 92], [519, 166]], badge: [519, 118], label: [536, 122] }, tall: { path: [[246, 66], [246, 132]], badge: [246, 88] } },
   ask: { label: 'read and score', both: true, wide: { path: [[740, 92], [740, 312]], badge: [740, 118], label: [757, 122] }, tall: { path: [[342, 66], [342, 395], [302, 395]], badge: [342, 90] } },
   open: { label: 'your clicks', both: true, wide: { path: [[966, 92], [966, 166]], badge: [966, 118], label: [983, 122] }, tall: { path: [[180, 924], [180, 984]], badge: [180, 959], label: [196, 963] } },
   read: { label: 'same prices for all', wide: { path: [[314, 236], [314, 276]], badge: [314, 253], label: [331, 258] }, tall: { path: [[175, 188], [175, 224]], badge: [175, 204] } },
@@ -134,10 +140,11 @@ export const FLOWS = [
     ],
   },
   {
-    id: 'tick', name: 'Every 20 seconds', parts: ['yahoo', 'live', 'plan', 'orders', 'accounts'],
+    id: 'tick', name: 'Every 20 seconds', parts: ['yahoo', 'alpaca', 'live', 'plan', 'orders', 'accounts'],
     intro: 'Plans are carried out when the market of each share is open. The accounts of the AI arena take part every two minutes.',
     steps: [
-      ['live', 'The engine asks for the latest prices.'],
+      ['live', 'The engine asks Yahoo for the latest prices.'],
+      ['backup', 'If a US price is missing or looks strange, Alpaca is asked too.'],
       ['price', 'Only a price of the last few minutes, from an open market, may be traded on.'],
       ['trade', 'The plan is compared with what the account holds, and only the difference is traded. Drifts under a fifth of a position are left alone.'],
       ['book', 'The order is filled on paper, with commission and slippage, and saved.'],
@@ -154,7 +161,7 @@ export const FLOWS = [
     ],
   },
   {
-    id: 'day', name: 'The day trader', parts: ['yahoo', 'live', 'daytrader', 'orders', 'accounts'],
+    id: 'day', name: 'The day trader', parts: ['yahoo', 'alpaca', 'live', 'daytrader', 'orders', 'accounts'],
     intro: 'Runs from the opening in New York until five minutes before the close. It has its own practice account.',
     steps: [
       ['live', 'It scans the 300 most traded US stocks for unusual volume in the first 15 minutes.'],
@@ -167,7 +174,7 @@ export const FLOWS = [
     id: 'you', name: 'The dashboard', parts: ['browser', 'web', 'accounts'],
     intro: 'The dashboard is only a window into the engine. Trading goes on when nobody is looking.',
     steps: [
-      ['open', 'You open the page, and sign in if you chose a password.'],
+      ['open', 'You open the page and sign in. On a server, this works from anywhere, also on a phone.'],
       ['data', 'The server reads accounts and plans, and saves what you change. The page updates by itself.'],
     ],
   },
@@ -223,7 +230,7 @@ export function diagram(layout, flowId, interactive = true) {
   const busy = STRATEGIES.some(id => flow.parts.includes(id))
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="${interactive ? 'group' : 'img'}" aria-label="How it works: ${flow.name.toLowerCase()}. ${flow.steps.map((s, i) => `${i + 1}. ${s[1]}`).join(' ')}">` +
     frame(COMPUTER[layout], 'zone', 'stroke-dasharray="5 5"') +
-    (wide ? text(677, 206, 'This computer', { size: 13, weight: 600, fill: 'soft', anchor: 'middle' }) : '') +
+    (wide ? text(677, 206, 'The engine', { size: 13, weight: 600, fill: 'soft', anchor: 'middle' }) : '') +
     `<g opacity="${busy ? 1 : 0.65}">${frame(GROUP[layout], 'group')}${wide ? text(216, 299, 'Strategies', { size: 13, fill: 'ink' }) : text(68, 244, 'Strategies', { size: 12.5, fill: 'ink' })}</g>` +
     Object.keys(PARTS).map(id => box(id, layout, flow.parts.includes(id), interactive)).join('') +
     Object.keys(LINKS).sort((a, b) => (steps[a] || 0) - (steps[b] || 0)).map(id => link(id, layout, steps[id])).join('') + '</svg>'

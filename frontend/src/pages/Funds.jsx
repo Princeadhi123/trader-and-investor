@@ -50,11 +50,11 @@ function Holdings({ funds }) {
     e.preventDefault()
     try {
       await send('PUT', '/holdings', rows.map(r => ({ symbol: r.symbol, shares: Number(r.shares) || 0, average_cost: Number(r.average_cost) || 0 })))
-      setMessage({ text: 'Saved on this computer.' })
+      setMessage({ text: 'Saved.' })
     } catch (error) { setMessage({ text: error.message, bad: true }) }
   }
   return (
-    <Card title="What you really own" subtitle="Type in your shares and average price to follow them here. They stay on this computer and are never traded.">
+    <Card title="What you really own" subtitle="Type in your shares and average price to follow them here. They are saved only in this program and never traded.">
       <form onSubmit={save} className="space-y-3">
         {rows.map((r, i) => (
           <div key={r.symbol} className="grid sm:grid-cols-3 gap-3 sm:items-end">

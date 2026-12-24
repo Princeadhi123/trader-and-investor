@@ -54,7 +54,7 @@ Results of all tests, good and bad: [backend/research/README.md](backend/researc
 - Every fund is a euro listing that EU private investors may buy (UCITS funds and commodity notes). US-listed ETFs such as QQQ are not sold to them.
 - XNAS is `XNAS.DE` (Xetra) and SMH is `SMH.MI` (Milan). If you buy SMH on Xetra, set `CORE_SEMIS=VVSM.DE` in `backend/.env`. It is the same fund.
 - The paper accounts buy fractions of shares, because one share of the S&P 500 fund costs over 700 euros. If you want whole shares only, set `FRACTIONAL_EU=false` in `backend/.env`. Funds that are too expensive for the account are then left out.
-- The page *XNAS and SMH* splits each fund's result into the part from the companies and the part from the dollar. You can type in your own shares there. They stay on this computer.
+- The page *XNAS and SMH* splits each fund's result into the part from the companies and the part from the dollar. You can type in your own shares there. They are saved only in this program.
 
 ## What Snowflake does
 
