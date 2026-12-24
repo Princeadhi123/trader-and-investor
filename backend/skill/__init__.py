@@ -1,6 +1,6 @@
 """The Python tools of the Day Trader skill, unchanged.
 
-Copied from https://github.com/Princeadhi123/day-trader-skill (MIT, see LICENSE in this folder).
+Copied from https://github.com/Jakeschincariol/day-trader-skill (MIT, see LICENSE in this folder).
 The day trader calls their functions in the skill's own order:
 
     scan.py         Chart Scanner    which stocks are liquid and moving

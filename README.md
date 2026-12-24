@@ -29,7 +29,7 @@ It can also run on an Ubuntu server, such as CSC's cPouta, and be opened from an
 |---|---|---|
 | Investor | €10,000 | **Core Trend** holds XNAS and SMH while each is above its 200-day average. **Global Momentum** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each. |
 | Trader | $10,000 | **AI Suppliers** holds the large US companies that sell into AI data centers, found by Snowflake in their own earnings reports. Chosen after seeing all the test years, so the paper account is its first real test. |
-| Day trader | $10,000, practice | The [day-trader skill](https://github.com/Princeadhi123/day-trader-skill) from scan to paper fill. It lost money in tests, so it does not count towards the total. |
+| Day trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests, so it does not count towards the total. |
 
 ## The AI arena
 
@@ -102,7 +102,7 @@ deploy               everything for a server
 
 ## Credits and copyright
 
-- The day trader's tools in `backend/skill` come from the [day-trader skill](https://github.com/Princeadhi123/day-trader-skill) by Jake Schincariol, under the MIT license in that folder.
+- The day trader's tools in `backend/skill` come from the [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) by Jake Schincariol, under the MIT license in that folder.
 - [backend/research/README.md](backend/research/README.md) names the sources of the data and the studies.
 - Built with the help of Claude Code.
 

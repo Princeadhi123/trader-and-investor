@@ -212,7 +212,7 @@ LINKS = [
     ("StockBench: Can LLM Agents Trade Stocks Profitably In Real-world Markets? (arXiv 2510.02209)", "https://arxiv.org/abs/2510.02209"),
     ("Moskowitz, Ooi and Pedersen: Time series momentum", "https://doi.org/10.1016/j.jfineco.2011.11.003"),
     ("Zarattini, Barbon and Aziz: opening-range breakouts with unusual volume", "https://ideas.repec.org/p/chf/rpseri/rp2498.html"),
-    ("The day-trader skill", "https://github.com/Princeadhi123/day-trader-skill"),
+    ("The day-trader skill", "https://github.com/Jakeschincariol/day-trader-skill"),
     ("S&P 500 membership over time (MIT license)", "https://github.com/fja05680/sp500")]
 
 
