@@ -130,7 +130,7 @@ def words(market: str, r: dict) -> dict:
     out.append(f"Best result for the risk taken: {name[best[0]]} until 2019 and {name[best[1]]} since 2020." if best[0] != best[1]
                else f"Best result for the risk taken in both periods: {name[best[0]]}.")
     if "ai_suppliers" in cells:
-        out.append("AI Suppliers, the strategy of your account AI companies, was chosen when all these years were known, so its row is not a fair test. Its paper account is.")
+        out.append("The AI companies strategy was chosen when all these years were known, so its row is not a fair test. Its paper account is.")
     if r["missing"]:
         out.append("Keep in mind: there are no free prices for many companies that went bankrupt or were bought. "
                    + " and ".join(f"{share:.0%} of the index's members of {year}" for year, share in r["missing"].items())
@@ -138,7 +138,7 @@ def words(market: str, r: dict) -> dict:
     return {"needed": "Yes, by the usual test." if any(wins) else "No, it did clearly worse." if all(losses) else "Not by the evidence so far.", "verdict": out}
 
 
-ABOUT = {"stocks": "20 stocks at a time from the S&P 500, chosen once a month. AI Suppliers and momentum choose among the 150 most traded.",
+ABOUT = {"stocks": "20 stocks at a time from the S&P 500, chosen once a month. AI companies and momentum choose among the 150 most traded.",
          "funds": "18 euro funds on stocks, bonds and commodities, decided once a week.",
          "commodities": "14 commodity notes in euros, decided once a week. Ten of them trade little, so they pay three times the slippage."}
 

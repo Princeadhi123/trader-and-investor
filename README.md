@@ -15,7 +15,7 @@ The dashboard needs a login. Its certificate comes from [Let's Encrypt](https://
 | Account | Starts with | What it does |
 |---|---|---|
 | Investor | €10,000 | **Core Trend** holds XNAS and SMH while each is above its 200-day average. **Global Momentum** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each |
-| AI companies | $10,000 | **AI Suppliers** holds the large US companies that sell into AI data centers |
+| AI companies | $10,000 | Holds the large US companies that sell into AI data centers |
 | AI arena, ten accounts | €10,000 each, practice | Three AI methods in three markets, next to the same trade without AI and next to buying and waiting |
 | Day trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
 
@@ -100,7 +100,7 @@ The picture is [interactive on the results page](https://princeadhi123.github.io
   </picture>
 </a>
 
-AI Suppliers, the strategy of the account AI companies, was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
+The AI companies strategy was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
 
 Everything that was tried, good and bad, is on the [results page](https://princeadhi123.github.io/trader-and-investor/), on the dashboard's **Research notes** page and in the [research README](backend/research/README.md), with the method and its limits.
 
@@ -171,7 +171,7 @@ Choose how each account splits its money on the **Strategies** page.
 |---|---|---|
 | **Core Trend** | Holds each fund while it is above its 200-day average, with a 3% band | XNAS and SMH |
 | **Global Momentum** | Holds the 5 strongest funds | 18 euro funds |
-| **AI Suppliers** | A text encoder makes a shortlist from earnings reports, an LLM confirms what each company sells | 150 most traded US stocks |
+| **AI companies** | A text encoder makes a shortlist from earnings reports, an LLM confirms what each company sells | 150 most traded US stocks |
 | **AI Stock Ranker** | Decision trees rank all companies by 36 figures and hold the best 20, once a month | S&P 500 |
 | **LLM Analyst** | Two LLMs read reports, accounts and prices and hold the best 20, once a month | 150 most traded US stocks |
 | **Trend Encoder** | A small Transformer, trained on 74 markets, decides once a week how much of each to hold | 18 funds, 14 commodities |
@@ -186,7 +186,7 @@ The two trained models are ready up to the end of 2027. After that, train them o
 | Part | Model | Effect on trades |
 |---|---|---|
 | Text encoder reads earnings releases from the SEC | `snowflake-arctic-embed-l-v2.0-8k` | Makes a shortlist of stocks close to the AI theme |
-| LLM reads the same releases and rates what the company sells | `mistral-large3` | Decides which stocks AI Suppliers holds |
+| LLM reads the same releases and rates what the company sells | `mistral-large3` | Decides which stocks the AI companies account holds |
 | News check before each day trade | `mistral-large3` | Can stop a trade |
 | Weekly panel votes on Global Momentum | `gemma-4-31b`, `mistral-large3`, `qwen3-next-80b-a3b` | None: ten years of votes did not beat the plain rule. You can switch it on under *Strategies* |
 | LLM Analyst scores 150 companies once a month, about $0.20 each time | `mistral-large3`, `qwen3-next-80b-a3b` | Decides one account of the AI arena |

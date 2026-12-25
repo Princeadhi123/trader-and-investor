@@ -148,7 +148,7 @@ def stocks_section() -> list[dict]:
         def candidates(self, panel):
             return mask
     weigh = lambda strategy: strategy.weights_history(panel)
-    table = compare({"AI Suppliers (all confirmed by the LLM, used)": weigh(AISuppliersStrategy()), "Only the 20 strongest of them": weigh(AISuppliersStrategy(20)),
+    table = compare({"AI companies (all confirmed by the LLM, used)": weigh(AISuppliersStrategy()), "Only the 20 strongest of them": weigh(AISuppliersStrategy(20)),
                      "Only the 10 strongest of them": weigh(AISuppliersStrategy(10)), "Only the 5 strongest of them": weigh(AISuppliersStrategy(5)),
                      "Encoder alone, 40 closest stocks": weigh(EncoderOnly()),
                      "10 strongest of all 150 stocks": weigh(Everything(10)), **HOLD}, STOCK_ERAS, panel)
@@ -157,7 +157,7 @@ def stocks_section() -> list[dict]:
     now = ", ".join(sorted(group.columns[group.iloc[-1]]))
     text = earnings_text.run(panel)
     return [
-        {"title": "AI Suppliers, the account AI companies", "table": table, "text": [
+        {"title": "AI companies, the US stock account", "table": table, "text": [
             f"Snowflake's encoder read {len(earnings_text.filings.load()[0]):,} earnings releases and made a shortlist of 80 stocks close to the theme. An LLM then rated what each company sells. Confirmed today: {now}.",
             "It did about as well as holding XNAS and SMH, and much better than the average stock. Most of its profit is the AI theme itself, which you already own.",
             "This strategy has no unseen test yet. About 20 versions were compared. The first, with the encoder alone, did worse than holding XNAS and SMH and let in a health-care landlord and a gold miner, so the LLM step was added. All of that happened after seeing the results of both periods. The live paper account is its first real test.",

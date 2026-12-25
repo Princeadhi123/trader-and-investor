@@ -85,6 +85,7 @@ def trades(request: Request, limit: int = 300, account: Literal[("main", "arena"
         info = BOOKS[row["book"]]
         row["name"], row["currency"], row["account"] = display_name(row["symbol"]), info.currency, info.title
         row.pop("details", None)
+        row["reason"] = (row["reason"] or "").replace("AI Suppliers", "AI companies")     # its name until 25 December 2026
     return {"closed": closed, "orders": orders, "limit": limit}
 
 

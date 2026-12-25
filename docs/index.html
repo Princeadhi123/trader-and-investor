@@ -69,7 +69,7 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 <section class="band zone" id="live"><div class="in"><h2>What runs now</h2><div class="grid">
 <div><h3>Paper money at real prices</h3><p>No broker is connected and the program cannot place a real order. The accounts opened on 23 and 24 December 2026, so they are far too young to judge.</p></div>
 <div><h3>Investor, €10,000</h3><p>Half of the money follows Core Trend: Nasdaq 100 (XNAS) and semiconductors (SMH). The other half follows Global Momentum: the five strongest of 18 euro funds.</p></div>
-<div><h3>AI companies, $10,000</h3><p>AI Suppliers holds the large US companies that sell into AI data centers. Snowflake finds them in the companies’ own earnings reports.</p></div>
+<div><h3>AI companies, $10,000</h3><p>Holds the large US companies that sell into AI data centers. Snowflake finds them in the companies’ own earnings reports.</p></div>
 <div><h3>AI arena, ten accounts</h3><p>€10,000 each. Three AI methods in three markets, next to the same trade without AI and next to buying and waiting.</p></div>
 <div><h3>Day trader, only practice</h3><p>$10,000. At most three trades a day, all closed before the market closes. Its rule lost money in tests, so it does not count towards the total.</p></div>
 <div><h3>It costs little to run</h3><p>The prices from Yahoo Finance and Alpaca are free. The AI on Snowflake costs a few dollars a month, and more while the day trader checks the news. The server is extra.</p></div>
@@ -82,7 +82,7 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 <section class="band zone" id="strategies"><div class="in"><h2>What each strategy does</h2><div class="grid">
 <div><h3>Core Trend</h3><p>Holds XNAS and SMH, each only while it is above its 200-day average. A band of 3% keeps it from jumping in and out.</p></div>
 <div><h3>Global Momentum</h3><p>Holds the five strongest of 18 euro funds: stocks from several regions, gold, silver, copper, oil and bonds.</p></div>
-<div><h3>AI Suppliers (AI)</h3><p>A text encoder makes a shortlist from thousands of earnings reports, and an LLM confirms what each company sells. All confirmed companies are held.</p></div>
+<div><h3>AI companies (AI)</h3><p>A text encoder makes a shortlist from thousands of earnings reports, and an LLM confirms what each company sells. All confirmed companies are held.</p></div>
 <div><h3>AI Stock Ranker (AI)</h3><p>Decision trees rank all S&amp;P 500 companies by 36 figures, such as price moves and accounts. It holds the 20 best and decides once a month.</p></div>
 <div><h3>LLM Analyst (AI)</h3><p>Mistral Large 3 and Qwen3-Next 80B read a file on each of 150 large companies once a month and score it. The 20 best scores are held.</p></div>
 <div><h3>Trend Encoder (AI)</h3><p>A small Transformer, trained on 74 markets, decides once a week how much of each fund or commodity to hold.</p></div>
@@ -107,7 +107,7 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 <div><h3>How many funds?</h3><table class="long" id="t-top"></table><p class="note">Neighbouring settings give similar results, so five is not a lucky number.</p></div></div>
 </div></section>
 
-<section class="band" id="trader"><div class="in"><h2>AI Suppliers did as well as the AI theme itself</h2>
+<section class="band" id="trader"><div class="in"><h2>The AI companies did as well as the AI theme itself</h2>
 <p>It grew about as fast as simply holding XNAS and SMH, and much faster than the average stock. So most of its profit came from the theme and not from clever picking.</p>
 <div class="scroll"><table class="long" id="t-trader"></table></div>
 <ul style="margin-top:22px">
@@ -150,11 +150,11 @@ const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const MARKETS=[['investor','Investor'],['trader','AI companies'],['stocks','AI: US stocks'],['funds','AI: world funds'],['commodities','AI: commodities']];
 // line -> name, colour
 const S={investor:['Investor account','ink'],core_trend:['Core Trend','blue'],global_momentum:['Global Momentum','orange'],hold_core:['Hold XNAS + SMH','teal'],sp500:['Hold S&P 500','gray'],
-  stock_ranker:['AI Stock Ranker (AI)','blue'],llm_analyst:['LLM Analyst (AI)','pink'],ai_suppliers:['AI Suppliers (AI)','ink'],stock_momentum:['Stock Momentum, no AI','orange'],hold_sp500:['Hold S&P 500','gray'],
+  stock_ranker:['AI Stock Ranker (AI)','blue'],llm_analyst:['LLM Analyst (AI)','pink'],ai_suppliers:['AI companies (AI)','ink'],stock_momentum:['Stock Momentum, no AI','orange'],hold_sp500:['Hold S&P 500','gray'],
   trend_encoder:['Trend Encoder (AI)','blue'],trend_rule:['Trend Rule, no AI','orange'],hold_funds:['Hold all 18 funds','gray'],
   trend_encoder_commodities:['Trend Encoder (AI)','blue'],trend_rule_commodities:['Trend Rule, no AI','orange'],hold_commodities:['Hold all 14','gray']};
-const NOTES={investor:'The investor account is half Core Trend and half Global Momentum.',trader:'AI Suppliers was chosen after seeing all of these years, so this is not a fair test.',
-  stocks:'20 stocks at a time from the S&P 500, chosen once a month. The LLM Analyst is only shown for 2026, because its models may remember older years. AI Suppliers holds all the companies it finds and was chosen after seeing these years.',
+const NOTES={investor:'The investor account is half Core Trend and half Global Momentum.',trader:'The AI companies strategy was chosen after seeing all of these years, so this is not a fair test.',
+  stocks:'20 stocks at a time from the S&P 500, chosen once a month. The LLM Analyst is only shown for 2026, because its models may remember older years. The AI companies strategy holds all the companies it finds and was chosen after seeing these years.',
   funds:'18 euro funds on stocks, bonds and commodities, decided once a week.',commodities:'14 commodity notes in euros, decided once a week.'};
 const off=new Set(),st={market:'investor',period:null,view:'value',cost:'1',amount:10000};
 const opts={market:MARKETS,view:[['value','Account value'],['drop','Drop from peak']],cost:[['1','Normal'],['2','Double']]};
@@ -224,7 +224,7 @@ const fill=(id,heads,rows)=>{const head=tag('thead'),body=tag('tbody'),tr=tag('t
   body.append(...rows.map(({name,small,cells,me})=>{const r=tag('tr'),first=tag('td',name);if(small)first.append(tag('small',small));r.append(first,...cells.map(([big,sub],i)=>{const td=tag('td',big,{'data-l':heads[i+1]});if(sub)td.append(tag('small',sub));return td}));if(me)r.className='me';return r}));$(id).append(head,body)};
 const growth=(id,title,{skip=[],short}={})=>{const t=RESULTS.tables[title];fill(id,['Growth a year',...t.columns.slice(1)],t.rows.filter(r=>!skip.includes(r[0])).map((r,i)=>({name:r[0].replace(/ \(.*used\)| \(half.*\)| \(the crypto.*\)/,''),me:/used|Investor account/.test(r[0]),
   cells:r.slice(1).map(c=>{const p=c.split(' / ');return p.length<3?['–']:[minus(p[0]),`drop ${minus(p[2])}`+(short?'':`, Sharpe ${p[1]}`)]})})))};
-growth('t-investor','The investor account',{skip:['Donchian Ensemble']});growth('t-rule','Which trend rule',{short:1});growth('t-top','How many markets to hold',{short:1});growth('t-trader','AI Suppliers, the account AI companies');
+growth('t-investor','The investor account',{skip:['Donchian Ensemble']});growth('t-rule','Which trend rule',{short:1});growth('t-top','How many markets to hold',{short:1});growth('t-trader','AI companies, the US stock account');
 const d=RESULTS.tables['The day trader: opening-range breakouts'];
 fill('t-day',d.columns,d.rows.map(r=>({name:r[0].replace(' (used)',''),me:/used/.test(r[0])&&/volume/.test(r[0]),cells:r.slice(1).map(c=>[minus(c)])})));
 const ERAS=[['2012 to 2019','2012–2019'],['2020 to now','2020–2026'],['2026 only','2026 only']],PLACE={stocks:'US stocks',funds:'World funds',commodities:'Commodities'};

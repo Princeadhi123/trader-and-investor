@@ -1,4 +1,4 @@
-"""AI Suppliers: the US companies that sell into AI data centers, all of them, for as long as they do.
+"""AI companies: the US companies that sell into AI data centers, all of them, for as long as they do.
 
 Snowflake reads the earnings releases of the 150 most traded S&P 500 stocks in two steps (theme.py): the text
 encoder makes a shortlist, and an LLM confirms which of them really sell chips, memory, networking, servers,
@@ -23,7 +23,7 @@ MAX_STOCK = 0.15
 
 class AISuppliersStrategy(Strategy):
     key = "ai_suppliers"
-    name = "AI Suppliers"
+    name = "AI companies"
     summary = "Holds the large US companies that sell into AI data centers. Snowflake finds them in their own earnings reports."
     universe = "stocks"
     uses_ai = True

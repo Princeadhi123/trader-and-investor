@@ -153,6 +153,11 @@ def test_old_events_show_the_new_name_of_the_account(client, db):
         "AI companies: bought 1 IBM", "New AI companies plan from the close of 2026-12-24: 40 positions", "Day trader: sold 4 AXON"]
 
 
+def test_old_orders_show_the_new_name_of_the_strategy(client, db):
+    db.run("INSERT INTO orders (time, book, symbol, side, quantity, price, fee, reason) VALUES ('2026-12-23', 'trader', 'IBM', 'buy', 1, 1, 0, 'AI Suppliers')")
+    assert client.get("/api/trades?account=trader").json()["orders"][0]["reason"] == "AI companies"
+
+
 def test_the_price_chart_ends_with_the_last_day(client, panel, monkeypatch):
     monkeypatch.setattr("engine.market_data.euro_dollar", lambda: pd.Series(1.1, panel["close"].index))
     for cut in (0, 1):                                      # an even and an odd number of days

@@ -70,8 +70,8 @@ export const PARTS = {
     tech: 'Mistral Large 3 and Qwen3-Next 80B on Snowflake, llm_analyst.py',
   },
   suppliers: {
-    title: 'AI|Suppliers', sub: 'AI: encoder, LLM', wide: [728, 312, 118, 76], tall: [66, 418, 236, 36], strategy: true,
-    text: 'Steers the account AI companies. It uses an encoder and an LLM, both on Snowflake: the text encoder reads the earnings reports and makes a shortlist of 80 companies close to the AI theme, then the LLM confirms which of them really sell to AI data centers. All confirmed ones are held, and the list is renewed each month.',
+    title: 'AI|companies', sub: 'AI: encoder, LLM', wide: [728, 312, 118, 76], tall: [66, 418, 236, 36], strategy: true,
+    text: 'The strategy of the account with the same name. It uses an encoder and an LLM, both on Snowflake: the text encoder reads the earnings reports and makes a shortlist of 80 companies close to the AI theme, then the LLM confirms which of them really sell to AI data centers. All confirmed ones are held, and the list is renewed each month.',
     tech: 'Encoder: Arctic Embed. LLM: Mistral Large 3. ai_suppliers.py, theme.py',
   },
   plan: {
@@ -156,8 +156,8 @@ export const FLOWS = [
     steps: [
       ['report', 'New company accounts and earnings reports are collected.'],
       ['facts', 'AI Stock Ranker compares 36 figures of all S&P 500 companies.'],
-      ['ask', 'Snowflake reads the earnings reports: two LLMs score companies for LLM Analyst, and the text encoder and an LLM pick the companies for AI Suppliers.'],
-      ['decide', 'AI Suppliers steers the account AI companies. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
+      ['ask', 'Snowflake reads the earnings reports: two LLMs score companies for LLM Analyst, and the text encoder and an LLM pick the AI companies.'],
+      ['decide', 'The AI companies strategy has a main account of the same name. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
     ],
   },
   {
