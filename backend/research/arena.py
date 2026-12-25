@@ -30,7 +30,7 @@ PLAN = {
     "commodities": ((EARLY, LATE), ("trend_encoder_commodities", "trend_rule_commodities", "hold_commodities"),
                     (("trend_encoder_commodities", "trend_rule_commodities"),)),
 }
-EXTRA = {"ai_suppliers": "Your account AI companies"}
+EXTRA = {"ai_suppliers": "Your AI Investor account"}
 FROM = {"llm_analyst": "2025-12-31", "ai_suppliers": "2018-07-02"}          # no fair test before
 WHY = {"llm_analyst": "It could remember these years", "ai_suppliers": "Too few reports before 2018"}
 
@@ -130,7 +130,7 @@ def words(market: str, r: dict) -> dict:
     out.append(f"Best result for the risk taken: {name[best[0]]} until 2019 and {name[best[1]]} since 2020." if best[0] != best[1]
                else f"Best result for the risk taken in both periods: {name[best[0]]}.")
     if "ai_suppliers" in cells:
-        out.append("The AI companies strategy was chosen when all these years were known, so its row is not a fair test. Its paper account is.")
+        out.append("AI companies, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.")
     if r["missing"]:
         out.append("Keep in mind: there are no free prices for many companies that went bankrupt or were bought. "
                    + " and ".join(f"{share:.0%} of the index's members of {year}" for year, share in r["missing"].items())

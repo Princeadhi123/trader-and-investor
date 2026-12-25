@@ -1,4 +1,4 @@
-"""Stock Momentum: the 20 large US stocks that rose most over a year, without the last month.
+"""Strongest Stocks: the 20 large US stocks that rose most over a year, without the last month.
 
 The best known pattern in stock prices (Jegadeesh and Titman, 1993), as simple as it gets. It is the measuring
 stick for the AI methods on US stocks: a model or an LLM is only worth its cost if it beats this.
@@ -35,7 +35,7 @@ def hold_best(scores: pd.DataFrame, close: pd.DataFrame, held: int = HELD, keep:
 
 class StockMomentumStrategy(Strategy):
     key = "stock_momentum"
-    name = "Stock Momentum"
+    name = "Strongest Stocks"
     summary = "Each month, holds the 20 large US stocks that rose most over the past year. No AI: the measuring stick for the AI methods."
     universe = "stocks"
 

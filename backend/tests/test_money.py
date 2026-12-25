@@ -56,10 +56,10 @@ def test_rebalance_sells_first_and_settles_each_symbol_once(db):
     first = book.rebalance({"XNAS.DE": 0.49, "SMH.MI": 0.49}, PRICES, PRICES, {}, set())
     assert first == {"XNAS.DE", "SMH.MI"}
     # Moves everything into gold: only possible if the sales come first
-    second = book.rebalance({"4GLD.DE": 0.98}, PRICES, PRICES, {"4GLD.DE": "Global Momentum"}, set())
+    second = book.rebalance({"4GLD.DE": 0.98}, PRICES, PRICES, {"4GLD.DE": "Strongest Markets"}, set())
     held = book.positions()
     assert set(held) == {"4GLD.DE"} and second == set(PRICES)
-    assert held["4GLD.DE"]["strategy"] == "Global Momentum"
+    assert held["4GLD.DE"]["strategy"] == "Strongest Markets"
     assert held["4GLD.DE"]["quantity"] * 120 > 9000
     assert book.rebalance({"4GLD.DE": 0.98}, PRICES, PRICES, {}, second) == set()
 

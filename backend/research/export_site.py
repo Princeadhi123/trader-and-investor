@@ -28,13 +28,13 @@ OWN = {
                ("ai_suppliers", "hold_core", "sp500")),
 }
 ARENA = {"2020–2026": ("2020-01-01", LAST), "2026 only": ("2026-01-01", LAST), "2012–2019": arena.EARLY}
-TABLES = ("AI arena: US stocks", "AI arena: world funds", "AI arena: commodities", "The investor account", "Which trend rule", "How many markets to hold", "Do LLMs improve the rule?",
-          "AI companies, the US stock account", "The day trader: opening-range breakouts")
+TABLES = ("AI arena: US stocks", "AI arena: world funds", "AI arena: commodities", "The Trend Investor account", "Which trend rule", "How many markets to hold", "Do LLMs improve the rule?",
+          "The AI Investor account", "The day trader: opening-range breakouts")
 CHARTS = {
-    "results": ("investor", "2016–2026", "Investor account: growth of €10,000, backtest after costs",
-                {"investor": "Investor account", "core_trend": "Core Trend", "global_momentum": "Global Momentum", "hold_core": "Hold XNAS + SMH", "sp500": "Hold S&P 500"}),
+    "results": ("investor", "2016–2026", "Trend Investor: growth of €10,000, backtest after costs",
+                {"investor": "Trend Investor", "core_trend": "XNAS and SMH Trend", "global_momentum": "Strongest Markets", "hold_core": "Hold XNAS + SMH", "sp500": "Hold S&P 500"}),
     "arena": ("stocks", "2020–2026", "US stocks: growth of €10,000, backtest after costs",
-              {"stock_ranker": "AI Stock Ranker", "ai_suppliers": "AI companies", "stock_momentum": "Momentum, no AI", "hold_sp500": "Hold S&P 500"}),
+              {"stock_ranker": "AI Stock Ranker", "ai_suppliers": "AI companies", "stock_momentum": "Strongest Stocks", "hold_sp500": "Hold S&P 500"}),
 }
 THEMES = {
     "light": {"bg": "#ffffff", "ink": "#191919", "soft": "#666666", "grid": "#e6e6e6", "a": "#1240e0", "b": "#f47230", "c": "#00a07f", "hold": "#8a8a8a"},

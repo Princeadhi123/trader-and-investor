@@ -1,4 +1,4 @@
-"""Donchian Ensemble: nine breakout rules averaged into one signal, over 18 markets.
+"""Breakout Vote: nine breakout rules averaged into one signal, over 18 markets.
 
 The rules of "Catching Crypto Trends" (Zarattini, Pagani, Barbon, 2025), which the crypto bot also uses:
 - Each rule buys when the close is the highest of the last n days and leaves on the first close below a
@@ -53,7 +53,7 @@ def size_positions(score: pd.DataFrame, close: pd.DataFrame, risk_scale: float) 
 
 class DonchianStrategy(Strategy):
     key = "donchian"
-    name = "Donchian Ensemble"
+    name = "Breakout Vote"
     summary = "Nine breakout rules vote on each of 18 markets; calmer markets get larger positions."
 
     def __init__(self, risk_scale: float = 1.0):

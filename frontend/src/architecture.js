@@ -51,7 +51,7 @@ export const PARTS = {
   },
   rules: {
     title: 'Trend and|momentum', sub: 'plain rules', wide: [216, 312, 118, 76], tall: [66, 254, 236, 36], strategy: true,
-    text: 'Core Trend holds XNAS and SMH while each is above its 200-day average. Global Momentum holds the five strongest of 18 funds. The arena uses such rules as measuring sticks for the AI methods.',
+    text: 'XNAS and SMH Trend holds XNAS and SMH while each is above its 200-day average. Strongest Markets holds the five strongest of 18 funds. Together they steer the Trend Investor. The arena uses such rules as measuring sticks for the AI methods.',
     tech: 'core_trend.py, global_momentum.py, trend_markets.py, stock_momentum.py',
   },
   encoder: {
@@ -71,7 +71,7 @@ export const PARTS = {
   },
   suppliers: {
     title: 'AI|companies', sub: 'AI: encoder, LLM', wide: [728, 312, 118, 76], tall: [66, 418, 236, 36], strategy: true,
-    text: 'The strategy of the account with the same name. It uses an encoder and an LLM, both on Snowflake: the text encoder reads the earnings reports and makes a shortlist of 80 companies close to the AI theme, then the LLM confirms which of them really sell to AI data centers. All confirmed ones are held, and the list is renewed each month.',
+    text: 'The strategy of the AI Investor. It uses an encoder and an LLM, both on Snowflake: the text encoder reads the earnings reports and makes a shortlist of 80 companies close to the AI theme, then the LLM confirms which of them really sell to AI data centers. All confirmed ones are held, and the list is renewed each month.',
     tech: 'Encoder: Arctic Embed. LLM: Mistral Large 3. ai_suppliers.py, theme.py',
   },
   plan: {
@@ -85,7 +85,7 @@ export const PARTS = {
     tech: 'backtester.py, simulator.py',
   },
   daytrader: {
-    title: 'Day trader', short: 'practice', sub: 'practice account', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
+    title: 'Day Trader', short: 'practice', sub: 'practice account', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
     text: 'Follows the day-trader skill: finds the stocks with the most unusual volume, waits for a breakout, checks news and risk, and closes everything the same day. It lost money in tests, so it only practises.',
     tech: 'day_trader.py and the skill\'s own tools',
   },
@@ -96,7 +96,7 @@ export const PARTS = {
   },
   accounts: {
     title: '13 paper accounts', short: 'cash and holdings', sub: 'cash, holdings, trades', wide: [618, 560, 228, 70], tall: [148, 684, 164, 56],
-    text: 'Investor and AI companies are your total. The day trader and the ten accounts of the AI arena are practice. Everything is saved, so a restart carries on where it stopped.',
+    text: 'Trend Investor and AI Investor are your total. The day trader and the ten accounts of the AI arena are practice. Everything is saved, so a restart carries on where it stopped.',
     tech: 'SQLite, data/trading.db',
   },
   web: {
@@ -157,11 +157,11 @@ export const FLOWS = [
       ['report', 'New company accounts and earnings reports are collected.'],
       ['facts', 'AI Stock Ranker compares 36 figures of all S&P 500 companies.'],
       ['ask', 'Snowflake reads the earnings reports: two LLMs score companies for LLM Analyst, and the text encoder and an LLM pick the AI companies.'],
-      ['decide', 'The AI companies strategy has a main account of the same name. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
+      ['decide', 'AI companies steers the AI Investor. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
     ],
   },
   {
-    id: 'day', name: 'The day trader', parts: ['yahoo', 'alpaca', 'live', 'daytrader', 'orders', 'accounts'],
+    id: 'day', name: 'The Day Trader', parts: ['yahoo', 'alpaca', 'live', 'daytrader', 'orders', 'accounts'],
     intro: 'Runs from the opening in New York until five minutes before the close. It has its own practice account.',
     steps: [
       ['live', 'It scans the 300 most traded US stocks for unusual volume in the first 15 minutes.'],

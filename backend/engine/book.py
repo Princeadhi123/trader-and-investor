@@ -40,9 +40,9 @@ class BookInfo:
 
 MAIN = ("investor", "trader", "daytrade")
 BOOKS = {
-    "investor": BookInfo("investor", "Investor", "EUR", config.INVESTOR_CASH_EUR),
-    "trader": BookInfo("trader", "AI companies", "USD", config.TRADER_CASH_USD),
-    "daytrade": BookInfo("daytrade", "Day trader", "USD", config.TRADER_CASH_USD, practice=True),
+    "investor": BookInfo("investor", "Trend Investor", "EUR", config.INVESTOR_CASH_EUR),
+    "trader": BookInfo("trader", "AI Investor", "USD", config.TRADER_CASH_USD),
+    "daytrade": BookInfo("daytrade", "Day Trader", "USD", config.TRADER_CASH_USD, practice=True),
     **{name: BookInfo(name, STRATEGIES[c.strategy].name, "EUR", arena.START_CASH, practice=True) for name, c in arena.ACCOUNTS.items()},
 }
 

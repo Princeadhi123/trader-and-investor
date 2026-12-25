@@ -12,6 +12,7 @@ from typing import Optional
 import pandas as pd
 
 from engine import arena, market_data, sessions, universe
+from engine.book import BOOKS
 from engine.db import Database, now
 from engine.instruments import COMMODITIES, FUNDS, Fund
 from engine.market_data import Panel
@@ -185,7 +186,7 @@ class Planner:
         plan = {"day": day, "mix": mix, "made_at": now(), "targets": targets, "parts": parts, "signals": signals, "done": []}
         self.db.set(f"plan:{book}", plan)
         if book not in arena.ACCOUNTS:
-            self.db.event("plan", f"{'AI companies' if book == 'trader' else book.capitalize()}: new plan from the close of {day}, {len(targets)} positions, {1 - sum(targets.values()):.0%} cash")
+            self.db.event("plan", f"{BOOKS[book].title}: new plan from the close of {day}, {len(targets)} positions, {1 - sum(targets.values()):.0%} cash")
         return plan
 
     def make_arena(self) -> int:

@@ -30,10 +30,10 @@ export default function DayTrader() {
   const [date, setDate] = useState('')
   const { data, error } = useApi(`/day${date ? `?date=${date}` : ''}`)
   const { data: book, error: broken } = useApi('/books/daytrade')
-  if (!data || !book) return <Page title="Day trader"><Loading error={error || broken} /></Page>
+  if (!data || !book) return <Page title="Day Trader"><Loading error={error || broken} /></Page>
   const { results } = data
   return (
-    <Page title="Day trader" error={error} subtitle="The day-trader skill, run end to end: scan, breakout, exit plan, replay, news, size, risk check, paper fill."
+    <Page title="Day Trader" error={error} subtitle="The day-trader skill, run end to end: scan, breakout, exit plan, replay, news, size, risk check, paper fill."
       actions={data.dates.length > 0 && <select aria-label="Day" className="field !w-auto" value={data.date} onChange={e => setDate(e.target.value)}>{data.dates.map(d => <option key={d} value={d}>{day(d)}</option>)}</select>}>
       <Notice>This strategy lost money in our test of the last 43 trading days (7,322 breakouts, about 0.1 of the risked amount lost per trade). It runs as practice and does not count towards your total.</Notice>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">

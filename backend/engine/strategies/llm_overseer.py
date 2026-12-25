@@ -1,4 +1,4 @@
-"""LLM Overseer: a panel of open-weight LLMs reviews the Global Momentum portfolio every week.
+"""Weekly LLM Vote: a panel of open-weight LLMs reviews the Strongest Markets portfolio every week.
 
 Studies from 2026 agree that LLM agents who pick trades freely earn market exposure, not skill (arXiv
 2611.19530, 2510.02209, 2505.07078). So the momentum rule picks the markets, and the models, through
@@ -125,8 +125,8 @@ def save_decisions(path: Path, decisions: dict[str, dict]) -> None:
 
 class LLMOverseerStrategy(Strategy):
     key = "llm_overseer"
-    name = "LLM Overseer"
-    summary = "Global Momentum, with each position scaled once a week by the average vote of three LLMs on Snowflake."
+    name = "Weekly LLM Vote"
+    summary = "Strongest Markets, with each position scaled once a week by the average vote of three LLMs on Snowflake."
     uses_ai = True
 
     def __init__(self):
@@ -170,7 +170,7 @@ class LLMOverseerStrategy(Strategy):
         if key in self.decisions() or not (weights > 0).any():
             return
         if not llm_client.is_configured():
-            logger.warning("LLM Overseer: Snowflake is not configured, running the plain rule")
+            logger.warning("Weekly LLM Vote: Snowflake is not configured, running the plain rule")
             return
         now = pd.Timestamp.now()
         if self._last_attempt is not None and now - self._last_attempt < pd.Timedelta(minutes=RETRY_MINUTES):
@@ -185,14 +185,14 @@ class LLMOverseerStrategy(Strategy):
                     return parse_reply(llm_client.complete(prompt, model, MAX_TOKENS), labels)
                 except (llm_client.LLMError, ValueError, KeyError, TypeError, AttributeError) as exc:
                     error = exc
-            logger.warning("LLM Overseer: no vote from %s (%s)", model, error)
+            logger.warning("Weekly LLM Vote: no vote from %s (%s)", model, error)
             return None
         with ThreadPoolExecutor(len(MODELS)) as pool:
             votes = {m: v for m, v in zip(MODELS, pool.map(vote, MODELS)) if v}
         try:
             decision = combine_votes(votes)
         except ValueError as exc:
-            logger.warning("LLM Overseer: %s, running the plain rule", exc)
+            logger.warning("Weekly LLM Vote: %s, running the plain rule", exc)
             return
         save_decisions(LIVE_FILE, {**load_decisions(LIVE_FILE), key: decision})
-        logger.info("LLM Overseer %s, %d of %d models: %s", key, len(votes), len(MODELS), decision["view"])
+        logger.info("Weekly LLM Vote %s, %d of %d models: %s", key, len(votes), len(MODELS), decision["view"])

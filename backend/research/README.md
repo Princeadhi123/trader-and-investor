@@ -22,13 +22,13 @@ The three leading methods were built and tested. In none of the three markets di
 
 Is the AI needed here? Not by the evidence so far.
 
-AI Stock Ranker against Stock Momentum: -2.7% a year from 2012 to 2019 (t -0.6); -6.1% a year since 2020 (t -0.7); +2.1% a year in 2026 (t +0.1). The AI did not help.
+AI Stock Ranker against Strongest Stocks: -2.7% a year from 2012 to 2019 (t -0.6); -6.1% a year since 2020 (t -0.7); +2.1% a year in 2026 (t +0.1). The AI did not help.
 
-LLM Analyst against Stock Momentum: +6.3% a year in 2026 (t +0.2). A t-value under 2 can be chance, so this is no proof that the AI helps.
+LLM Analyst against Strongest Stocks: +6.3% a year in 2026 (t +0.2). A t-value under 2 can be chance, so this is no proof that the AI helps.
 
 Best result for the risk taken in both periods: Hold the S&P 500.
 
-The AI companies strategy was chosen when all these years were known, so its row is not a fair test. Its paper account is.
+AI companies, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.
 
 Keep in mind: there are no free prices for many companies that went bankrupt or were bought. 26% of the index's members of 2012 and 9% of the index's members of 2020 are missing. That makes every method that picks stocks look better than it was, compared with holding the index.
 
@@ -37,7 +37,7 @@ Keep in mind: there are no free prices for many companies that went bankrupt or 
 | AI Stock Ranker | +14.6% / 0.87 / -33% | +11.0% / 0.52 / -45% | +44.1% / 1.82 / -11% |
 | LLM Analyst | – | – | +46.4% / 1.21 / -29% |
 | AI companies | – | +26.4% / 0.93 / -33% | +40.6% / 1.08 / -27% |
-| Stock Momentum | +17.7% / 0.96 / -28% | +17.2% / 0.63 / -44% | +27.2% / 0.70 / -44% |
+| Strongest Stocks | +17.7% / 0.96 / -28% | +17.2% / 0.63 / -44% | +27.2% / 0.70 / -44% |
 | Hold the S&P 500 | +16.3% / 1.08 / -19% | +14.4% / 0.86 / -33% | +19.1% / 1.31 / -8% |
 
 ## AI arena: world funds
@@ -107,18 +107,18 @@ One reason is that the models like almost every company: 92% of their scores are
 | Qwen3-Next 80B | -0.015 | -0.5 | 6 of 12 | +0.52% | +0.6 | 7 of 12 |
 | Plain momentum, no AI | +0.034 | +0.4 | 8 of 12 | +1.83% | +0.5 | 9 of 12 |
 
-## The investor account
+## The Trend Investor account
 
-Holding XNAS and SMH made the most money. The investor account gave up part of that growth and in return had a much smaller largest drop, in both periods.
+Holding XNAS and SMH made the most money. The Trend Investor gave up part of that growth and in return had a much smaller largest drop, in both periods.
 
-Core Trend was chosen on 2007 to 2015 only. The years after that confirmed it, which is a fairer test than picking the best rule on all years.
+XNAS and SMH Trend was chosen on 2007 to 2015 only. The years after that confirmed it, which is a fairer test than picking the best rule on all years.
 
 | Growth a year / Sharpe / largest drop | 2007 to 2015 | 2016 to 2026 | 2024 to 2026 |
 |---|---|---|---|
-| Investor account (half Core Trend, half Global Momentum) | +10.3% / 0.73 / -19% | +16.6% / 1.03 / -18% | +27.7% / 1.36 / -18% |
-| Core Trend | +8.8% / 0.62 / -26% | +19.0% / 0.95 / -26% | +23.4% / 1.03 / -22% |
-| Global Momentum | +11.5% / 0.72 / -21% | +14.3% / 0.89 / -17% | +33.4% / 1.51 / -15% |
-| Donchian Ensemble | +1.6% / 0.25 / -14% | +3.1% / 0.47 / -12% | +8.5% / 1.03 / -9% |
+| Trend Investor (half XNAS and SMH Trend, half Strongest Markets) | +10.3% / 0.73 / -19% | +16.6% / 1.03 / -18% | +27.7% / 1.36 / -18% |
+| XNAS and SMH Trend | +8.8% / 0.62 / -26% | +19.0% / 0.95 / -26% | +23.4% / 1.03 / -22% |
+| Strongest Markets | +11.5% / 0.72 / -21% | +14.3% / 0.89 / -17% | +33.4% / 1.51 / -15% |
+| Breakout Vote | +1.6% / 0.25 / -14% | +3.1% / 0.47 / -12% | +8.5% / 1.03 / -9% |
 | Hold XNAS + SMH | +11.4% / 0.56 / -52% | +25.8% / 0.95 / -34% | +30.5% / 1.02 / -31% |
 | Hold S&P 500 | +8.2% / 0.46 / -51% | +14.3% / 0.89 / -34% | +18.0% / 1.16 / -23% |
 
@@ -152,10 +152,10 @@ So the votes are collected and shown every week, but not traded. The engine can 
 
 | Growth a year / Sharpe / largest drop | 2016 to 2020 | 2021 to Apr 2026 | All | Since May 2026, unseen |
 |---|---|---|---|---|
-| Global Momentum, plain rule | +8.4% / 0.68 / -16% | +22.0% / 1.20 / -17% | +14.8% / 0.92 / -17% | +8.6% / 0.45 / -15% |
-| LLM Overseer, three votes a week | +7.9% / 0.68 / -15% | +19.1% / 1.11 / -19% | +13.5% / 0.90 / -18% | +7.9% / 0.44 / -15% |
+| Strongest Markets, plain rule | +8.4% / 0.68 / -16% | +22.0% / 1.20 / -17% | +14.8% / 0.92 / -17% | +8.6% / 0.45 / -15% |
+| Weekly LLM Vote, three models | +7.9% / 0.68 / -15% | +19.1% / 1.11 / -19% | +13.5% / 0.90 / -18% | +7.9% / 0.44 / -15% |
 
-## AI companies, the US stock account
+## The AI Investor account
 
 Snowflake's encoder read 11,798 earnings releases and made a shortlist of 80 stocks close to the theme. An LLM then rated what each company sells. Confirmed today: ADI, AMAT, AMD, AMZN, ANET, APH, AVGO, BE, CDNS, CIEN, COHR, CSCO, DELL, EQIX, ETN, GEV, GOOG, HPE, IBM, INTC, KLAC, LITE, LRCX, MCHP, META, MPWR, MRVL, MSFT, MU, NVDA, ON, ORCL, SMCI, SNDK, SNPS, STX, TER, TXN, VRT, WDC.
 

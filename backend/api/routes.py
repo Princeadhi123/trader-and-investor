@@ -17,6 +17,11 @@ from engine.strategies import STRATEGIES, book_of, stock_ranker, trend_encoder
 from engine.trading_engine import TradingEngine
 
 router = APIRouter(prefix="/api")
+# Until 25 December 2026 accounts and strategies had other names, which are saved in old events and orders
+OLD_ACCOUNTS = {"Investor": "Trend Investor", "investor": "Trend Investor", "Trader": "AI Investor", "trader": "AI Investor", "AI companies": "AI Investor", "Day trader": "Day Trader"}
+OLD_STRATEGIES = {"AI Suppliers": "AI companies", "Core Trend": "XNAS and SMH Trend", "Global Momentum": "Strongest Markets", "Donchian Ensemble": "Breakout Vote",
+                  "LLM Overseer": "Weekly LLM Vote", "Stock Momentum": "Strongest Stocks"}
+
 BookName = Literal[tuple(BOOKS)]
 
 
@@ -85,15 +90,16 @@ def trades(request: Request, limit: int = 300, account: Literal[("main", "arena"
         info = BOOKS[row["book"]]
         row["name"], row["currency"], row["account"] = display_name(row["symbol"]), info.currency, info.title
         row.pop("details", None)
-        row["reason"] = (row["reason"] or "").replace("AI Suppliers", "AI companies")     # its name until 25 December 2026
+        for old, name in OLD_STRATEGIES.items():
+            row["reason"] = (row["reason"] or "").replace(old, name)
     return {"closed": closed, "orders": orders, "limit": limit}
 
 
 @router.get("/events")
 def events(request: Request, limit: int = 60):
     rows = engine_of(request).db.rows("SELECT * FROM events ORDER BY id DESC LIMIT ?", min(max(limit, 1), 500))
-    for row in rows:                                         # the account AI companies was called Trader until 25 December 2026
-        row["text"] = re.sub(r"^New trader plan", "New AI companies plan", re.sub(r"^Trader: ", "AI companies: ", row["text"]))
+    for row in rows:
+        row["text"] = re.sub(r"^(New )?(Investor|investor|Trader|trader|AI companies|Day trader)(?=:| plan)", lambda m: (m[1] or "") + OLD_ACCOUNTS[m[2]], row["text"])
     return rows
 
 

@@ -47,10 +47,10 @@
    "text": [
     "20 stocks at a time from the S&P 500, chosen once a month. AI companies and momentum choose among the 150 most traded.",
     "Is the AI needed here? Not by the evidence so far.",
-    "AI Stock Ranker against Stock Momentum: -2.7% a year from 2012 to 2019 (t -0.6); -6.1% a year since 2020 (t -0.7); +2.1% a year in 2026 (t +0.1). The AI did not help.",
-    "LLM Analyst against Stock Momentum: +6.3% a year in 2026 (t +0.2). A t-value under 2 can be chance, so this is no proof that the AI helps.",
+    "AI Stock Ranker against Strongest Stocks: -2.7% a year from 2012 to 2019 (t -0.6); -6.1% a year since 2020 (t -0.7); +2.1% a year in 2026 (t +0.1). The AI did not help.",
+    "LLM Analyst against Strongest Stocks: +6.3% a year in 2026 (t +0.2). A t-value under 2 can be chance, so this is no proof that the AI helps.",
     "Best result for the risk taken in both periods: Hold the S&P 500.",
-    "The AI companies strategy was chosen when all these years were known, so its row is not a fair test. Its paper account is.",
+    "AI companies, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.",
     "Keep in mind: there are no free prices for many companies that went bankrupt or were bought. 26% of the index's members of 2012 and 9% of the index's members of 2020 are missing. That makes every method that picks stocks look better than it was, compared with holding the index."
    ],
    "table": {
@@ -80,7 +80,7 @@
       "+40.6% / 1.08 / -27%"
      ],
      [
-      "Stock Momentum",
+      "Strongest Stocks",
       "+17.7% / 0.96 / -28%",
       "+17.2% / 0.63 / -44%",
       "+27.2% / 0.70 / -44%"
@@ -298,7 +298,7 @@
    ]
   },
   {
-   "title": "The investor account",
+   "title": "The Trend Investor account",
    "table": {
     "columns": [
      "Growth a year / Sharpe / largest drop",
@@ -308,25 +308,25 @@
     ],
     "rows": [
      [
-      "Investor account (half Core Trend, half Global Momentum)",
+      "Trend Investor (half XNAS and SMH Trend, half Strongest Markets)",
       "+10.3% / 0.73 / -19%",
       "+16.6% / 1.03 / -18%",
       "+27.7% / 1.36 / -18%"
      ],
      [
-      "Core Trend",
+      "XNAS and SMH Trend",
       "+8.8% / 0.62 / -26%",
       "+19.0% / 0.95 / -26%",
       "+23.4% / 1.03 / -22%"
      ],
      [
-      "Global Momentum",
+      "Strongest Markets",
       "+11.5% / 0.72 / -21%",
       "+14.3% / 0.89 / -17%",
       "+33.4% / 1.51 / -15%"
      ],
      [
-      "Donchian Ensemble",
+      "Breakout Vote",
       "+1.6% / 0.25 / -14%",
       "+3.1% / 0.47 / -12%",
       "+8.5% / 1.03 / -9%"
@@ -346,8 +346,8 @@
     ]
    },
    "text": [
-    "Holding XNAS and SMH made the most money. The investor account gave up part of that growth and in return had a much smaller largest drop, in both periods.",
-    "Core Trend was chosen on 2007 to 2015 only. The years after that confirmed it, which is a fairer test than picking the best rule on all years."
+    "Holding XNAS and SMH made the most money. The Trend Investor gave up part of that growth and in return had a much smaller largest drop, in both periods.",
+    "XNAS and SMH Trend was chosen on 2007 to 2015 only. The years after that confirmed it, which is a fairer test than picking the best rule on all years."
    ]
   },
   {
@@ -442,14 +442,14 @@
     ],
     "rows": [
      [
-      "Global Momentum, plain rule",
+      "Strongest Markets, plain rule",
       "+8.4% / 0.68 / -16%",
       "+22.0% / 1.20 / -17%",
       "+14.8% / 0.92 / -17%",
       "+8.6% / 0.45 / -15%"
      ],
      [
-      "LLM Overseer, three votes a week",
+      "Weekly LLM Vote, three models",
       "+7.9% / 0.68 / -15%",
       "+19.1% / 1.11 / -19%",
       "+13.5% / 0.90 / -18%",
@@ -463,7 +463,7 @@
    ]
   },
   {
-   "title": "AI companies, the US stock account",
+   "title": "The AI Investor account",
    "table": {
     "columns": [
      "Growth a year / Sharpe / largest drop",

@@ -1,4 +1,4 @@
-"""Global Momentum: each month, move into the strongest markets.
+"""Strongest Markets: each month, move into the strongest markets.
 
 Momentum is the best documented pattern across stocks, commodities and bonds (Asness, Moskowitz and
 Pedersen, 2013; Antonacci's Dual Momentum; Faber's tactical allocation). The usual settings are used as
@@ -21,7 +21,7 @@ def strength(close: pd.DataFrame) -> pd.DataFrame:
 
 class GlobalMomentumStrategy(Strategy):
     key = "global_momentum"
-    name = "Global Momentum"
+    name = "Strongest Markets"
     summary = "Each month, holds the 5 strongest of 18 markets: stocks, commodities and bonds, all in euros."
 
     def __init__(self, top: int = 5):

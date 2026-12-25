@@ -38,7 +38,7 @@ def test_a_plan_is_traded_once_and_shown(client, db):
     assert len(db.rows("SELECT * FROM orders")) == 1
     book = client.get("/api/books/investor").json()
     assert book["positions"][0]["symbol"] == "XNAS.DE" and book["plan"]["done"] == ["XNAS.DE"]
-    assert db.row("SELECT strategy FROM positions")["strategy"] == "Core Trend"
+    assert db.row("SELECT strategy FROM positions")["strategy"] == "XNAS and SMH Trend"
     status = client.get("/api/status").json()
     assert status["total"] == pytest.approx(status["books"]["investor"]["value"] + 10_000 / 1.25)      # practice is left out
 
@@ -150,12 +150,12 @@ def test_old_events_show_the_new_name_of_the_account(client, db):
     for text in ("Day trader: sold 4 AXON", "New trader plan from the close of 2026-12-24: 40 positions", "Trader: bought 1 IBM"):
         db.event("trade", text)
     assert [e["text"] for e in client.get("/api/events?limit=3").json()] == [
-        "AI companies: bought 1 IBM", "New AI companies plan from the close of 2026-12-24: 40 positions", "Day trader: sold 4 AXON"]
+        "AI Investor: bought 1 IBM", "New AI Investor plan from the close of 2026-12-24: 40 positions", "Day Trader: sold 4 AXON"]
 
 
 def test_old_orders_show_the_new_name_of_the_strategy(client, db):
-    db.run("INSERT INTO orders (time, book, symbol, side, quantity, price, fee, reason) VALUES ('2026-12-23', 'trader', 'IBM', 'buy', 1, 1, 0, 'AI Suppliers')")
-    assert client.get("/api/trades?account=trader").json()["orders"][0]["reason"] == "AI companies"
+    db.run("INSERT INTO orders (time, book, symbol, side, quantity, price, fee, reason) VALUES ('2026-12-23', 'trader', 'IBM', 'buy', 1, 1, 0, 'AI Suppliers + Stock Momentum')")
+    assert client.get("/api/trades?account=trader").json()["orders"][0]["reason"] == "AI companies + Strongest Stocks"
 
 
 def test_the_price_chart_ends_with_the_last_day(client, panel, monkeypatch):

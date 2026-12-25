@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-label="Investor account: growth of €10,000, backtest after costs" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 400" role="img" aria-label="Trend Investor: growth of €10,000, backtest after costs" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="880" height="400" fill="#ffffff"/>
-<text x="70" y="26" fill="#191919" font-size="16" font-weight="600">Investor account: growth of €10,000, backtest after costs</text>
+<text x="70" y="26" fill="#191919" font-size="16" font-weight="600">Trend Investor: growth of €10,000, backtest after costs</text>
 <line x1="70" x2="675" y1="366.0" y2="366.0" stroke="#e6e6e6"/>
 <text x="62" y="370" fill="#666666" font-size="12" text-anchor="end">€0</text>
 <line x1="70" x2="675" y1="321.7" y2="321.7" stroke="#e6e6e6"/>
@@ -31,11 +31,11 @@
 <path d="M678,146.7 L689,146.7 H699" fill="none" stroke="#00a07f" stroke-width="2"/>
 <text x="705" y="151" fill="#191919" font-size="13" >Hold XNAS + SMH +1138%</text>
 <path d="M678,247.1 L689,245.6 H699" fill="none" stroke="#1240e0" stroke-width="2"/>
-<text x="705" y="250" fill="#191919" font-size="13" >Core Trend +571%</text>
+<text x="705" y="250" fill="#191919" font-size="13" >XNAS and SMH Trend +571%</text>
 <path d="M678,270.2 L689,264.6 H699" fill="none" stroke="#191919" stroke-width="2"/>
-<text x="705" y="269" fill="#191919" font-size="13" >Investor account +441%</text>
+<text x="705" y="269" fill="#191919" font-size="13" >Trend Investor +441%</text>
 <path d="M678,289.5 L689,283.6 H699" fill="none" stroke="#f47230" stroke-width="2"/>
-<text x="705" y="288" fill="#191919" font-size="13" >Global Momentum +332%</text>
+<text x="705" y="288" fill="#191919" font-size="13" >Strongest Markets +332%</text>
 <path d="M678,289.5 L689,302.6 H699" fill="none" stroke="#8a8a8a" stroke-width="2"/>
 <text x="705" y="307" fill="#191919" font-size="13" >Hold S&amp;P 500 +332%</text>
 </svg>

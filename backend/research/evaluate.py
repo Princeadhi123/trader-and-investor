@@ -111,22 +111,22 @@ def analyst_section() -> dict:
 def funds_section() -> list[dict]:
     panel = backtester.panel_of("funds")
     mix = lambda m: backtester.mixed_weights(m)[0]
-    main = compare({"Investor account (half Core Trend, half Global Momentum)": mix({"core_trend": .5, "global_momentum": .5}),
-                    "Core Trend": mix({"core_trend": 1.0}), "Global Momentum": mix({"global_momentum": 1.0}),
-                    "Donchian Ensemble": mix({"donchian": 1.0}), **{k: v for k, v in HOLD.items()}}, FUND_ERAS, panel)
+    main = compare({"Trend Investor (half XNAS and SMH Trend, half Strongest Markets)": mix({"core_trend": .5, "global_momentum": .5}),
+                    "XNAS and SMH Trend": mix({"core_trend": 1.0}), "Strongest Markets": mix({"global_momentum": 1.0}),
+                    "Breakout Vote": mix({"donchian": 1.0}), **{k: v for k, v in HOLD.items()}}, FUND_ERAS, panel)
     trend = compare({"200 days, 3% band (used)": CoreTrendStrategy().weights_history(panel),
                      "200 days, no band": CoreTrendStrategy((200,), 0).weights_history(panel),
                      "100 days": CoreTrendStrategy((100,), 0).weights_history(panel),
                      "50, 100 and 200 days (the crypto bot's rule)": CoreTrendStrategy((50, 100, 200), 0).weights_history(panel)}, FUND_ERAS, panel)
     top = compare({f"Strongest {k}{' (used)' if k == 5 else ''}": GlobalMomentumStrategy(k).weights_history(panel) for k in (3, 4, 5, 6)}, FUND_ERAS, panel)
     plain, voted = mix({"global_momentum": 1.0}), mix({"llm_overseer": 1.0})
-    llm = compare({"Global Momentum, plain rule": plain, "LLM Overseer, three votes a week": voted},
+    llm = compare({"Strongest Markets, plain rule": plain, "Weekly LLM Vote, three models": voted},
                   (("2016-01-08", "2020-12-31"), ("2021-01-01", "2026-04-30"), ("2016-01-08", LAST), ("2026-05-01", LAST)), panel)
     llm["columns"] = ["Growth a year / Sharpe / largest drop", "2016 to 2020", "2021 to Apr 2026", "All", "Since May 2026, unseen"]
     return [
-        {"title": "The investor account", "table": main, "text": [
-            "Holding XNAS and SMH made the most money. The investor account gave up part of that growth and in return had a much smaller largest drop, in both periods.",
-            "Core Trend was chosen on 2007 to 2015 only. The years after that confirmed it, which is a fairer test than picking the best rule on all years."]},
+        {"title": "The Trend Investor account", "table": main, "text": [
+            "Holding XNAS and SMH made the most money. The Trend Investor gave up part of that growth and in return had a much smaller largest drop, in both periods.",
+            "XNAS and SMH Trend was chosen on 2007 to 2015 only. The years after that confirmed it, which is a fairer test than picking the best rule on all years."]},
         {"title": "Which trend rule", "table": trend, "text": ["The crypto bot's rule was tried first. It leaves stock funds too often and buys them back higher."]},
         {"title": "How many markets to hold", "table": top, "text": ["Neighbouring settings give similar results, so the choice of five is not a lucky one. Three did best since 2024 because semiconductors and Korea led. That can turn quickly."]},
         {"title": "Do LLMs improve the rule?", "table": llm, "text": [
@@ -157,7 +157,7 @@ def stocks_section() -> list[dict]:
     now = ", ".join(sorted(group.columns[group.iloc[-1]]))
     text = earnings_text.run(panel)
     return [
-        {"title": "AI companies, the US stock account", "table": table, "text": [
+        {"title": "The AI Investor account", "table": table, "text": [
             f"Snowflake's encoder read {len(earnings_text.filings.load()[0]):,} earnings releases and made a shortlist of 80 stocks close to the theme. An LLM then rated what each company sells. Confirmed today: {now}.",
             "It did about as well as holding XNAS and SMH, and much better than the average stock. Most of its profit is the AI theme itself, which you already own.",
             "This strategy has no unseen test yet. About 20 versions were compared. The first, with the encoder alone, did worse than holding XNAS and SMH and let in a health-care landlord and a gold miner, so the LLM step was added. All of that happened after seeing the results of both periods. The live paper account is its first real test.",

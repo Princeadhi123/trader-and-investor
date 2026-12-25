@@ -14,12 +14,12 @@ The dashboard needs a login. Its certificate comes from [Let's Encrypt](https://
 
 | Account | Starts with | What it does |
 |---|---|---|
-| Investor | €10,000 | **Core Trend** holds XNAS and SMH while each is above its 200-day average. **Global Momentum** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each |
-| AI companies | $10,000 | Holds the large US companies that sell into AI data centers |
+| Trend Investor | €10,000 | **XNAS and SMH Trend** holds XNAS and SMH while each is above its 200-day average. **Strongest Markets** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each |
+| AI Investor | $10,000 | **AI companies** holds the large US companies that sell into AI data centers |
 | AI arena, ten accounts | €10,000 each, practice | Three AI methods in three markets, next to the same trade without AI and next to buying and waiting |
-| Day trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
+| Day Trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
 
-Only Investor and AI companies count towards the total. The accounts opened on 23 and 24 December 2026, so they are too young to judge.
+Only Trend Investor and AI Investor count towards the total. The accounts opened on 23 and 24 December 2026, so they are too young to judge.
 
 **What it costs to run**
 
@@ -61,7 +61,7 @@ The picture is [interactive on the results page](https://princeadhi123.github.io
 <a href="https://princeadhi123.github.io/trader-and-investor/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/results-dark.svg">
-    <img src="docs/results-light.svg" alt="Investor account: growth of 10,000 euros from January 2016 to December 2026, after costs">
+    <img src="docs/results-light.svg" alt="Trend Investor: growth of 10,000 euros from January 2016 to December 2026, after costs">
   </picture>
 </a>
 
@@ -70,13 +70,13 @@ The picture is [interactive on the results page](https://princeadhi123.github.io
 | Strategy | Return | A year | Worst drop | Sharpe |
 |---|---|---|---|---|
 | Hold XNAS + SMH, for comparison | +1,138% | +25.8% | -34% | 0.95 |
-| Core Trend | +571% | +19.0% | -26% | 0.95 |
-| **Investor account** (half Core Trend, half Global Momentum) | **+441%** | +16.6% | -18% | 1.03 |
-| Global Momentum | +332% | +14.3% | -17% | 0.89 |
+| XNAS and SMH Trend | +571% | +19.0% | -26% | 0.95 |
+| **Trend Investor** (half XNAS and SMH Trend, half Strongest Markets) | **+441%** | +16.6% | -18% | 1.03 |
+| Strongest Markets | +332% | +14.3% | -17% | 0.89 |
 | Hold S&P 500, for comparison | +332% | +14.3% | -34% | 0.89 |
 
-- **Holding XNAS and SMH made the most money.** The investor account gave up part of that and in return had a largest drop about half as deep.
-- **Core Trend was chosen on 2007 to 2015 only.** The years after that confirmed it.
+- **Holding XNAS and SMH made the most money.** The Trend Investor gave up part of that and in return had a largest drop about half as deep.
+- **XNAS and SMH Trend was chosen on 2007 to 2015 only.** The years after that confirmed it.
 
 ### Does the AI help?
 
@@ -100,13 +100,13 @@ The picture is [interactive on the results page](https://princeadhi123.github.io
   </picture>
 </a>
 
-The AI companies strategy was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
+AI companies, the strategy of the AI Investor, was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
 
 Everything that was tried, good and bad, is on the [results page](https://princeadhi123.github.io/trader-and-investor/), on the dashboard's **Research notes** page and in the [research README](backend/research/README.md), with the method and its limits.
 
 ## Screenshots
 
-The dashboard with the paper accounts of 24 December 2026. Select a picture to see it larger.
+The dashboard with the paper accounts of 25 December 2026. Select a picture to see it larger.
 
 <table>
   <tr>
@@ -114,7 +114,7 @@ The dashboard with the paper accounts of 24 December 2026. Select a picture to s
     <td width="50%" align="center" valign="top"><b>AI arena</b><br><br><a href="docs/arena.jpg"><img src="docs/arena.jpg" width="100%" alt="The AI arena, with each AI method next to the same trade without AI"></a></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><b>Backtesting lab</b><br><br><a href="docs/backtest.jpg"><img src="docs/backtest.jpg" width="100%" alt="A backtest of the investor account since 2016"></a></td>
+    <td width="50%" align="center" valign="top"><b>Backtesting lab</b><br><br><a href="docs/backtest.jpg"><img src="docs/backtest.jpg" width="100%" alt="A backtest of the Trend Investor since 2016"></a></td>
     <td width="50%" align="center" valign="top"><b>Strategies</b><br><br><a href="docs/strategies.jpg"><img src="docs/strategies.jpg" width="100%" alt="The strategies and how the money is split between them"></a></td>
   </tr>
 </table>
@@ -169,15 +169,15 @@ Choose how each account splits its money on the **Strategies** page.
 
 | Strategy | What it does | Market |
 |---|---|---|
-| **Core Trend** | Holds each fund while it is above its 200-day average, with a 3% band | XNAS and SMH |
-| **Global Momentum** | Holds the 5 strongest funds | 18 euro funds |
+| **XNAS and SMH Trend** | Holds each fund while it is above its 200-day average, with a 3% band | XNAS and SMH |
+| **Strongest Markets** | Holds the 5 strongest funds, known as momentum | 18 euro funds |
 | **AI companies** | A text encoder makes a shortlist from earnings reports, an LLM confirms what each company sells | 150 most traded US stocks |
 | **AI Stock Ranker** | Decision trees rank all companies by 36 figures and hold the best 20, once a month | S&P 500 |
 | **LLM Analyst** | Two LLMs read reports, accounts and prices and hold the best 20, once a month | 150 most traded US stocks |
 | **Trend Encoder** | A small Transformer, trained on 74 markets, decides once a week how much of each to hold | 18 funds, 14 commodities |
-| **Stock Momentum, Trend Rule** | The same trades without AI, as measuring sticks | The same markets |
-| **LLM Overseer** | Three LLMs vote on Global Momentum once a week. Shown, not traded | 18 euro funds |
-| **Donchian Ensemble** | Many breakout rules vote, as in the [crypto trading bot](https://github.com/Princeadhi123/Crypto-trading-bot). Not used by default | 18 euro funds |
+| **Strongest Stocks, Trend Rule** | The same trades without AI, as measuring sticks | The same markets |
+| **Weekly LLM Vote** | Three LLMs vote on Strongest Markets once a week. Shown, not traded | 18 euro funds |
+| **Breakout Vote** | Many breakout rules vote, as in the [crypto trading bot](https://github.com/Princeadhi123/Crypto-trading-bot). Not used by default | 18 euro funds |
 
 The two trained models are ready up to the end of 2027. After that, train them once a year with the newest data: `python -m research.yearly` in the `backend` folder (about 20 minutes, needs `requirements-dev.txt`). The dashboard reminds you.
 
@@ -186,9 +186,9 @@ The two trained models are ready up to the end of 2027. After that, train them o
 | Part | Model | Effect on trades |
 |---|---|---|
 | Text encoder reads earnings releases from the SEC | `snowflake-arctic-embed-l-v2.0-8k` | Makes a shortlist of stocks close to the AI theme |
-| LLM reads the same releases and rates what the company sells | `mistral-large3` | Decides which stocks the AI companies account holds |
+| LLM reads the same releases and rates what the company sells | `mistral-large3` | Decides which stocks the AI Investor holds |
 | News check before each day trade | `mistral-large3` | Can stop a trade |
-| Weekly panel votes on Global Momentum | `gemma-4-31b`, `mistral-large3`, `qwen3-next-80b-a3b` | None: ten years of votes did not beat the plain rule. You can switch it on under *Strategies* |
+| Weekly panel votes on Strongest Markets | `gemma-4-31b`, `mistral-large3`, `qwen3-next-80b-a3b` | None: ten years of votes did not beat the plain rule. You can switch it on under *Strategies* |
 | LLM Analyst scores 150 companies once a month, about $0.20 each time | `mistral-large3`, `qwen3-next-80b-a3b` | Decides one account of the AI arena |
 | Daily note on XNAS and SMH | `mistral-large3` | None |
 
@@ -210,7 +210,7 @@ The split of the money, the drawdown limit, the password and the switch for trad
 | `SNOWFLAKE_ENV_FILE` | empty | File holding the Snowflake host and token for the AI parts |
 | `ALPACA_KEY_ID`, `ALPACA_SECRET_KEY` | empty | Free backup for US prices |
 | `INVESTOR_CASH_EUR`, `TRADER_CASH_USD` | `10000` | Virtual money at the first start |
-| `CORE_NASDAQ`, `CORE_SEMIS` | `XNAS.DE`, `SMH.MI` | The two funds of Core Trend |
+| `CORE_NASDAQ`, `CORE_SEMIS` | `XNAS.DE`, `SMH.MI` | The two funds of XNAS and SMH Trend |
 | `FRACTIONAL_US`, `FRACTIONAL_EU` | `true` | Whether the paper accounts may buy parts of a share |
 | `PORT` | `8010` | Port of the dashboard |
 

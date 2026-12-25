@@ -1,4 +1,4 @@
-"""Core Trend: your two funds, XNAS (Nasdaq 100) and SMH (semiconductors), held while their trend is up.
+"""XNAS and SMH Trend: your two funds, XNAS (Nasdaq 100) and SMH (semiconductors), held while their trend is up.
 
 The stock-market version of the crypto bot's BTC+ETH Trend. Each fund gets half the account. It is bought
 when its price is 3% above its 200-day average and sold when it is 3% below; in between nothing changes.
@@ -16,7 +16,7 @@ from .base import MAX_GROSS, Strategy
 
 class CoreTrendStrategy(Strategy):
     key = "core_trend"
-    name = "Core Trend"
+    name = "XNAS and SMH Trend"
     summary = "Holds XNAS and SMH while each is above its 200-day average price, otherwise cash."
 
     def __init__(self, windows: tuple[int, ...] = (200,), band: float = 0.03):

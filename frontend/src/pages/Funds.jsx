@@ -13,7 +13,7 @@ function Fund({ fund }) {
   const mine = fund.holding
   return (
     <Card title={fund.name} subtitle={`${fund.symbol}${fund.price_time ? `, price from ${moment(fund.price_time)}` : ''}`}
-      action={<span className="pill"><span className={`w-1.5 h-1.5 rounded-full ${fund.in_trend ? 'bg-up' : 'bg-warn'}`} />Core Trend rule: {fund.in_trend ? 'holds it' : 'in cash'}</span>}>
+      action={<span className="pill"><span className={`w-1.5 h-1.5 rounded-full ${fund.in_trend ? 'bg-up' : 'bg-warn'}`} />Trend rule: {fund.in_trend ? 'holds it' : 'in cash'}</span>}>
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
         <span className="text-2xl font-semibold num">{money(fund.price)}</span>
         <span className="text-[13px] text-ink-2"><Change value={fund.day_pct} digits={2} /> {isToday(fund.price_time) || !fund.price_time ? 'today' : `on ${day(fund.price_time)}`}</span>
@@ -72,14 +72,14 @@ function Holdings({ funds }) {
 
 export default function Funds() {
   const { data, error } = useApi('/funds')
-  if (!data) return <Page title="XNAS and SMH"><Loading error={error} /></Page>
+  if (!data) return <Page title="My XNAS and SMH"><Loading error={error} /></Page>
   const owned = data.funds.filter(f => f.holding.shares > 0)
   const value = owned.reduce((s, f) => s + f.holding.value, 0)
   const priced = owned.filter(f => f.holding.pnl !== null), pnl = priced.reduce((s, f) => s + f.holding.pnl, 0)
   const newest = owned.map(f => f.price_time).filter(Boolean).sort().pop()
   const about = !priced.length ? 'Add your average price below to see it' : priced.length < owned.length ? `Only ${priced.map(f => f.name).join(', ')}. Add the other average price below` : 'Compared with your average prices'
   return (
-    <Page title="XNAS and SMH" error={error} subtitle="Your two funds in euros. They own US-listed companies, so the euro price moves with the companies and with the dollar.">
+    <Page title="My XNAS and SMH" error={error} subtitle="Your two funds in euros. They own US-listed companies, so the euro price moves with the companies and with the dollar.">
       {owned.length > 0 && (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
           <Stat label="Your holdings" value={money(value)} note={newest ? `At the prices of ${moment(newest)}` : 'At the last closing prices'} />

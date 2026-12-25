@@ -18,10 +18,10 @@ import Trades from './pages/Trades'
 
 const PAGES = [
   ['/', 'Dashboard', LayoutDashboard, Dashboard],
-  ['/funds', 'XNAS and SMH', Wallet, Funds],
+  ['/funds', 'My XNAS and SMH', Wallet, Funds],
   ['/arena', 'AI arena', Swords, Arena],
   ['/strategies', 'Strategies', Target, Strategies],
-  ['/day-trader', 'Day trader', Activity, DayTrader],
+  ['/day-trader', 'Day Trader', Activity, DayTrader],
   ['/trades', 'Trades', History, Trades],
   ['/backtest', 'Backtesting lab', FlaskConical, Backtest],
   ['/research', 'Research notes', NotebookText, Research],
