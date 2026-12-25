@@ -80,13 +80,13 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 </div></section>
 
 <section class="band zone" id="strategies"><div class="in"><h2>What each strategy does</h2><div class="grid">
-<div><h3>XNAS and SMH Trend</h3><p>Holds XNAS and SMH, each only while it is above its 200-day average. A band of 3% keeps it from jumping in and out.</p></div>
-<div><h3>Strongest Markets</h3><p>Holds the five strongest of 18 euro funds: stocks from several regions, gold, silver, copper, oil and bonds.</p></div>
-<div><h3>AI companies (AI)</h3><p>A text encoder makes a shortlist from thousands of earnings reports, and an LLM confirms what each company sells. All confirmed companies are held.</p></div>
-<div><h3>AI Stock Ranker (AI)</h3><p>Decision trees rank all S&amp;P 500 companies by 36 figures, such as price moves and accounts. It holds the 20 best and decides once a month.</p></div>
-<div><h3>LLM Analyst (AI)</h3><p>Mistral Large 3 and Qwen3-Next 80B read a file on each of 150 large companies once a month and score it. The 20 best scores are held.</p></div>
-<div><h3>Trend Encoder (AI)</h3><p>A small Transformer, trained on 74 markets, decides once a week how much of each fund or commodity to hold.</p></div>
-<div><h3>Strongest Stocks and Trend Rule</h3><p>The same trades without AI. They are the measuring sticks: an AI method is only worth it if it beats its twin.</p></div>
+<div><h3>XNAS and SMH Trend</h3><p class="note" style="margin:0 0 4px">Decides every trading day</p><p>Holds XNAS and SMH, each only while it is above its 200-day average. A band of 3% keeps it from jumping in and out.</p></div>
+<div><h3>Strongest Markets</h3><p class="note" style="margin:0 0 4px">Decides once a month</p><p>Holds the five strongest of 18 euro funds: stocks from several regions, gold, silver, copper, oil and bonds.</p></div>
+<div><h3>AI Company Finder (AI)</h3><p class="note" style="margin:0 0 4px">Decides once a month</p><p>A text encoder makes a shortlist from thousands of earnings reports, and an LLM confirms what each company sells. All confirmed companies are held.</p></div>
+<div><h3>AI Stock Ranker (AI)</h3><p class="note" style="margin:0 0 4px">Decides once a month</p><p>Decision trees rank all S&amp;P 500 companies by 36 figures, such as price moves and accounts. It holds the 20 best.</p></div>
+<div><h3>LLM Analyst (AI)</h3><p class="note" style="margin:0 0 4px">Decides once a month</p><p>Mistral Large 3 and Qwen3-Next 80B read a file on each of 150 large companies and score it. The 20 best scores are held.</p></div>
+<div><h3>Trend Encoder (AI)</h3><p class="note" style="margin:0 0 4px">Decides once a week</p><p>A small Transformer, trained on 74 markets, decides how much of each fund or commodity to hold.</p></div>
+<div><h3>Strongest Stocks and Trend Rule</h3><p class="note" style="margin:0 0 4px">Decides once a month and once a week</p><p>The same trades without AI. They are the measuring sticks: an AI method is only worth it if it beats its twin.</p></div>
 </div></div></section>
 
 <section class="band" id="ai"><div class="in"><h2>Does the AI help?</h2>
@@ -150,11 +150,11 @@ const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const MARKETS=[['investor','Trend Investor'],['trader','AI Investor'],['stocks','AI: US stocks'],['funds','AI: world funds'],['commodities','AI: commodities']];
 // line -> name, colour
 const S={investor:['Trend Investor','ink'],core_trend:['XNAS and SMH Trend','blue'],global_momentum:['Strongest Markets','orange'],hold_core:['Hold XNAS + SMH','teal'],sp500:['Hold S&P 500','gray'],
-  stock_ranker:['AI Stock Ranker (AI)','blue'],llm_analyst:['LLM Analyst (AI)','pink'],ai_suppliers:['AI companies (AI)','ink'],stock_momentum:['Strongest Stocks, no AI','orange'],hold_sp500:['Hold S&P 500','gray'],
+  stock_ranker:['AI Stock Ranker (AI)','blue'],llm_analyst:['LLM Analyst (AI)','pink'],ai_suppliers:['AI Company Finder (AI)','ink'],stock_momentum:['Strongest Stocks, no AI','orange'],hold_sp500:['Hold S&P 500','gray'],
   trend_encoder:['Trend Encoder (AI)','blue'],trend_rule:['Trend Rule, no AI','orange'],hold_funds:['Hold all 18 funds','gray'],
   trend_encoder_commodities:['Trend Encoder (AI)','blue'],trend_rule_commodities:['Trend Rule, no AI','orange'],hold_commodities:['Hold all 14','gray']};
-const NOTES={investor:'The Trend Investor is half XNAS and SMH Trend and half Strongest Markets.',trader:'AI companies, the strategy of the AI Investor, was chosen after seeing all of these years, so this is not a fair test.',
-  stocks:'20 stocks at a time from the S&P 500, chosen once a month. The LLM Analyst is only shown for 2026, because its models may remember older years. The AI companies strategy holds all the companies it finds and was chosen after seeing these years.',
+const NOTES={investor:'The Trend Investor is half XNAS and SMH Trend and half Strongest Markets.',trader:'The AI Company Finder, the strategy of the AI Investor, was chosen after seeing all of these years, so this is not a fair test.',
+  stocks:'20 stocks at a time from the S&P 500, chosen once a month. The LLM Analyst is only shown for 2026, because its models may remember older years. The AI Company Finder holds all the companies it finds and was chosen after seeing these years.',
   funds:'18 euro funds on stocks, bonds and commodities, decided once a week.',commodities:'14 commodity notes in euros, decided once a week.'};
 const off=new Set(),st={market:'investor',period:null,view:'value',cost:'1',amount:10000};
 const opts={market:MARKETS,view:[['value','Account value'],['drop','Drop from peak']],cost:[['1','Normal'],['2','Double']]};
