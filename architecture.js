@@ -10,8 +10,8 @@ const GROUP = { wide: [204, 276, 654, 124], tall: [56, 224, 256, 240] }
 
 export const PARTS = {
   alpaca: {
-    title: 'Alpaca', short: 'backup', sub: 'backup, US only', wide: [34, 20, 130, 72], tall: [6, 8, 82, 58],
-    text: 'A second source for the prices of US stocks and ETFs. It is asked only when Yahoo has no answer or shows a strange price. It also knows their splits and dividends, but has no European funds. Data is only read: no order is ever sent there.',
+    title: 'Alpaca', short: 'spare prices', sub: 'backup prices, US', sometimes: true, wide: [34, 20, 130, 72], tall: [6, 8, 82, 58],
+    text: 'Only a second source of prices for US stocks and ETFs, not a place where this program trades. It is asked only when Yahoo has no answer or shows a strange price. It also knows their splits and dividends, but has no European funds. Data is only read: no order is ever sent there.',
     tech: 'Free IEX prices of Alpaca, alpaca.py. Needs two free keys in backend/.env',
   },
   yahoo: {
@@ -26,7 +26,7 @@ export const PARTS = {
   },
   snowflake: {
     title: 'Snowflake', short: 'AI models', sub: 'LLMs and text encoder', wide: [634, 20, 212, 72], tall: [264, 8, 90, 58],
-    text: 'Runs the language models. A text encoder turns earnings reports into numbers, and open-weight LLMs read and score companies. Everything else works without it.',
+    text: 'Runs the language models. A text encoder turns earnings reports into numbers, and open-weight LLMs read and score companies, and check the news for the Day Trader. Everything else works without it.',
     tech: 'Snowflake Cortex: Arctic Embed, Mistral Large 3, Qwen3-Next 80B, Gemma 4 31B',
   },
   browser: {
@@ -86,12 +86,12 @@ export const PARTS = {
   },
   daytrader: {
     title: 'Day Trader', short: 'practice', sub: 'practice, every day', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
-    text: 'Follows the day-trader skill: finds the stocks with the most unusual volume, waits for a breakout, checks news and risk, and closes everything the same day. It lost money in tests, so it only practises.',
+    text: 'Follows the day-trader skill: finds the stocks with the most unusual volume, waits for a breakout, lets an LLM on Snowflake read the newest headlines, checks the risk, and closes everything the same day. It lost money in tests, so it only practises.',
     tech: 'day_trader.py and the skill\'s own tools',
   },
   orders: {
-    title: 'Paper orders', short: 'open markets', sub: 'fresh price, real costs', wide: [224, 560, 230, 70], tall: [148, 592, 164, 56],
-    text: 'Sells first, then buys with the free cash, never with borrowed money. Every order pays the commission a broker would charge and a little slippage. No order leaves this program.',
+    title: 'Paper orders', short: 'no broker', sub: 'no broker, real costs', wide: [224, 560, 230, 70], tall: [148, 592, 164, 56],
+    text: 'Sells first, then buys with the free cash, never with borrowed money. Every order pays the commission a broker would charge and a little slippage. No order leaves this program: neither Alpaca nor any other broker gets one.',
     tech: 'trading_engine.py, book.py, costs.py',
   },
   accounts: {
@@ -108,11 +108,11 @@ export const PARTS = {
 
 // Arrows. `badge` is where the step number goes, `label` is [x, y, text-anchor]
 const LINKS = {
-  backup: { label: 'if needed', wide: { path: [[74, 92], [74, 166]], badge: [74, 118], label: [91, 122] }, tall: { path: [[36, 66], [36, 132]], badge: [36, 88] } },
+  backup: { label: 'if Yahoo fails', dashed: true, wide: { path: [[74, 92], [74, 166]], badge: [74, 118], label: [91, 122] }, tall: { path: [[36, 66], [36, 132]], badge: [36, 88] } },
   live: { label: 'latest trades', wide: { path: [[184, 92], [184, 166]], badge: [184, 118], label: [201, 122] }, tall: { path: [[104, 66], [104, 132]], badge: [104, 88] } },
   daily: { label: 'after each close', wide: { path: [[314, 92], [314, 166]], badge: [314, 118], label: [331, 122] }, tall: { path: [[150, 66], [150, 132]], badge: [150, 88] } },
   report: { label: 'new filings', wide: { path: [[519, 92], [519, 166]], badge: [519, 118], label: [536, 122] }, tall: { path: [[246, 66], [246, 132]], badge: [246, 88] } },
-  ask: { label: 'read and score', both: true, wide: { path: [[740, 92], [740, 306]], badge: [740, 118], label: [757, 122] }, tall: { path: [[342, 66], [342, 395], [302, 395]], badge: [342, 90] } },
+  ask: { label: 'read and score', both: true, wide: { path: [[740, 92], [740, 306]], badge: [740, 118], label: [757, 122] }, tall: { path: [[336, 66], [336, 395], [302, 395]], badge: [336, 90] } },
   open: { label: 'your clicks', both: true, wide: { path: [[966, 92], [966, 166]], badge: [966, 118], label: [983, 122] }, tall: { path: [[180, 924], [180, 984]], badge: [180, 959], label: [196, 963] } },
   read: { label: 'same prices for all', wide: { path: [[314, 236], [314, 276]], badge: [314, 253], label: [331, 258] }, tall: { path: [[175, 188], [175, 224]], badge: [175, 204] } },
   facts: { label: 'figures and texts', wide: { path: [[519, 236], [519, 276]], badge: [519, 253], label: [536, 258] }, tall: { path: [[282, 188], [282, 224]], badge: [282, 204] } },
@@ -121,6 +121,8 @@ const LINKS = {
   watch: { label: 'prices', wide: { path: [[80, 236], [80, 560]], badge: [80, 420] }, tall: { path: [[24, 188], [24, 592]], badge: [24, 400] } },
   price: { label: 'is it fresh?', wide: { path: [[150, 236], [150, 535], [270, 535], [270, 560]], badge: [150, 420], label: [167, 424] }, tall: { path: [[44, 188], [44, 576], [176, 576], [176, 592]], badge: [44, 500] } },
   trade: { label: 'only the difference', wide: { path: [[339, 510], [339, 560]], badge: [339, 529], label: [356, 534] }, tall: { path: [[240, 556], [240, 592]], badge: [240, 572] } },
+  // Only drawn in the view that is about it
+  news: { label: 'an LLM reads the newest headlines', both: true, hidden: true, wide: { path: [[846, 56], [866, 56], [866, 652], [114, 652], [114, 630]], badge: [250, 652], label: [270, 646] }, tall: { path: [[349, 66], [349, 666], [64, 666], [64, 648]], badge: [180, 666] } },
   send: { wide: { path: [[194, 595], [224, 595]], badge: [207, 595] }, tall: { path: [[120, 620], [148, 620]], badge: [132, 620] } },
   book: { label: 'filled, minus costs', wide: { path: [[454, 595], [618, 595]], badge: [536, 595], label: [536, 578, 'middle'] }, tall: { path: [[230, 648], [230, 684]], badge: [230, 664] } },
   data: { both: true, wide: { path: [[846, 595], [886, 595]], badge: [866, 595] }, tall: { path: [[148, 712], [120, 712], [120, 868]], badge: [120, 790] } },
@@ -161,11 +163,12 @@ export const FLOWS = [
     ],
   },
   {
-    id: 'day', name: 'The Day Trader', parts: ['yahoo', 'alpaca', 'live', 'daytrader', 'orders', 'accounts'],
+    id: 'day', name: 'The Day Trader', parts: ['yahoo', 'alpaca', 'snowflake', 'live', 'daytrader', 'orders', 'accounts'],
     intro: 'Runs from the opening in New York until five minutes before the close. It has its own practice account.',
     steps: [
       ['live', 'It scans the 300 most traded US stocks for unusual volume in the first 15 minutes.'],
-      ['watch', 'It waits for a price to break out, then checks the exit plan, the news and the risk limits.'],
+      ['watch', 'It waits for a price to break out, and plans the stop and the target before it buys.'],
+      ['news', 'An LLM on Snowflake reads the newest headlines and can stop the purchase. Then the risk limits are checked.'],
       ['send', 'At most three trades a day, each with a stop and a target.'],
       ['book', 'Everything is closed before the market closes.'],
     ],
@@ -205,11 +208,11 @@ function box(id, layout, active, interactive) {
       (part.when ? text(cx, top + titles.length * 18 + 18, part.when, { size: 12.5, weight: 600, anchor: 'middle' }) : '')
   }
   const button = interactive ? ` data-part="${id}" role="button" tabindex="0" aria-label="${titles.join(' ')}: ${part.sub}${part.when ? `, ${part.when}` : ''}"` : ''
-  return `<g${button} opacity="${active ? 1 : 0.65}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--arch-box)" stroke="var(--arch-${active ? 'flow' : 'line'})" stroke-width="${active ? 1.6 : 1.2}"/>${words}</g>`
+  return `<g${button} opacity="${active ? 1 : 0.65}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--arch-box)" stroke="var(--arch-${active ? 'flow' : 'line'})" stroke-width="${active ? 1.6 : 1.2}"${part.sometimes ? ' stroke-dasharray="6 4"' : ''}/>${words}</g>`
 }
 
 function link(id, layout, step) {
-  const { both, label } = LINKS[id], { path, badge, label: at } = LINKS[id][layout], color = step ? 'flow' : 'soft'
+  const { both, label, dashed } = LINKS[id], { path, badge, label: at } = LINKS[id][layout], color = step ? 'flow' : 'soft'
   // The line stops inside the arrowhead, so that its square end never shows at the tip
   const head = ([x, y], [fx, fy]) => {
     const dx = Math.sign(x - fx), dy = Math.sign(y - fy)
@@ -218,7 +221,7 @@ function link(id, layout, step) {
   const points = [...path], last = head(path.at(-1), path.at(-2)), first = head(path[0], path[1])
   points[points.length - 1] = last.end
   if (both) points[0] = first.end
-  return `<g opacity="${step ? 1 : 0.7}"><polyline points="${points.join(' ')}" fill="none" stroke="var(--arch-${color})" stroke-width="${step ? 2.2 : 1.4}"/>${last.tip}${both ? first.tip : ''}` +
+  return `<g opacity="${step ? 1 : 0.7}"><polyline points="${points.join(' ')}" fill="none" stroke="var(--arch-${color})" stroke-width="${step ? 2.2 : 1.4}"${dashed ? ' stroke-dasharray="6 4"' : ''}/>${last.tip}${both ? first.tip : ''}` +
     (at && label ? text(at[0], at[1], label, { size: layout === 'wide' ? 12.5 : 11.5, anchor: at[2], fill: step ? 'ink' : 'soft' }) : '') +
     (step ? `<circle cx="${badge[0]}" cy="${badge[1]}" r="10.5" fill="var(--arch-badge)"/>${text(badge[0], badge[1] + 4.5, step, { size: 12.5, weight: 700, fill: 'onbadge', anchor: 'middle' })}` : '') + '</g>'
 }
@@ -234,7 +237,7 @@ export function diagram(layout, flowId, interactive = true) {
     (wide ? text(677, 206, 'The engine', { size: 13, weight: 600, fill: 'soft', anchor: 'middle' }) : '') +
     `<g opacity="${busy ? 1 : 0.65}">${frame(GROUP[layout], 'group')}${wide ? text(216, 295, 'Strategies', { size: 13, fill: 'ink' }) : text(68, 244, 'Strategies', { size: 12.5, fill: 'ink' })}</g>` +
     Object.keys(PARTS).map(id => box(id, layout, flow.parts.includes(id), interactive)).join('') +
-    Object.keys(LINKS).sort((a, b) => (steps[a] || 0) - (steps[b] || 0)).map(id => link(id, layout, steps[id])).join('') + '</svg>'
+    Object.keys(LINKS).filter(id => steps[id] || !LINKS[id].hidden).sort((a, b) => (steps[a] || 0) - (steps[b] || 0)).map(id => link(id, layout, steps[id])).join('') + '</svg>'
 }
 
 const CSS = `
