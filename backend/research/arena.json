@@ -57,7 +57,7 @@
     {
      "strategy": "ai_suppliers",
      "name": "AI Suppliers",
-     "role": "Your trader account",
+     "role": "Your account AI companies",
      "cells": [
       null,
       {
@@ -9311,7 +9311,7 @@
     "AI Stock Ranker against Stock Momentum: -2.7% a year from 2012 to 2019 (t -0.6); -6.1% a year since 2020 (t -0.7); +2.1% a year in 2026 (t +0.1). The AI did not help.",
     "LLM Analyst against Stock Momentum: +6.3% a year in 2026 (t +0.2). A t-value under 2 can be chance, so this is no proof that the AI helps.",
     "Best result for the risk taken in both periods: Hold the S&P 500.",
-    "AI Suppliers, your trader account, was chosen when all these years were known, so its row is not a fair test. Its paper account is.",
+    "AI Suppliers, the strategy of your account AI companies, was chosen when all these years were known, so its row is not a fair test. Its paper account is.",
     "Keep in mind: there are no free prices for many companies that went bankrupt or were bought. 26% of the index's members of 2012 and 9% of the index's members of 2020 are missing. That makes every method that picks stocks look better than it was, compared with holding the index."
    ],
    "about": "20 stocks at a time from the S&P 500, chosen once a month. AI Suppliers and momentum choose among the 150 most traded."

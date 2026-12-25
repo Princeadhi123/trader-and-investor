@@ -15,11 +15,11 @@ The dashboard needs a login. Its certificate comes from [Let's Encrypt](https://
 | Account | Starts with | What it does |
 |---|---|---|
 | Investor | €10,000 | **Core Trend** holds XNAS and SMH while each is above its 200-day average. **Global Momentum** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each |
-| Trader | $10,000 | **AI Suppliers** holds the large US companies that sell into AI data centers |
+| AI companies | $10,000 | **AI Suppliers** holds the large US companies that sell into AI data centers |
 | AI arena, ten accounts | €10,000 each, practice | Three AI methods in three markets, next to the same trade without AI and next to buying and waiting |
 | Day trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
 
-Only the investor and the trader count towards the total. The accounts opened on 23 and 24 December 2026, so they are too young to judge.
+Only Investor and AI companies count towards the total. The accounts opened on 23 and 24 December 2026, so they are too young to judge.
 
 **What it costs to run**
 
@@ -100,7 +100,7 @@ The picture is [interactive on the results page](https://princeadhi123.github.io
   </picture>
 </a>
 
-AI Suppliers, the trader's strategy, was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
+AI Suppliers, the strategy of the account AI companies, was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
 
 Everything that was tried, good and bad, is on the [results page](https://princeadhi123.github.io/trader-and-investor/), on the dashboard's **Research notes** page and in the [research README](backend/research/README.md), with the method and its limits.
 

@@ -28,7 +28,7 @@ LLM Analyst against Stock Momentum: +6.3% a year in 2026 (t +0.2). A t-value und
 
 Best result for the risk taken in both periods: Hold the S&P 500.
 
-AI Suppliers, your trader account, was chosen when all these years were known, so its row is not a fair test. Its paper account is.
+AI Suppliers, the strategy of your account AI companies, was chosen when all these years were known, so its row is not a fair test. Its paper account is.
 
 Keep in mind: there are no free prices for many companies that went bankrupt or were bought. 26% of the index's members of 2012 and 9% of the index's members of 2020 are missing. That makes every method that picks stocks look better than it was, compared with holding the index.
 
@@ -155,7 +155,7 @@ So the votes are collected and shown every week, but not traded. The engine can 
 | Global Momentum, plain rule | +8.4% / 0.68 / -16% | +22.0% / 1.20 / -17% | +14.8% / 0.92 / -17% | +8.6% / 0.45 / -15% |
 | LLM Overseer, three votes a week | +7.9% / 0.68 / -15% | +19.1% / 1.11 / -19% | +13.5% / 0.90 / -18% | +7.9% / 0.44 / -15% |
 
-## AI Suppliers, the trader account
+## AI Suppliers, the account AI companies
 
 Snowflake's encoder read 11,798 earnings releases and made a shortlist of 80 stocks close to the theme. An LLM then rated what each company sells. Confirmed today: ADI, AMAT, AMD, AMZN, ANET, APH, AVGO, BE, CDNS, CIEN, COHR, CSCO, DELL, EQIX, ETN, GEV, GOOG, HPE, IBM, INTC, KLAC, LITE, LRCX, MCHP, META, MPWR, MRVL, MSFT, MU, NVDA, ON, ORCL, SMCI, SNDK, SNPS, STX, TER, TXN, VRT, WDC.
 

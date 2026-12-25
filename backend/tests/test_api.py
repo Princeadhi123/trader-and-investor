@@ -146,6 +146,13 @@ def test_every_account_shows_its_own_newest_trades(client, db):
     assert [count(a) for a in ("main", "trader", "investor", "daytrade", "arena")] == [3, 3, 1, 0, 0]
 
 
+def test_old_events_show_the_new_name_of_the_account(client, db):
+    for text in ("Day trader: sold 4 AXON", "New trader plan from the close of 2026-12-24: 40 positions", "Trader: bought 1 IBM"):
+        db.event("trade", text)
+    assert [e["text"] for e in client.get("/api/events?limit=3").json()] == [
+        "AI companies: bought 1 IBM", "New AI companies plan from the close of 2026-12-24: 40 positions", "Day trader: sold 4 AXON"]
+
+
 def test_the_price_chart_ends_with_the_last_day(client, panel, monkeypatch):
     monkeypatch.setattr("engine.market_data.euro_dollar", lambda: pd.Series(1.1, panel["close"].index))
     for cut in (0, 1):                                      # an even and an odd number of days

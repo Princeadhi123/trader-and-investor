@@ -49,7 +49,7 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 <h1>Three kinds of trading AI, and none has proven better than a simple rule</h1>
 <p>Trader &amp; Investor trades US stocks, euro funds and commodities with paper money. Each AI method runs next to the same trade without AI and next to buying and waiting. Every result on this page is a backtest after trading costs.</p>
 <div class="go"><a href="https://195.148.75.113:8443/">Open the live dashboard</a><a href="https://github.com/Princeadhi123/trader-and-investor">Code on GitHub</a></div>
-<nav aria-label="On this page"><a href="#live">What runs now</a> · <a href="#architecture">How it works</a> · <a href="#strategies">Strategies</a> · <a href="#ai">Does the AI help?</a> · <a href="#investor">Investor account</a> · <a href="#trader">Trader account</a> · <a href="#day">Day trading</a> · <a href="#dropped">Tried and dropped</a></nav>
+<nav aria-label="On this page"><a href="#live">What runs now</a> · <a href="#architecture">How it works</a> · <a href="#strategies">Strategies</a> · <a href="#ai">Does the AI help?</a> · <a href="#investor">Investor account</a> · <a href="#trader">AI companies account</a> · <a href="#day">Day trading</a> · <a href="#dropped">Tried and dropped</a></nav>
 </div></header>
 
 <main>
@@ -69,7 +69,7 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 <section class="band zone" id="live"><div class="in"><h2>What runs now</h2><div class="grid">
 <div><h3>Paper money at real prices</h3><p>No broker is connected and the program cannot place a real order. The accounts opened on 23 and 24 December 2026, so they are far too young to judge.</p></div>
 <div><h3>Investor, €10,000</h3><p>Half of the money follows Core Trend: Nasdaq 100 (XNAS) and semiconductors (SMH). The other half follows Global Momentum: the five strongest of 18 euro funds.</p></div>
-<div><h3>Trader, $10,000</h3><p>AI Suppliers holds the large US companies that sell into AI data centers. Snowflake finds them in the companies’ own earnings reports.</p></div>
+<div><h3>AI companies, $10,000</h3><p>AI Suppliers holds the large US companies that sell into AI data centers. Snowflake finds them in the companies’ own earnings reports.</p></div>
 <div><h3>AI arena, ten accounts</h3><p>€10,000 each. Three AI methods in three markets, next to the same trade without AI and next to buying and waiting.</p></div>
 <div><h3>Day trader, only practice</h3><p>$10,000. At most three trades a day, all closed before the market closes. Its rule lost money in tests, so it does not count towards the total.</p></div>
 <div><h3>It costs little to run</h3><p>The prices from Yahoo Finance and Alpaca are free. The AI on Snowflake costs a few dollars a month, and more while the day trader checks the news. The server is extra.</p></div>
@@ -147,7 +147,7 @@ ul{margin:0;padding-left:20px;max-width:80ch}li{margin-bottom:8px}
 <script>
 {
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
-const MARKETS=[['investor','Investor'],['trader','Trader'],['stocks','AI: US stocks'],['funds','AI: world funds'],['commodities','AI: commodities']];
+const MARKETS=[['investor','Investor'],['trader','AI companies'],['stocks','AI: US stocks'],['funds','AI: world funds'],['commodities','AI: commodities']];
 // line -> name, colour
 const S={investor:['Investor account','ink'],core_trend:['Core Trend','blue'],global_momentum:['Global Momentum','orange'],hold_core:['Hold XNAS + SMH','teal'],sp500:['Hold S&P 500','gray'],
   stock_ranker:['AI Stock Ranker (AI)','blue'],llm_analyst:['LLM Analyst (AI)','pink'],ai_suppliers:['AI Suppliers (AI)','ink'],stock_momentum:['Stock Momentum, no AI','orange'],hold_sp500:['Hold S&P 500','gray'],
@@ -224,7 +224,7 @@ const fill=(id,heads,rows)=>{const head=tag('thead'),body=tag('tbody'),tr=tag('t
   body.append(...rows.map(({name,small,cells,me})=>{const r=tag('tr'),first=tag('td',name);if(small)first.append(tag('small',small));r.append(first,...cells.map(([big,sub],i)=>{const td=tag('td',big,{'data-l':heads[i+1]});if(sub)td.append(tag('small',sub));return td}));if(me)r.className='me';return r}));$(id).append(head,body)};
 const growth=(id,title,{skip=[],short}={})=>{const t=RESULTS.tables[title];fill(id,['Growth a year',...t.columns.slice(1)],t.rows.filter(r=>!skip.includes(r[0])).map((r,i)=>({name:r[0].replace(/ \(.*used\)| \(half.*\)| \(the crypto.*\)/,''),me:/used|Investor account/.test(r[0]),
   cells:r.slice(1).map(c=>{const p=c.split(' / ');return p.length<3?['–']:[minus(p[0]),`drop ${minus(p[2])}`+(short?'':`, Sharpe ${p[1]}`)]})})))};
-growth('t-investor','The investor account',{skip:['Donchian Ensemble']});growth('t-rule','Which trend rule',{short:1});growth('t-top','How many markets to hold',{short:1});growth('t-trader','AI Suppliers, the trader account');
+growth('t-investor','The investor account',{skip:['Donchian Ensemble']});growth('t-rule','Which trend rule',{short:1});growth('t-top','How many markets to hold',{short:1});growth('t-trader','AI Suppliers, the account AI companies');
 const d=RESULTS.tables['The day trader: opening-range breakouts'];
 fill('t-day',d.columns,d.rows.map(r=>({name:r[0].replace(' (used)',''),me:/used/.test(r[0])&&/volume/.test(r[0]),cells:r.slice(1).map(c=>[minus(c)])})));
 const ERAS=[['2012 to 2019','2012–2019'],['2020 to now','2020–2026'],['2026 only','2026 only']],PLACE={stocks:'US stocks',funds:'World funds',commodities:'Commodities'};

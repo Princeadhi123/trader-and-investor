@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useApi } from '../api'
 import { Card, Change, Empty, Loading, moment, money, number, Page, Pnl, Tabs } from '../components/ui'
 
-const ACCOUNTS = [['main', 'All'], ['investor', 'Investor'], ['trader', 'Trader'], ['daytrade', 'Day trader'], ['arena', 'AI arena']]
+const ACCOUNTS = [['main', 'All'], ['investor', 'Investor'], ['trader', 'AI companies'], ['daytrade', 'Day trader'], ['arena', 'AI arena']]
 
 export default function Trades() {
   const [view, setView] = useState('orders')

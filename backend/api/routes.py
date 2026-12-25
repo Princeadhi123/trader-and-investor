@@ -1,5 +1,6 @@
 """The dashboard's API. Everything here is about paper money; no route can place a real order."""
 import json
+import re
 from datetime import date, datetime
 from typing import Literal, Optional
 
@@ -89,7 +90,10 @@ def trades(request: Request, limit: int = 300, account: Literal[("main", "arena"
 
 @router.get("/events")
 def events(request: Request, limit: int = 60):
-    return engine_of(request).db.rows("SELECT * FROM events ORDER BY id DESC LIMIT ?", min(max(limit, 1), 500))
+    rows = engine_of(request).db.rows("SELECT * FROM events ORDER BY id DESC LIMIT ?", min(max(limit, 1), 500))
+    for row in rows:                                         # the account AI companies was called Trader until 25 December 2026
+        row["text"] = re.sub(r"^New trader plan", "New AI companies plan", re.sub(r"^Trader: ", "AI companies: ", row["text"]))
+    return rows
 
 
 @router.get("/briefing")

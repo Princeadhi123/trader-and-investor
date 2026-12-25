@@ -29,7 +29,7 @@ OWN = {
 }
 ARENA = {"2020–2026": ("2020-01-01", LAST), "2026 only": ("2026-01-01", LAST), "2012–2019": arena.EARLY}
 TABLES = ("AI arena: US stocks", "AI arena: world funds", "AI arena: commodities", "The investor account", "Which trend rule", "How many markets to hold", "Do LLMs improve the rule?",
-          "AI Suppliers, the trader account", "The day trader: opening-range breakouts")
+          "AI Suppliers, the account AI companies", "The day trader: opening-range breakouts")
 CHARTS = {
     "results": ("investor", "2016–2026", "Investor account: growth of €10,000, backtest after costs",
                 {"investor": "Investor account", "core_trend": "Core Trend", "global_momentum": "Global Momentum", "hold_core": "Hold XNAS + SMH", "sp500": "Hold S&P 500"}),

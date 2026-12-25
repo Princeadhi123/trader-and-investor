@@ -4,7 +4,7 @@ import { useApi } from '../api'
 import { Lines } from '../components/charts'
 import { Card, Change, day, Empty, Loading, moment, money, Notice, number, Page, Pnl, share, Stat, Tabs, when } from '../components/ui'
 
-const BOOKS = [['total', 'Total'], ['investor', 'Investor'], ['trader', 'Trader'], ['daytrade', 'Day trader']]
+const BOOKS = [['total', 'Total'], ['investor', 'Investor'], ['trader', 'AI companies'], ['daytrade', 'Day trader']]
 
 export function Positions({ book, error }) {
   if (!book) return <div className="px-5"><Loading error={error} /></div>
@@ -37,7 +37,7 @@ function Growth() {
   const values = lines.Value.map(([, v]) => v)
   const digits = Math.max(...values) - Math.min(...values) < 20 ? 2 : 0
   return (
-    <Card title="Value over time" subtitle={name === 'total' ? 'Investor and trader together, in euros. The practice day trader is not included.' : undefined}
+    <Card title="Value over time" subtitle={name === 'total' ? 'Investor and AI companies together, in euros. The practice day trader is not included.' : undefined}
       action={<Tabs label="Account" value={name} options={BOOKS} onChange={setName} />}>
       {!data ? <Loading error={error} /> : lines.Value.length > 1
         ? <Lines lines={lines} colors={{ Value: 'var(--c1)' }} times format={v => money(v, currency, digits)} height={230} />
@@ -107,7 +107,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Stat label="Total" value={money(status.total)}>{gain !== null && <><Pnl value={gain} currency="EUR" /> since the start</>}</Stat>
         <Stat label="Investor, euro funds" value={money(books.investor.value)}><Pnl value={books.investor.pnl} currency="EUR" /> <Change value={books.investor.pnl_pct} digits={2} /></Stat>
-        <Stat label="Trader, US stocks" value={money(books.trader.value, 'USD')}><Pnl value={books.trader.pnl} currency="USD" /> <Change value={books.trader.pnl_pct} digits={2} /></Stat>
+        <Stat label="AI companies, US stocks" value={money(books.trader.value, 'USD')}><Pnl value={books.trader.pnl} currency="USD" /> <Change value={books.trader.pnl_pct} digits={2} /></Stat>
         <Stat label="Day trader, practice only" value={money(books.daytrade.value, 'USD')}><Pnl value={books.daytrade.pnl} currency="USD" /> <Change value={books.daytrade.pnl_pct} digits={2} /></Stat>
       </div>
 
@@ -122,7 +122,7 @@ export default function Dashboard() {
 
       <ArenaCard />
       <Card flush title="Investor" subtitle={`${money(books.investor.cash)} in cash`}><Positions book={investor.data} error={investor.error} /></Card>
-      <Card flush title="Trader" subtitle={`${money(books.trader.cash, 'USD')} in cash`}><Positions book={trader.data} error={trader.error} /></Card>
+      <Card flush title="AI companies" subtitle={`${money(books.trader.cash, 'USD')} in cash`}><Positions book={trader.data} error={trader.error} /></Card>
 
       <Note note={note} possible={status.snowflake} />
     </Page>

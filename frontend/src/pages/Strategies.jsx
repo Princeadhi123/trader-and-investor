@@ -16,7 +16,7 @@ function Strategy({ s }) {
   return (
     <Card flush title={s.name} subtitle={s.summary}
       action={<div className="flex gap-2">{s.uses_ai && <span className="pill">AI</span>}{s.arena && <span className="pill">In the arena</span>}
-        {(s.share > 0 || !s.arena) && <span className="pill">{s.share > 0 ? `${share(s.share)} of the ${s.book}` : s.shadow ? 'Watching only' : 'Not used'}</span>}</div>}>
+        {(s.share > 0 || !s.arena) && <span className="pill">{s.share > 0 ? `${share(s.share)} of ${s.book === 'trader' ? 'AI companies' : 'Investor'}` : s.shadow ? 'Watching only' : 'Not used'}</span>}</div>}>
       {rows.length === 0 ? <Empty>{s.share > 0 || s.arena ? 'The first plan is being made.' : 'Give it a share above to see its signals.'}</Empty> : (
         <details open={s.share > 0}>
           <summary className="px-5 pb-2 text-xs text-ink-3 cursor-pointer hover:text-ink">What it sees, from the close of {day(s.day)}</summary>
@@ -42,7 +42,7 @@ function Mix({ strategies, onSaved }) {
   const [message, setMessage] = useState(null)
   const saved = JSON.stringify(strategies.map(s => [s.key, s.share]))
   useEffect(() => setShares(Object.fromEntries(strategies.map(s => [s.key, tenth(s.share * 100)]))), [saved])
-  const books = ['investor', 'trader'].map(b => ({ name: b, list: strategies.filter(s => s.book === b) }))
+  const books = [['investor', 'Investor'], ['trader', 'AI companies']].map(([b, title]) => ({ name: b, title, list: strategies.filter(s => s.book === b) }))
   const sum = (b) => tenth(b.list.reduce((t, s) => t + (Number(shares[s.key]) || 0), 0))
   const wrong = books.some(b => sum(b) > 100 || sum(b) <= 0)
   const changed = strategies.some(s => Number(shares[s.key]) !== tenth(s.share * 100))
@@ -56,7 +56,7 @@ function Mix({ strategies, onSaved }) {
     <Card title="How the money is split" subtitle="Percent of each account. What is left over stays in cash.">
       <div className="grid md:grid-cols-2 gap-6">{books.map(b => (
         <div key={b.name}>
-          <div className="text-xs text-ink-3 mb-2 capitalize">{b.name}</div>
+          <div className="text-xs text-ink-3 mb-2">{b.title}</div>
           {b.list.map(s => (
             <label key={s.key} className="flex items-center justify-between gap-3 py-1.5 text-[13px]">{s.name}
               <span className="flex items-center gap-1.5"><input className="field !w-20 text-right num" type="number" min="0" max="100" step="any" value={shares[s.key] ?? ''}

@@ -157,7 +157,7 @@ def stocks_section() -> list[dict]:
     now = ", ".join(sorted(group.columns[group.iloc[-1]]))
     text = earnings_text.run(panel)
     return [
-        {"title": "AI Suppliers, the trader account", "table": table, "text": [
+        {"title": "AI Suppliers, the account AI companies", "table": table, "text": [
             f"Snowflake's encoder read {len(earnings_text.filings.load()[0]):,} earnings releases and made a shortlist of 80 stocks close to the theme. An LLM then rated what each company sells. Confirmed today: {now}.",
             "It did about as well as holding XNAS and SMH, and much better than the average stock. Most of its profit is the AI theme itself, which you already own.",
             "This strategy has no unseen test yet. About 20 versions were compared. The first, with the encoder alone, did worse than holding XNAS and SMH and let in a health-care landlord and a gold miner, so the LLM step was added. All of that happened after seeing the results of both periods. The live paper account is its first real test.",
