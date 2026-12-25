@@ -71,8 +71,8 @@ export const PARTS = {
   },
   suppliers: {
     title: 'AI|Suppliers', sub: 'AI: encoder, LLM', wide: [728, 312, 118, 76], tall: [66, 418, 236, 36], strategy: true,
-    text: 'Finds the companies that sell into AI data centers. Snowflake\'s text encoder makes a shortlist from the earnings reports, and an LLM confirms what each company sells.',
-    tech: 'Arctic Embed and Mistral Large 3, ai_suppliers.py, theme.py',
+    text: 'Steers the account AI companies. It uses an encoder and an LLM, both on Snowflake: the text encoder reads the earnings reports and makes a shortlist of 80 companies close to the AI theme, then the LLM confirms which of them really sell to AI data centers. All confirmed ones are held, and the list is renewed each month.',
+    tech: 'Encoder: Arctic Embed. LLM: Mistral Large 3. ai_suppliers.py, theme.py',
   },
   plan: {
     title: 'One plan per account', sub: 'how much of each to hold', wide: [224, 440, 230, 70], tall: [76, 500, 236, 56],
@@ -96,7 +96,7 @@ export const PARTS = {
   },
   accounts: {
     title: '13 paper accounts', short: 'cash and holdings', sub: 'cash, holdings, trades', wide: [618, 560, 228, 70], tall: [148, 684, 164, 56],
-    text: 'Investor and trader are your total. The day trader and the ten accounts of the AI arena are practice. Everything is saved, so a restart carries on where it stopped.',
+    text: 'Investor and AI companies are your total. The day trader and the ten accounts of the AI arena are practice. Everything is saved, so a restart carries on where it stopped.',
     tech: 'SQLite, data/trading.db',
   },
   web: {
@@ -157,7 +157,7 @@ export const FLOWS = [
       ['report', 'New company accounts and earnings reports are collected.'],
       ['facts', 'AI Stock Ranker compares 36 figures of all S&P 500 companies.'],
       ['ask', 'Snowflake reads the earnings reports: two LLMs score companies for LLM Analyst, and the text encoder and an LLM pick the companies for AI Suppliers.'],
-      ['decide', 'Each AI method has its own account, next to one that does the same trade without AI.'],
+      ['decide', 'AI Suppliers steers the account AI companies. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
     ],
   },
   {
