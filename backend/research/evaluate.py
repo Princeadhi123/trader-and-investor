@@ -148,7 +148,7 @@ def stocks_section() -> list[dict]:
         def candidates(self, panel):
             return mask
     weigh = lambda strategy: strategy.weights_history(panel)
-    table = compare({"AI companies (all confirmed by the LLM, used)": weigh(AISuppliersStrategy()), "Only the 20 strongest of them": weigh(AISuppliersStrategy(20)),
+    table = compare({"AI Company Finder (all confirmed by the LLM, used)": weigh(AISuppliersStrategy()), "Only the 20 strongest of them": weigh(AISuppliersStrategy(20)),
                      "Only the 10 strongest of them": weigh(AISuppliersStrategy(10)), "Only the 5 strongest of them": weigh(AISuppliersStrategy(5)),
                      "Encoder alone, 40 closest stocks": weigh(EncoderOnly()),
                      "10 strongest of all 150 stocks": weigh(Everything(10)), **HOLD}, STOCK_ERAS, panel)

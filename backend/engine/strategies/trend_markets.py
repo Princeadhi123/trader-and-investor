@@ -26,6 +26,8 @@ def world_of(panel: Panel) -> pd.DataFrame:
 
 
 class TrendRuleStrategy(Strategy):
+    decides = "Once a week"
+
     def __init__(self, universe: str = "funds"):
         self.universe = universe
         where = {"funds": "18 world funds", "commodities": "14 commodities"}[universe]

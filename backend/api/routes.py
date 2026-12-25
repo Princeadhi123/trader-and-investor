@@ -19,7 +19,7 @@ from engine.trading_engine import TradingEngine
 router = APIRouter(prefix="/api")
 # Until 25 December 2026 accounts and strategies had other names, which are saved in old events and orders
 OLD_ACCOUNTS = {"Investor": "Trend Investor", "investor": "Trend Investor", "Trader": "AI Investor", "trader": "AI Investor", "AI companies": "AI Investor", "Day trader": "Day Trader"}
-OLD_STRATEGIES = {"AI Suppliers": "AI companies", "Core Trend": "XNAS and SMH Trend", "Global Momentum": "Strongest Markets", "Donchian Ensemble": "Breakout Vote",
+OLD_STRATEGIES = {"AI Suppliers": "AI Company Finder", "AI companies": "AI Company Finder", "Core Trend": "XNAS and SMH Trend", "Global Momentum": "Strongest Markets", "Donchian Ensemble": "Breakout Vote",
                   "LLM Overseer": "Weekly LLM Vote", "Stock Momentum": "Strongest Stocks"}
 
 BookName = Literal[tuple(BOOKS)]
@@ -120,7 +120,7 @@ def arena_view(request: Request):
         rows = []
         for c in (c for c in arena.CONTESTANTS if c.market == market):
             view, plan, strategy = engine.book_view(c.account), engine.planner.current(c.account), STRATEGIES[c.strategy]
-            rows.append({"account": c.account, "strategy": c.strategy, "name": strategy.name, "summary": strategy.summary, "role": c.role,
+            rows.append({"account": c.account, "strategy": c.strategy, "name": strategy.name, "summary": strategy.summary, "decides": strategy.decides, "role": c.role,
                          "value": view["value"], "pnl": view["pnl"], "pnl_pct": view["pnl_pct"], "cash": view["cash"], "opened_at": view["opened_at"],
                          "positions": len(view["positions"]), "plan_day": plan["day"] if plan else None, "planned": sum(w * view["value"] >= costs.min_order(s) for s, w in plan["targets"].items()) if plan else 0,
                          "error": engine.planner.errors.get(c.account), "line": _line(request, c.account, 300)})
@@ -207,7 +207,7 @@ def strategies(request: Request):
             plan = engine.planner.current(account) or {}
         rows = [{**r, "name": display_name(r["symbol"]), "target": plan["parts"][key].get(r["symbol"], 0.0)}
                 for r in plan.get("signals", {}).get(key, [])]
-        out.append({"key": key, "name": s.name, "summary": s.summary, "book": name, "uses_ai": s.uses_ai, "shadow": key in SHADOW.get(name, ()),
+        out.append({"key": key, "name": s.name, "summary": s.summary, "decides": s.decides, "book": name, "uses_ai": s.uses_ai, "shadow": key in SHADOW.get(name, ()),
                     "market": s.universe, "arena": account in arena.ACCOUNTS,
                     "share": engine.planner.mix(name).get(key, 0.0), "day": plan.get("day"), "signals": rows})
     return {"strategies": out, "overseer": STRATEGIES["llm_overseer"].latest_decision()}

@@ -15,7 +15,7 @@ const COLOR = {
 const Method = ({ row, roles }) => (
   <div className="flex items-start gap-2.5 min-w-44">
     <span className="w-2.5 h-2.5 rounded-sm mt-1 flex-shrink-0" style={{ background: COLOR[row.strategy] || 'rgb(var(--ink-3))' }} />
-    <div><div className="font-medium">{row.name}</div><div className="text-xs text-ink-3">{roles[row.role] || row.role}</div></div>
+    <div><div className="font-medium">{row.name}</div><div className="text-xs text-ink-3">{roles[row.role] || row.role}{row.decides && row.role !== 'hold' && `, ${row.decides.toLowerCase()}`}</div></div>
   </div>
 )
 

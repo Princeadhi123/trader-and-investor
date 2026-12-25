@@ -10,6 +10,7 @@ from .base import MAX_GROSS, Strategy
 class HoldStrategy(Strategy):
     """Equal parts of everything in a market, or one fund. A part is only topped up or trimmed once it is a fifth off."""
     benchmark = True
+    decides = "Only once"
 
     def __init__(self, key: str, name: str, summary: str, universe: str, symbol: Optional[str] = None):
         self.key, self.name, self.summary, self.universe, self.symbol = key, name, summary, universe, symbol

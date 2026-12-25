@@ -18,7 +18,7 @@ The three leading methods were built and tested. In none of the three markets di
 
 ## AI arena: US stocks
 
-20 stocks at a time from the S&P 500, chosen once a month. AI companies and momentum choose among the 150 most traded.
+20 stocks at a time from the S&P 500, chosen once a month. AI Company Finder and Strongest Stocks choose among the 150 most traded.
 
 Is the AI needed here? Not by the evidence so far.
 
@@ -28,7 +28,7 @@ LLM Analyst against Strongest Stocks: +6.3% a year in 2026 (t +0.2). A t-value u
 
 Best result for the risk taken in both periods: Hold the S&P 500.
 
-AI companies, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.
+The AI Company Finder, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.
 
 Keep in mind: there are no free prices for many companies that went bankrupt or were bought. 26% of the index's members of 2012 and 9% of the index's members of 2020 are missing. That makes every method that picks stocks look better than it was, compared with holding the index.
 
@@ -36,7 +36,7 @@ Keep in mind: there are no free prices for many companies that went bankrupt or 
 |---|---|---|---|
 | AI Stock Ranker | +14.6% / 0.87 / -33% | +11.0% / 0.52 / -45% | +44.1% / 1.82 / -11% |
 | LLM Analyst | – | – | +46.4% / 1.21 / -29% |
-| AI companies | – | +26.4% / 0.93 / -33% | +40.6% / 1.08 / -27% |
+| AI Company Finder | – | +26.4% / 0.93 / -33% | +40.6% / 1.08 / -27% |
 | Strongest Stocks | +17.7% / 0.96 / -28% | +17.2% / 0.63 / -44% | +27.2% / 0.70 / -44% |
 | Hold the S&P 500 | +16.3% / 1.08 / -19% | +14.4% / 0.86 / -33% | +19.1% / 1.31 / -8% |
 
@@ -169,7 +169,7 @@ Three more warnings. The description of the theme was written in 2026, when ever
 
 | Growth a year / Sharpe / largest drop | 2018 to 2022 | 2023 to 2026 | 2018 to 2026 |
 |---|---|---|---|
-| AI companies (all confirmed by the LLM, used) | +16.6% / 0.68 / -32% | +36.2% / 1.20 / -30% | +25.8% / 0.94 / -32% |
+| AI Company Finder (all confirmed by the LLM, used) | +16.6% / 0.68 / -32% | +36.2% / 1.20 / -30% | +25.8% / 0.94 / -32% |
 | Only the 20 strongest of them | +16.5% / 0.68 / -32% | +35.6% / 1.06 / -43% | +25.3% / 0.88 / -43% |
 | Only the 10 strongest of them | +17.3% / 0.68 / -34% | +46.0% / 1.13 / -48% | +30.4% / 0.92 / -48% |
 | Only the 5 strongest of them | +17.6% / 0.73 / -30% | +38.8% / 1.06 / -47% | +27.3% / 0.91 / -47% |

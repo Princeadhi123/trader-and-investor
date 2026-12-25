@@ -50,27 +50,27 @@ export const PARTS = {
     tech: 'fundamentals.py, filings.py',
   },
   rules: {
-    title: 'Trend and|momentum', sub: 'plain rules', wide: [216, 312, 118, 76], tall: [66, 254, 236, 36], strategy: true,
-    text: 'XNAS and SMH Trend holds XNAS and SMH while each is above its 200-day average. Strongest Markets holds the five strongest of 18 funds. Together they steer the Trend Investor. The arena uses such rules as measuring sticks for the AI methods.',
+    title: 'Simple|Rules', sub: 'no AI', when: 'daily to monthly', short: 'daily to monthly', wide: [216, 306, 118, 88], tall: [66, 254, 236, 36], strategy: true,
+    text: 'XNAS and SMH Trend holds XNAS and SMH while each is above its 200-day average, and checks that every trading day. Strongest Markets holds the five strongest of 18 funds, chosen once a month. Together they steer the Trend Investor. The arena uses such rules as measuring sticks for the AI methods.',
     tech: 'core_trend.py, global_momentum.py, trend_markets.py, stock_momentum.py',
   },
   encoder: {
-    title: 'Trend|Encoder', sub: 'AI: Transformer', wide: [344, 312, 118, 76], tall: [66, 295, 236, 36], strategy: true,
+    title: 'Trend|Encoder', sub: 'AI: Transformer', when: 'once a week', short: 'AI, weekly', wide: [344, 306, 118, 88], tall: [66, 295, 236, 36], strategy: true,
     text: 'A small Transformer that decides each week how much of every fund or commodity to hold. It was trained on your own computer with 74 markets, for each year on earlier years only.',
     tech: 'Trained in PyTorch, runs in NumPy, trend_encoder.py',
   },
   ranker: {
-    title: 'AI Stock|Ranker', sub: 'AI: decision trees', wide: [472, 312, 118, 76], tall: [66, 336, 236, 36], strategy: true,
+    title: 'AI Stock|Ranker', sub: 'AI: decision trees', when: 'once a month', short: 'AI, monthly', wide: [472, 306, 118, 88], tall: [66, 336, 236, 36], strategy: true,
     text: 'Machine learning on 36 figures per company: price moves, accounts, industry. Once a month it ranks all S&P 500 companies, and the 20 best are held.',
     tech: 'LightGBM, ranker.py, stock_ranker.py',
   },
   analyst: {
-    title: 'LLM|Analyst', sub: 'AI: two LLMs', wide: [600, 312, 118, 76], tall: [66, 377, 236, 36], strategy: true,
+    title: 'LLM|Analyst', sub: 'AI: two LLMs', when: 'once a month', short: 'AI, monthly', wide: [600, 306, 118, 88], tall: [66, 377, 236, 36], strategy: true,
     text: 'Once a month two LLMs read a file on each of 150 large US companies: its newest report, accounts, price moves and headlines. The 20 best scores are held.',
     tech: 'Mistral Large 3 and Qwen3-Next 80B on Snowflake, llm_analyst.py',
   },
   suppliers: {
-    title: 'AI|companies', sub: 'AI: encoder, LLM', wide: [728, 312, 118, 76], tall: [66, 418, 236, 36], strategy: true,
+    title: 'AI Company|Finder', sub: 'AI: encoder, LLM', when: 'once a month', short: 'AI, monthly', wide: [728, 306, 118, 88], tall: [66, 418, 236, 36], strategy: true,
     text: 'The strategy of the AI Investor. It uses an encoder and an LLM, both on Snowflake: the text encoder reads the earnings reports and makes a shortlist of 80 companies close to the AI theme, then the LLM confirms which of them really sell to AI data centers. All confirmed ones are held, and the list is renewed each month.',
     tech: 'Encoder: Arctic Embed. LLM: Mistral Large 3. ai_suppliers.py, theme.py',
   },
@@ -85,7 +85,7 @@ export const PARTS = {
     tech: 'backtester.py, simulator.py',
   },
   daytrader: {
-    title: 'Day Trader', short: 'practice', sub: 'practice account', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
+    title: 'Day Trader', short: 'practice', sub: 'practice, every day', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
     text: 'Follows the day-trader skill: finds the stocks with the most unusual volume, waits for a breakout, checks news and risk, and closes everything the same day. It lost money in tests, so it only practises.',
     tech: 'day_trader.py and the skill\'s own tools',
   },
@@ -112,7 +112,7 @@ const LINKS = {
   live: { label: 'latest trades', wide: { path: [[184, 92], [184, 166]], badge: [184, 118], label: [201, 122] }, tall: { path: [[104, 66], [104, 132]], badge: [104, 88] } },
   daily: { label: 'after each close', wide: { path: [[314, 92], [314, 166]], badge: [314, 118], label: [331, 122] }, tall: { path: [[150, 66], [150, 132]], badge: [150, 88] } },
   report: { label: 'new filings', wide: { path: [[519, 92], [519, 166]], badge: [519, 118], label: [536, 122] }, tall: { path: [[246, 66], [246, 132]], badge: [246, 88] } },
-  ask: { label: 'read and score', both: true, wide: { path: [[740, 92], [740, 312]], badge: [740, 118], label: [757, 122] }, tall: { path: [[342, 66], [342, 395], [302, 395]], badge: [342, 90] } },
+  ask: { label: 'read and score', both: true, wide: { path: [[740, 92], [740, 306]], badge: [740, 118], label: [757, 122] }, tall: { path: [[342, 66], [342, 395], [302, 395]], badge: [342, 90] } },
   open: { label: 'your clicks', both: true, wide: { path: [[966, 92], [966, 166]], badge: [966, 118], label: [983, 122] }, tall: { path: [[180, 924], [180, 984]], badge: [180, 959], label: [196, 963] } },
   read: { label: 'same prices for all', wide: { path: [[314, 236], [314, 276]], badge: [314, 253], label: [331, 258] }, tall: { path: [[175, 188], [175, 224]], badge: [175, 204] } },
   facts: { label: 'figures and texts', wide: { path: [[519, 236], [519, 276]], badge: [519, 253], label: [536, 258] }, tall: { path: [[282, 188], [282, 224]], badge: [282, 204] } },
@@ -156,8 +156,8 @@ export const FLOWS = [
     steps: [
       ['report', 'New company accounts and earnings reports are collected.'],
       ['facts', 'AI Stock Ranker compares 36 figures of all S&P 500 companies.'],
-      ['ask', 'Snowflake reads the earnings reports: two LLMs score companies for LLM Analyst, and the text encoder and an LLM pick the AI companies.'],
-      ['decide', 'AI companies steers the AI Investor. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
+      ['ask', 'Snowflake reads the earnings reports: two LLMs score companies for LLM Analyst, and the text encoder and an LLM find the companies for AI Company Finder.'],
+      ['decide', 'AI Company Finder steers the AI Investor. The other AI methods each have an arena account, next to one that does the same trade without AI.'],
     ],
   },
   {
@@ -197,13 +197,14 @@ function box(id, layout, active, interactive) {
   const titles = layout === 'wide' ? part.title.split('|') : [part.flat || part.title.replace('|', ' ')]
   let words
   if (part.strategy && layout === 'tall') {
-    words = text(x + 12, cy + 5, titles[0], { size: 13.5, weight: 600, fill: 'ink' }) + text(x + w - 12, cy + 4, part.sub, { size: 12, anchor: 'end' })
+    words = text(x + 12, cy + 5, titles[0], { size: 13.5, weight: 600, fill: 'ink' }) + text(x + w - 12, cy + 4, part.short, { size: 12, anchor: 'end' })
   } else {
-    const top = cy - (titles.length - 1) * 9 - 3
+    const top = cy - (titles.length - 1) * 9 - (part.when ? 12 : 3)
     words = titles.map((line, i) => text(cx, top + i * 18, line, { size: layout === 'wide' ? 15 : 14, weight: 600, fill: 'ink', anchor: 'middle' })).join('') +
-      text(cx, top + titles.length * 18 + 1, (layout === 'tall' && part.short) || part.sub, { size: layout === 'wide' ? 12.5 : 12, anchor: 'middle' })
+      text(cx, top + titles.length * 18 + 1, (layout === 'tall' && part.short) || part.sub, { size: layout === 'wide' ? 12.5 : 12, anchor: 'middle' }) +
+      (part.when ? text(cx, top + titles.length * 18 + 18, part.when, { size: 12.5, weight: 600, anchor: 'middle' }) : '')
   }
-  const button = interactive ? ` data-part="${id}" role="button" tabindex="0" aria-label="${titles.join(' ')}: ${part.sub}"` : ''
+  const button = interactive ? ` data-part="${id}" role="button" tabindex="0" aria-label="${titles.join(' ')}: ${part.sub}${part.when ? `, ${part.when}` : ''}"` : ''
   return `<g${button} opacity="${active ? 1 : 0.65}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="var(--arch-box)" stroke="var(--arch-${active ? 'flow' : 'line'})" stroke-width="${active ? 1.6 : 1.2}"/>${words}</g>`
 }
 
@@ -231,7 +232,7 @@ export function diagram(layout, flowId, interactive = true) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="${interactive ? 'group' : 'img'}" aria-label="How it works: ${flow.name.toLowerCase()}. ${flow.steps.map((s, i) => `${i + 1}. ${s[1]}`).join(' ')}">` +
     frame(COMPUTER[layout], 'zone', 'stroke-dasharray="5 5"') +
     (wide ? text(677, 206, 'The engine', { size: 13, weight: 600, fill: 'soft', anchor: 'middle' }) : '') +
-    `<g opacity="${busy ? 1 : 0.65}">${frame(GROUP[layout], 'group')}${wide ? text(216, 299, 'Strategies', { size: 13, fill: 'ink' }) : text(68, 244, 'Strategies', { size: 12.5, fill: 'ink' })}</g>` +
+    `<g opacity="${busy ? 1 : 0.65}">${frame(GROUP[layout], 'group')}${wide ? text(216, 295, 'Strategies', { size: 13, fill: 'ink' }) : text(68, 244, 'Strategies', { size: 12.5, fill: 'ink' })}</g>` +
     Object.keys(PARTS).map(id => box(id, layout, flow.parts.includes(id), interactive)).join('') +
     Object.keys(LINKS).sort((a, b) => (steps[a] || 0) - (steps[b] || 0)).map(id => link(id, layout, steps[id])).join('') + '</svg>'
 }

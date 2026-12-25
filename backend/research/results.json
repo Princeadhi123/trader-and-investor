@@ -45,12 +45,12 @@
   {
    "title": "AI arena: US stocks",
    "text": [
-    "20 stocks at a time from the S&P 500, chosen once a month. AI companies and momentum choose among the 150 most traded.",
+    "20 stocks at a time from the S&P 500, chosen once a month. AI Company Finder and Strongest Stocks choose among the 150 most traded.",
     "Is the AI needed here? Not by the evidence so far.",
     "AI Stock Ranker against Strongest Stocks: -2.7% a year from 2012 to 2019 (t -0.6); -6.1% a year since 2020 (t -0.7); +2.1% a year in 2026 (t +0.1). The AI did not help.",
     "LLM Analyst against Strongest Stocks: +6.3% a year in 2026 (t +0.2). A t-value under 2 can be chance, so this is no proof that the AI helps.",
     "Best result for the risk taken in both periods: Hold the S&P 500.",
-    "AI companies, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.",
+    "The AI Company Finder, the strategy of your AI Investor, was chosen when all these years were known, so its row is not a fair test. Its paper account is.",
     "Keep in mind: there are no free prices for many companies that went bankrupt or were bought. 26% of the index's members of 2012 and 9% of the index's members of 2020 are missing. That makes every method that picks stocks look better than it was, compared with holding the index."
    ],
    "table": {
@@ -74,7 +74,7 @@
       "+46.4% / 1.21 / -29%"
      ],
      [
-      "AI companies",
+      "AI Company Finder",
       "–",
       "+26.4% / 0.93 / -33%",
       "+40.6% / 1.08 / -27%"
@@ -473,7 +473,7 @@
     ],
     "rows": [
      [
-      "AI companies (all confirmed by the LLM, used)",
+      "AI Company Finder (all confirmed by the LLM, used)",
       "+16.6% / 0.68 / -32%",
       "+36.2% / 1.20 / -30%",
       "+25.8% / 0.94 / -32%"

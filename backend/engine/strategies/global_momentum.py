@@ -23,6 +23,7 @@ class GlobalMomentumStrategy(Strategy):
     key = "global_momentum"
     name = "Strongest Markets"
     summary = "Each month, holds the 5 strongest of 18 markets: stocks, commodities and bonds, all in euros."
+    decides = "Once a month"
 
     def __init__(self, top: int = 5):
         self.top = top

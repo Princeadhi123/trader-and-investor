@@ -69,6 +69,7 @@ class StockRankerStrategy(Strategy):
     key = "stock_ranker"
     name = "AI Stock Ranker"
     summary = "Machine learning ranks all S&P 500 companies each month by price, accounts and industry. The 20 best are held."
+    decides = "Once a month"
     universe = "stocks"
     uses_ai = True
 

@@ -34,7 +34,7 @@ CHARTS = {
     "results": ("investor", "2016–2026", "Trend Investor: growth of €10,000, backtest after costs",
                 {"investor": "Trend Investor", "core_trend": "XNAS and SMH Trend", "global_momentum": "Strongest Markets", "hold_core": "Hold XNAS + SMH", "sp500": "Hold S&P 500"}),
     "arena": ("stocks", "2020–2026", "US stocks: growth of €10,000, backtest after costs",
-              {"stock_ranker": "AI Stock Ranker", "ai_suppliers": "AI companies", "stock_momentum": "Strongest Stocks", "hold_sp500": "Hold S&P 500"}),
+              {"stock_ranker": "AI Stock Ranker", "ai_suppliers": "AI Company Finder", "stock_momentum": "Strongest Stocks", "hold_sp500": "Hold S&P 500"}),
 }
 THEMES = {
     "light": {"bg": "#ffffff", "ink": "#191919", "soft": "#666666", "grid": "#e6e6e6", "a": "#1240e0", "b": "#f47230", "c": "#00a07f", "hold": "#8a8a8a"},

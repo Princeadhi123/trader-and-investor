@@ -37,6 +37,7 @@ class StockMomentumStrategy(Strategy):
     key = "stock_momentum"
     name = "Strongest Stocks"
     summary = "Each month, holds the 20 large US stocks that rose most over the past year. No AI: the measuring stick for the AI methods."
+    decides = "Once a month"
     universe = "stocks"
 
     def weights_history(self, panel: Panel) -> pd.DataFrame:

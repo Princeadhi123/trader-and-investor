@@ -172,6 +172,7 @@ class LLMAnalystStrategy(Strategy):
     key = "llm_analyst"
     name = "LLM Analyst"
     summary = "Two LLMs on Snowflake read the newest report, accounts and price trend of 150 large US companies. The 20 best scores are held for a month."
+    decides = "Once a month"
     universe = "stocks"
     uses_ai = True
 

@@ -15,7 +15,7 @@ function Strategy({ s }) {
   const rows = [...s.signals].sort((a, b) => b.target - a.target || (b.strength_pct ?? 0) - (a.strength_pct ?? 0))
   return (
     <Card flush title={s.name} subtitle={s.summary}
-      action={<div className="flex gap-2">{s.uses_ai && <span className="pill">AI</span>}{s.arena && <span className="pill">In the arena</span>}
+      action={<div className="flex flex-wrap justify-end gap-2"><span className="pill" title="How often it decides what to hold">{s.decides}</span>{s.uses_ai && <span className="pill">AI</span>}{s.arena && <span className="pill">In the arena</span>}
         {(s.share > 0 || !s.arena) && <span className="pill">{s.share > 0 ? `${share(s.share)} of ${s.book === 'trader' ? 'AI Investor' : 'Trend Investor'}` : s.shadow ? 'Watching only' : 'Not used'}</span>}</div>}>
       {rows.length === 0 ? <Empty>{s.share > 0 || s.arena ? 'The first plan is being made.' : 'Give it a share above to see its signals.'}</Empty> : (
         <details open={s.share > 0}>

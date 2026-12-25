@@ -127,6 +127,7 @@ class LLMOverseerStrategy(Strategy):
     key = "llm_overseer"
     name = "Weekly LLM Vote"
     summary = "Strongest Markets, with each position scaled once a week by the average vote of three LLMs on Snowflake."
+    decides = "Once a week"
     uses_ai = True
 
     def __init__(self):

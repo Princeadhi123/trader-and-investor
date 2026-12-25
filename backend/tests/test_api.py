@@ -155,7 +155,7 @@ def test_old_events_show_the_new_name_of_the_account(client, db):
 
 def test_old_orders_show_the_new_name_of_the_strategy(client, db):
     db.run("INSERT INTO orders (time, book, symbol, side, quantity, price, fee, reason) VALUES ('2026-12-23', 'trader', 'IBM', 'buy', 1, 1, 0, 'AI Suppliers + Stock Momentum')")
-    assert client.get("/api/trades?account=trader").json()["orders"][0]["reason"] == "AI companies + Strongest Stocks"
+    assert client.get("/api/trades?account=trader").json()["orders"][0]["reason"] == "AI Company Finder + Strongest Stocks"
 
 
 def test_the_price_chart_ends_with_the_last_day(client, panel, monkeypatch):

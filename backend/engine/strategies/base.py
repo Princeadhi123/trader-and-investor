@@ -56,6 +56,7 @@ class Strategy(ABC):
     key = ""
     name = ""
     summary = ""                    # one plain sentence for the dashboard
+    decides = "Every trading day"   # how often it changes its mind, for the dashboard
     universe = "funds"              # "funds" (18 euro funds), "commodities" (14 euro notes) or "stocks" (US)
     uses_ai = False
     benchmark = False               # only there to compare with

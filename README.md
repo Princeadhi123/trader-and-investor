@@ -15,7 +15,7 @@ The dashboard needs a login. Its certificate comes from [Let's Encrypt](https://
 | Account | Starts with | What it does |
 |---|---|---|
 | Trend Investor | €10,000 | **XNAS and SMH Trend** holds XNAS and SMH while each is above its 200-day average. **Strongest Markets** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each |
-| AI Investor | $10,000 | **AI companies** holds the large US companies that sell into AI data centers |
+| AI Investor | $10,000 | The **AI Company Finder** picks the large US companies that sell into AI data centers |
 | AI arena, ten accounts | €10,000 each, practice | Three AI methods in three markets, next to the same trade without AI and next to buying and waiting |
 | Day Trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
 
@@ -100,7 +100,7 @@ The picture is [interactive on the results page](https://princeadhi123.github.io
   </picture>
 </a>
 
-AI companies, the strategy of the AI Investor, was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
+The AI Company Finder, the strategy of the AI Investor, was chosen after seeing all of these years, so its line is not a fair test. It grew about as fast as holding XNAS and SMH.
 
 Everything that was tried, good and bad, is on the [results page](https://princeadhi123.github.io/trader-and-investor/), on the dashboard's **Research notes** page and in the [research README](backend/research/README.md), with the method and its limits.
 
@@ -167,17 +167,17 @@ python main.py --open
 
 Choose how each account splits its money on the **Strategies** page.
 
-| Strategy | What it does | Market |
-|---|---|---|
-| **XNAS and SMH Trend** | Holds each fund while it is above its 200-day average, with a 3% band | XNAS and SMH |
-| **Strongest Markets** | Holds the 5 strongest funds, known as momentum | 18 euro funds |
-| **AI companies** | A text encoder makes a shortlist from earnings reports, an LLM confirms what each company sells | 150 most traded US stocks |
-| **AI Stock Ranker** | Decision trees rank all companies by 36 figures and hold the best 20, once a month | S&P 500 |
-| **LLM Analyst** | Two LLMs read reports, accounts and prices and hold the best 20, once a month | 150 most traded US stocks |
-| **Trend Encoder** | A small Transformer, trained on 74 markets, decides once a week how much of each to hold | 18 funds, 14 commodities |
-| **Strongest Stocks, Trend Rule** | The same trades without AI, as measuring sticks | The same markets |
-| **Weekly LLM Vote** | Three LLMs vote on Strongest Markets once a week. Shown, not traded | 18 euro funds |
-| **Breakout Vote** | Many breakout rules vote, as in the [crypto trading bot](https://github.com/Princeadhi123/Crypto-trading-bot). Not used by default | 18 euro funds |
+| Strategy | What it does | Decides | Market |
+|---|---|---|---|
+| **XNAS and SMH Trend** | Holds each fund while it is above its 200-day average, with a 3% band | Every trading day | XNAS and SMH |
+| **Strongest Markets** | Holds the 5 strongest funds, known as momentum | Once a month | 18 euro funds |
+| **AI Company Finder** | A text encoder makes a shortlist from earnings reports, an LLM confirms what each company sells | Once a month | 150 most traded US stocks |
+| **AI Stock Ranker** | Decision trees rank all companies by 36 figures and hold the best 20 | Once a month | S&P 500 |
+| **LLM Analyst** | Two LLMs read reports, accounts and prices and hold the best 20 | Once a month | 150 most traded US stocks |
+| **Trend Encoder** | A small Transformer, trained on 74 markets, decides how much of each to hold | Once a week | 18 funds, 14 commodities |
+| **Strongest Stocks, Trend Rule** | The same trades without AI, as measuring sticks | Once a month, once a week | The same markets |
+| **Weekly LLM Vote** | Three LLMs vote on Strongest Markets. Shown, not traded | Once a week | 18 euro funds |
+| **Breakout Vote** | Many breakout rules vote, as in the [crypto trading bot](https://github.com/Princeadhi123/Crypto-trading-bot). Not used by default | Every trading day | 18 euro funds |
 
 The two trained models are ready up to the end of 2027. After that, train them once a year with the newest data: `python -m research.yearly` in the `backend` folder (about 20 minutes, needs `requirements-dev.txt`). The dashboard reminds you.
 
