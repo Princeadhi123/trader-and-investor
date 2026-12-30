@@ -79,27 +79,46 @@ def _line(request: Request, name: str, points: int) -> list[dict]:
     return rows[::-1][::step][::-1]
 
 
+# The sale in the list of orders and its result in the list of trades are written together. Shares that a split added later
+# are sold in an order of their own, and their money is already in the result of the first one.
+SOLD = """SELECT o.*, t.pnl, t.pnl_pct FROM orders o LEFT JOIN trades t ON o.side = 'sell' AND o.reason NOT LIKE 'split %' AND t.id = (
+    SELECT id FROM trades WHERE book = o.book AND symbol = o.symbol AND exit_price = o.price
+    AND ABS(julianday(closed_at) - julianday(o.time)) * 86400 < 5 LIMIT 1)"""
+
+
 @router.get("/trades")
 def trades(request: Request, limit: int = 300, account: Literal[("main", "arena", *MAIN)] = "main"):
     """The newest ones of an account, or of a group of them."""
     db, books = engine_of(request).db, {"main": MAIN, "arena": tuple(arena.ACCOUNTS)}.get(account, (account,))
     limit, which = min(max(limit, 1), 2000), ", ".join("?" * len(books))
     closed = db.rows(f"SELECT * FROM trades WHERE book IN ({which}) ORDER BY id DESC LIMIT ?", *books, limit)
-    orders = db.rows(f"SELECT * FROM orders WHERE book IN ({which}) ORDER BY id DESC LIMIT ?", *books, limit)
+    orders = db.rows(f"{SOLD} WHERE o.book IN ({which}) ORDER BY o.id DESC LIMIT ?", *books, limit)
+    results = db.rows(f"SELECT book, COUNT(*) AS trades, SUM(pnl > 0) AS won, SUM(pnl) AS pnl, AVG(CASE WHEN pnl > 0 THEN pnl END) AS average_won, "
+                      f"AVG(CASE WHEN pnl <= 0 THEN pnl END) AS average_lost FROM trades WHERE book IN ({which}) GROUP BY book", *books)
+    results.sort(key=lambda r: books.index(r["book"]))
+    for row in closed + orders + results:
+        row["currency"], row["account"] = BOOKS[row["book"]].currency, BOOKS[row["book"]].title
     for row in closed + orders:
-        info = BOOKS[row["book"]]
-        row["name"], row["currency"], row["account"] = display_name(row["symbol"]), info.currency, info.title
+        row["name"] = display_name(row["symbol"])
         row.pop("details", None)
         for old, name in OLD_STRATEGIES.items():
             row["reason"] = (row["reason"] or "").replace(old, name)
-    return {"closed": closed, "orders": orders, "limit": limit}
+    return {"closed": closed, "orders": orders, "results": results, "limit": limit}
 
 
 @router.get("/events")
 def events(request: Request, limit: int = 60):
-    rows = engine_of(request).db.rows("SELECT * FROM events ORDER BY id DESC LIMIT ?", min(max(limit, 1), 500))
+    """The newest messages. The one about a sale carries its result."""
+    db = engine_of(request).db
+    rows = db.rows("SELECT * FROM events ORDER BY id DESC LIMIT ?", min(max(limit, 1), 500))
+    sales = {}
+    for t in db.rows(f"SELECT book, symbol, quantity, exit_price, pnl FROM trades WHERE book IN ({', '.join('?' * len(MAIN))}) AND closed_at >= ?",
+                     *MAIN, min((r["time"] for r in rows), default="")[:10]):
+        info = BOOKS[t["book"]]
+        sales[f"{info.title}: sold {t['quantity']:g} {display_name(t['symbol'])} at {t['exit_price']:,.2f} {info.currency}"] = t["pnl"], info.currency
     for row in rows:
         row["text"] = re.sub(r"^(New )?(Investor|investor|Trader|trader|AI companies|Day trader)(?=:| plan)", lambda m: (m[1] or "") + OLD_ACCOUNTS[m[2]], row["text"])
+        row["pnl"], row["currency"] = sales.get(row["text"], (None, None))
     return rows
 
 
@@ -256,9 +275,10 @@ def day(request: Request, date: Optional[str] = None):
     dates = [r["date"] for r in engine.db.rows("SELECT DISTINCT date FROM setups ORDER BY date DESC LIMIT 60")]
     chosen = date if date in dates else (dates[0] if dates else None)
     rows = engine.db.rows("SELECT symbol, status, details FROM setups WHERE date = ? ORDER BY id", chosen) if chosen else []
+    sold = {t["symbol"]: t for t in engine.db.rows("SELECT symbol, exit_price, pnl, pnl_pct, reason FROM trades WHERE book = 'daytrade' AND substr(opened_at, 1, 10) = ?", chosen)}
     results = engine.db.row("SELECT COUNT(*) AS trades, COALESCE(SUM(pnl), 0) AS pnl, COALESCE(SUM(pnl > 0), 0) AS won FROM trades WHERE book = 'daytrade'")
     return {"phase": engine.day_trader.phase, "enabled": engine.settings["day_trader"], "dates": dates, "date": chosen, "results": results,
-            "setups": [{"symbol": r["symbol"], "status": r["status"], **json.loads(r["details"])} for r in rows]}
+            "setups": [{"symbol": r["symbol"], "status": r["status"], "result": sold.get(r["symbol"]), **json.loads(r["details"])} for r in rows]}
 
 
 # ── Backtests and research ───────────────────────────────────────────────────

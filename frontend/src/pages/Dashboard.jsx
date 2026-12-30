@@ -115,7 +115,7 @@ export default function Dashboard() {
         <div className="lg:col-span-3"><Growth /></div>
         <Card title="What happened" className="lg:col-span-2">
           {!events.data ? <Loading error={events.error} /> : events.data.length ? <ul className="divide-y divide-ink/5 max-h-64 overflow-y-auto">{events.data.map(e => (
-            <li key={e.id} className="py-2 text-[13px]"><span className="num text-xs text-ink-3">{moment(e.time)}</span><div className="text-ink-2">{e.text}</div></li>))}
+            <li key={e.id} className="py-2 text-[13px]"><span className="num text-xs text-ink-3">{moment(e.time)}</span><div className="text-ink-2">{e.text}{e.pnl !== null && <>, <Pnl value={e.pnl} currency={e.currency} /></>}</div></li>))}
           </ul> : <p className="text-[13px] text-ink-3">Nothing yet.</p>}
         </Card>
       </div>

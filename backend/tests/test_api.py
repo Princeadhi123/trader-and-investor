@@ -240,3 +240,35 @@ def test_holdings_are_saved(client):
     client.put("/api/holdings", json=[{"symbol": "XNAS.DE", "shares": 10, "average_cost": 0}])
     mine = client.get("/api/funds").json()["funds"][0]["holding"]
     assert (mine["value"], mine["pnl"], mine["pnl_pct"]) == (600, None, None)      # no price typed in: profit is unknown
+
+
+def test_a_finished_trade_shows_its_profit_or_loss_everywhere(client, db):
+    book = client.engine.books["daytrade"]
+    for symbol, sold_at in (("IBM", 110.0), ("KO", 95.0)):
+        book.buy(symbol, 0, 100.0, "Opening-range breakout", quantity=10)
+        book.sell(symbol, sold_at, "stop")
+    book.buy("PEP", 0, 100.0, "Opening-range breakout", quantity=10)
+    today = db.row("SELECT substr(opened_at, 1, 10) AS day FROM trades")["day"]
+    for symbol in ("IBM", "PEP"):
+        db.run("INSERT INTO setups (date, symbol, status, details) VALUES (?, ?, 'traded', '{}')", today, symbol)
+    won, lost = (db.row("SELECT pnl FROM trades WHERE symbol = ?", s)["pnl"] for s in ("IBM", "KO"))
+    assert 90 < won < 100 and -60 < lost < -50
+
+    body = client.get("/api/trades?account=daytrade").json()
+    assert {(o["symbol"], o["side"]): o["pnl"] for o in body["orders"]} == {
+        ("IBM", "buy"): None, ("IBM", "sell"): won, ("KO", "buy"): None, ("KO", "sell"): lost, ("PEP", "buy"): None}
+    row = body["results"][0]
+    assert (row["account"], row["trades"], row["won"], row["average_won"], row["average_lost"]) == ("Day Trader", 2, 1, won, lost)
+    assert row["pnl"] == pytest.approx(won + lost)
+    assert [e["pnl"] for e in client.get("/api/events?limit=5").json()] == [None, lost, None, won, None]
+    assert {s["symbol"]: s["result"] and s["result"]["pnl"] for s in client.get("/api/day").json()["setups"]} == {"IBM": won, "PEP": None}
+    assert client.get("/api/trades?account=investor").json()["results"] == []
+
+
+def test_shares_a_split_added_do_not_show_the_result_twice(client, db):
+    book = client.engine.books["trader"]
+    book.buy("IBM", 0, 100.0, "test", quantity=10)
+    book.sell("IBM", 60.0, "test")
+    sale = db.row("SELECT * FROM trades")
+    book._log("IBM", "sell", 10, sale["exit_price"], 0.0, "split 2 for 1, listed after the sale", sale["closed_at"])
+    assert [o["pnl"] for o in client.get("/api/trades?account=trader").json()["orders"]] == [None, sale["pnl"], None]

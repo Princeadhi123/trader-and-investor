@@ -285,7 +285,7 @@ docs/              Interactive results page
 | GET | `/api/books/{name}` | One account with its positions |
 | POST | `/api/books/{name}/resume` | Buy again after the drawdown limit was reached |
 | GET | `/api/equity/{name}` | Value over time |
-| GET | `/api/trades` | Trade history |
+| GET | `/api/trades` | Orders and finished trades, with the profit or loss of each |
 | GET | `/api/events` | What happened |
 | GET | `/api/arena` | The AI arena, live and on the past |
 | GET | `/api/funds` | XNAS and SMH in euros |

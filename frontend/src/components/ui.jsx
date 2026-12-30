@@ -28,6 +28,13 @@ export const Pnl = ({ value, currency, className = '' }) => {
   return <span className={`num whitespace-nowrap ${tone(shown)} ${className}`}>{shown > 0 ? '+' : ''}{money(shown, currency)}</span>
 }
 
+/** The result of a finished trade in words, money and percent */
+export const Result = ({ trade, currency }) => (
+  <span className="whitespace-nowrap"><span className={`font-medium ${tone(rounded(trade.pnl, 2))}`}>{trade.pnl > 0 ? 'Profit' : 'Loss'}</span>{' '}
+    <Pnl value={trade.pnl} currency={currency} /> <Change value={trade.pnl_pct} className="text-xs" /></span>)
+const WHY = { stop: 'Fell to its stop', target: 'Reached its target', 'end of day': 'Sold before the market closed' }
+export const whySold = (reason) => WHY[reason] || reason
+
 export const useTitle = (title) => useEffect(() => { document.title = `${title} · Trader & Investor` }, [title])
 
 export function Page({ title, subtitle, actions, error, children }) {
