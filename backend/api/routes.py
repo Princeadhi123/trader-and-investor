@@ -87,9 +87,9 @@ SOLD = """SELECT o.*, t.pnl, t.pnl_pct FROM orders o LEFT JOIN trades t ON o.sid
 
 
 @router.get("/trades")
-def trades(request: Request, limit: int = 300, account: Literal[("main", "arena", *MAIN)] = "main"):
+def trades(request: Request, limit: int = 300, account: Literal[("all", "main", "arena", *MAIN)] = "main"):
     """The newest ones of an account, or of a group of them."""
-    db, books = engine_of(request).db, {"main": MAIN, "arena": tuple(arena.ACCOUNTS)}.get(account, (account,))
+    db, books = engine_of(request).db, {"all": (*MAIN, *arena.ACCOUNTS), "main": MAIN, "arena": tuple(arena.ACCOUNTS)}.get(account, (account,))
     limit, which = min(max(limit, 1), 2000), ", ".join("?" * len(books))
     closed = db.rows(f"SELECT * FROM trades WHERE book IN ({which}) ORDER BY id DESC LIMIT ?", *books, limit)
     orders = db.rows(f"{SOLD} WHERE o.book IN ({which}) ORDER BY o.id DESC LIMIT ?", *books, limit)

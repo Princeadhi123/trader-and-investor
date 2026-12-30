@@ -264,6 +264,13 @@ def test_a_finished_trade_shows_its_profit_or_loss_everywhere(client, db):
     assert {s["symbol"]: s["result"] and s["result"]["pnl"] for s in client.get("/api/day").json()["setups"]} == {"IBM": won, "PEP": None}
     assert client.get("/api/trades?account=investor").json()["results"] == []
 
+    practice = client.engine.books["arena_stock_ranker"]
+    practice.buy("IBM", 0, 100.0, "test", quantity=10)
+    practice.sell("IBM", 120.0, "test")
+    everything = client.get("/api/trades?account=all").json()
+    assert [r["book"] for r in everything["results"]] == ["daytrade", "arena_stock_ranker"] and len(everything["closed"]) == 3
+    assert everything["orders"][0]["pnl"] > 190 and len(client.get("/api/trades?account=main").json()["closed"]) == 2
+
 
 def test_shares_a_split_added_do_not_show_the_result_twice(client, db):
     book = client.engine.books["trader"]

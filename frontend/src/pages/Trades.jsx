@@ -3,7 +3,10 @@ import { Link } from 'react-router-dom'
 import { useApi } from '../api'
 import { Card, Empty, Loading, moment, money, number, Page, Pnl, Result, Tabs, whySold } from '../components/ui'
 
-const ACCOUNTS = [['main', 'All'], ['investor', 'Trend Investor'], ['trader', 'AI Investor'], ['daytrade', 'Day Trader'], ['arena', 'AI arena']]
+const ACCOUNTS = [['all', 'All'], ['investor', 'Trend Investor'], ['trader', 'AI Investor'], ['daytrade', 'Day Trader'], ['arena', 'AI arena']]
+
+// The arena's accounts are named after their method, so they say where they belong
+const Account = ({ row }) => <>{row.account}{row.book.startsWith('arena_') && <div className="text-xs font-normal text-ink-3">AI arena</div>}</>
 
 function Results({ rows }) {
   return (
@@ -11,7 +14,7 @@ function Results({ rows }) {
       <table className="table">
         <thead><tr><th>Account</th><th className="right">Together</th><th className="right">Finished</th><th className="right">With a profit</th><th className="right">With a loss</th><th className="right">Average profit</th><th className="right">Average loss</th></tr></thead>
         <tbody>{rows.map(r => (
-          <tr key={r.book}><td className="font-medium whitespace-nowrap">{r.account}</td><td className="right font-semibold"><Pnl value={r.pnl} currency={r.currency} /></td><td className="right">{r.trades}</td><td className="right">{r.won}</td><td className="right">{r.trades - r.won}</td>
+          <tr key={r.book}><td className="font-medium whitespace-nowrap"><Account row={r} /></td><td className="right font-semibold"><Pnl value={r.pnl} currency={r.currency} /></td><td className="right">{r.trades}</td><td className="right">{r.won}</td><td className="right">{r.trades - r.won}</td>
             <td className="right"><Pnl value={r.average_won} currency={r.currency} /></td><td className="right"><Pnl value={r.average_lost} currency={r.currency} /></td></tr>))}
         </tbody>
       </table>
@@ -25,7 +28,7 @@ function Closed({ rows }) {
       <thead><tr><th>Name</th><th className="right">Result after fees</th><th>Sold</th><th>Account</th><th className="right">Paid</th><th className="right">Bought at</th><th className="right">Sold at</th><th>Why sold</th></tr></thead>
       <tbody>{rows.map(r => (
         <tr key={r.id}><td className="font-medium">{r.name}</td><td className="right"><Result trade={r} currency={r.currency} /></td>
-          <td className="num whitespace-nowrap text-ink-2">{moment(r.closed_at)}</td><td className="whitespace-nowrap">{r.account}</td><td className="right">{money(r.entry_price * r.quantity, r.currency)}</td>
+          <td className="num whitespace-nowrap text-ink-2">{moment(r.closed_at)}</td><td className="whitespace-nowrap"><Account row={r} /></td><td className="right">{money(r.entry_price * r.quantity, r.currency)}</td>
           <td className="right">{money(r.entry_price, r.currency)}</td><td className="right">{money(r.exit_price, r.currency)}</td><td className="text-ink-2 min-w-40">{whySold(r.reason)}</td></tr>))}
       </tbody>
     </table>
@@ -39,7 +42,7 @@ function Orders({ rows }) {
       <tbody>{rows.map(r => (
         <tr key={r.id}><td className="min-w-36"><span className="font-medium">{{ buy: 'Bought', sell: 'Sold', dividend: 'Dividend from' }[r.side]} {r.name}</span></td>
           <td className="right">{r.pnl !== null && <Result trade={r} currency={r.currency} />}</td>
-          <td className="num whitespace-nowrap text-ink-2">{moment(r.time)}</td><td className="whitespace-nowrap">{r.account}</td>
+          <td className="num whitespace-nowrap text-ink-2">{moment(r.time)}</td><td className="whitespace-nowrap"><Account row={r} /></td>
           <td className="right">{number(r.quantity, 4)}</td><td className="right">{money(r.price, r.currency)}</td><td className="right">{money(r.price * r.quantity, r.currency)}</td>
           <td className="right">{money(r.fee, r.currency)}</td><td className="text-ink-2 min-w-40">{r.side === 'sell' ? whySold(r.reason) : r.reason}</td></tr>))}
       </tbody>
@@ -49,12 +52,12 @@ function Orders({ rows }) {
 
 export default function Trades() {
   const [view, setView] = useState('closed')
-  const [book, setBook] = useState('main')
+  const [book, setBook] = useState('all')
   const { data, error } = useApi(`/trades?account=${book}`)
   const rows = data?.[view]
   return (
-    <Page title="Trades" error={data && error} subtitle={<>A trade is finished when it has been sold. What an account still holds, and its profit so far, is on the {book === 'arena'
-      ? <Link className="underline" to="/arena">AI arena</Link> : <Link className="underline" to={book === 'daytrade' ? '/day-trader' : '/'}>{book === 'daytrade' ? 'Day Trader' : 'Dashboard'}</Link>} page.</>}
+    <Page title="Trades" error={data && error} subtitle={<>A trade is finished when it has been sold. What an account still holds, and its profit so far, is on the page {book === 'daytrade' ? <Link className="underline" to="/day-trader">Day Trader</Link>
+      : <>{book !== 'arena' && <Link className="underline" to="/">Dashboard</Link>}{book === 'all' && ' or '}{['all', 'arena'].includes(book) && <Link className="underline" to="/arena">AI arena</Link>}</>}.</>}
       actions={<><Tabs label="Kind" value={view} options={[['closed', 'Finished trades'], ['orders', 'All orders']]} onChange={setView} />
         <Tabs label="Account" value={book} options={ACCOUNTS} onChange={setBook} /></>}>
       {!data ? <Loading error={error} /> : <>
