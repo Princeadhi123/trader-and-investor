@@ -16,7 +16,7 @@ import json
 import logging
 import re
 from concurrent.futures import ThreadPoolExecutor
-from typing import Callable, Optional
+from typing import Callable, Mapping, Optional
 
 import pandas as pd
 
@@ -78,7 +78,7 @@ class DayTrader:
     def __init__(self, db: Database, book: Book, notify: Optional[Callable[[str, dict], None]] = None):
         self.db, self.book = db, book
         self.notify = notify or (lambda kind, data: None)
-        self.history: dict = {}
+        self.history: Mapping[str, dict] = {}
         self.prepared_for = ""
         self.scanned_for = ""
         self.last_bar = None

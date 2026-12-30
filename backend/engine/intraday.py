@@ -11,7 +11,7 @@ import pickle
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-from typing import Iterable, Optional
+from typing import Iterable, Iterator, Mapping, Optional
 
 import httpx
 import numpy as np
@@ -23,13 +23,47 @@ from skill import scan, timemachine
 logger = logging.getLogger(__name__)
 
 UNIVERSE_FILE = DATA_DIR / "day_universe.json"
-BARS_FILE = DATA_DIR / "bars_5m.pkl"
+BARS_FILE = DATA_DIR / "bars_5m_packed.pkl"
 UNIVERSE_SIZE = 300
 MIN_PRICE = 5.0
 RANGE_BARS = 3                       # the first 15 minutes
 VOLUME_DAYS = 14
 
 Session = list[dict]                 # bars with o, h, l, c, v; index = 5-minute slot since 9:30
+
+
+class Bars(Mapping):
+    """{symbol: {date: {slot: bar}}}, held as plain tables of numbers and unpacked one stock at a time.
+
+    1.4 million bars as dictionaries take about 800 MB. Each morning the new set is loaded beside the old one,
+    and two of them were more than the server allows the engine."""
+    FIELDS = ("o", "h", "l", "c", "v")
+
+    def __init__(self) -> None:
+        self._tables: dict[str, tuple[list[str], np.ndarray]] = {}
+
+    def add(self, symbol: str, days: dict[str, dict[int, dict]]) -> None:
+        dates = list(days)
+        rows = [(d, slot, *(bar[f] for f in self.FIELDS)) for d, date in enumerate(dates) for slot, bar in days[date].items()]
+        self._tables[symbol] = dates, np.array(rows, dtype=float).reshape(-1, 2 + len(self.FIELDS))
+
+    def __getitem__(self, symbol: str) -> dict[str, dict[int, dict]]:
+        dates, table = self._tables[symbol]
+        days: dict[str, dict[int, dict]] = {date: {} for date in dates}
+        for d, slot, *values in table.tolist():
+            minute = timemachine.OPEN_MIN + 5 * int(slot)
+            days[dates[int(d)]][int(slot)] = {"date": dates[int(d)], "slot": int(slot), "start": f"{minute // 60:02d}:{minute % 60:02d}",
+                                              **dict(zip(self.FIELDS, values))}
+        return days
+
+    def __contains__(self, symbol: object) -> bool:             # without unpacking
+        return symbol in self._tables
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._tables)
+
+    def __len__(self) -> int:
+        return len(self._tables)
 
 
 def utc_now() -> datetime:
@@ -82,25 +116,30 @@ def full(days: dict[str, dict[int, dict]], before: str) -> list[tuple[str, Sessi
     return timemachine.full_sessions(days, before)[0]
 
 
-def download(symbols: Iterable[str], span: str = "60d") -> dict[str, dict[str, dict[int, dict]]]:
-    def one(symbol: str):
+def download(symbols: Iterable[str], span: str = "60d") -> Bars:
+    found = Bars()
+
+    def one(symbol: str) -> None:
         try:
-            return symbol, sessions(market_data.intraday_text(symbol, span))
+            days = sessions(market_data.intraday_text(symbol, span))
         except (market_data.DataError, KeyError, TypeError, ValueError) as exc:
             logger.debug("No 5-minute bars for %s (%s)", symbol, exc)
-            return symbol, None
+            return
+        if days:
+            found.add(symbol, days)                             # packed at once, so that only a few stocks are unpacked together
     with ThreadPoolExecutor(market_data.WORKERS) as pool:
-        return {s: d for s, d in pool.map(one, symbols) if d}
+        list(pool.map(one, symbols))
+    return found
 
 
-def history(symbols: Iterable[str], max_age_hours: float = 12) -> dict[str, dict[str, dict[int, dict]]]:
+def history(symbols: Iterable[str], max_age_hours: float = 12) -> Bars:
     """60 days of 5-minute bars per stock, stored for the day."""
     symbols = list(symbols)
     if BARS_FILE.exists() and time.time() - BARS_FILE.stat().st_mtime < max_age_hours * 3600:
         try:
             stored = pickle.loads(files.read(BARS_FILE))
         except (pickle.UnpicklingError, EOFError, OSError):    # damaged: download again
-            stored = {}
+            stored = Bars()
         if len(set(symbols) - set(stored)) <= 0.1 * len(symbols):
             return stored
     bars = download(symbols)

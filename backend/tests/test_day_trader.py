@@ -148,3 +148,25 @@ def test_nothing_happens_on_a_holiday(desk):
     trader, book, _ = desk
     trader.step({}, dt.datetime(2026, 12, 25, 15, 0))
     assert trader.phase.startswith("closed") and not book.positions()
+
+
+def test_packed_bars_come_back_unchanged_and_survive_the_file(monkeypatch, tmp_path):
+    def text(symbol, span):
+        if symbol == "BAD":
+            raise market_data.DataError("no bars")
+        start = int(dt.datetime(2026, 7, 6, 13, 30, tzinfo=dt.timezone.utc).timestamp())       # 9:30 New York time
+        stamps = [start + day * 86_400 + 300 * k for day in range(2) for k in range(78) if (day, k) != (1, 5)]
+        closes = [100 + 0.1 * i for i in range(len(stamps))]
+        quote = {"open": closes, "high": [c + 0.05 for c in closes], "low": [c - 0.05 for c in closes], "close": closes,
+                 "volume": [1000 + i for i in range(len(stamps))]}
+        return json.dumps({"chart": {"result": [{"meta": {}, "timestamp": stamps, "indicators": {"quote": [quote]}}]}})
+
+    monkeypatch.setattr(market_data, "intraday_text", text)
+    monkeypatch.setattr(intraday, "BARS_FILE", tmp_path / "bars.pkl")
+    plain = intraday.sessions(text("AAA", "60d"))
+    assert [len(day) for day in plain.values()] == [78, 77]
+    loaded = intraday.history(["AAA", "BBB", "BAD"])
+    assert set(loaded) == {"AAA", "BBB"} and "BAD" not in loaded and loaded.get("BAD", {}) == {}
+    assert loaded["AAA"] == plain
+    monkeypatch.setattr(market_data, "intraday_text", lambda *a: pytest.fail("downloaded again"))
+    assert intraday.history(["AAA", "BBB"])["BBB"] == plain
