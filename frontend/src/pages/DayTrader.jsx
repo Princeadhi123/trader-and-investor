@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useApi } from '../api'
-import { Positions } from './Dashboard'
+import { Positions } from '../components/holdings'
 import { Card, day, Empty, Loading, money, Notice, number, Page, Pnl, Result, Stat, whySold } from '../components/ui'
 
 const STATUS = { waiting: 'Waiting', traded: 'Bought', refused: 'Refused', missed: 'Missed', expired: 'No breakout' }
@@ -37,10 +37,10 @@ export default function DayTrader() {
   return (
     <Page title="Day Trader" error={error} subtitle="The day-trader skill, run end to end: scan, breakout, exit plan, replay, news, size, risk check, paper fill."
       actions={data.dates.length > 0 && <select aria-label="Day" className="field !w-auto" value={data.date} onChange={e => setDate(e.target.value)}>{data.dates.map(d => <option key={d} value={d}>{day(d)}</option>)}</select>}>
-      <Notice>This strategy lost money in our test of the last 43 trading days (7,322 breakouts, about 0.1 of the risked amount lost per trade). It runs as practice and does not count towards your total.</Notice>
+      <Notice>This strategy lost money in our test of the last 43 trading days (7,322 breakouts, about 0.1 of the risked amount lost per trade).</Notice>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <Stat label="Right now" value={<span className="text-base">{data.enabled ? data.phase : 'turned off'}</span>} note="New York hours 9:30 to 16:00, on some days before a holiday to 13:00" />
-        <Stat label="Practice account" value={money(book.value, 'USD')}><Pnl value={book.pnl} currency="USD" /></Stat>
+        <Stat label="Account value" value={money(book.value, 'USD')}><Pnl value={book.pnl} currency="USD" /> since the start</Stat>
         <Stat label="Finished trades" value={results.trades} >
           {results.trades ? <>{results.won} with a profit, {results.trades - results.won} with a loss. Together <Pnl value={results.pnl} currency="USD" /></> : 'None yet'}</Stat>
         <Stat label="Risk limits" value={<span className="text-base">$50 a trade, $150 a day</span>} note="At most 3 trades, all closed before the market closes" />

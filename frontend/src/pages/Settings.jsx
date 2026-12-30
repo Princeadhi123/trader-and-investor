@@ -51,8 +51,8 @@ export default function Settings() {
       <Card title="Engine">
         <div className="space-y-3 max-w-xl">
           <Toggle on={settings.running} onChange={v => save({ running: v })} label="Trade on paper" note="When off, prices still update, but nothing new is bought or sold. Only an open day trade is still closed the same day." />
-          <Toggle on={settings.day_trader} onChange={v => save({ day_trader: v })} label="Run the practice day trader" note="Watches 20 US stocks during New York hours." />
-          <Toggle on={settings.arena} onChange={v => save({ arena: v })} label="Run the AI arena" note="Ten paper accounts that compare AI methods side by side. The LLM Analyst asks Snowflake once a month." />
+          <Toggle on={settings.day_trader} onChange={v => save({ day_trader: v })} label="Run the Day Trader" note="Watches 20 US stocks during New York hours." />
+          <Toggle on={settings.arena} onChange={v => save({ arena: v })} label="Run the AI arena" note="Ten of the 13 accounts, which compare AI methods side by side. They are never stopped after a loss, so that the comparison stays fair. The LLM Analyst asks Snowflake once a month." />
           <form className="flex flex-wrap items-end gap-3 pt-2" onSubmit={e => { e.preventDefault(); save({ max_drawdown_pct: Number(limit) }) }}>
             <label className="text-[13px] font-medium">Stop buying when an account is this far below its highest value, %
               <input className="field mt-1.5 !w-28 block num" type="number" min="5" max="100" step="any" required value={limit} onChange={e => setLimit(e.target.value)} /></label>
@@ -65,7 +65,7 @@ export default function Settings() {
       <Card flush title="Accounts">
         <table className="table"><thead><tr><th>Account</th><th className="right">Started with</th><th className="right">Now</th><th>State</th></tr></thead>
           <tbody>{Object.values(books).map(b => (
-            <tr key={b.name}><td className="font-medium">{b.title}{b.practice && ' (practice)'}</td><td className="right">{money(b.start_cash, b.currency)}</td><td className="right">{money(b.value, b.currency)}</td>
+            <tr key={b.name}><td className="font-medium">{b.title}<div className="text-xs font-normal text-ink-3">{b.about}</div></td><td className="right">{money(b.start_cash, b.currency)}</td><td className="right">{money(b.value, b.currency)}</td>
               <td>{b.halted ? <button className="btn" onClick={() => act('POST', `/books/${b.name}/resume`)}>Buying stopped. Resume</button> : 'Active'}</td></tr>))}</tbody></table>
       </Card>
       <Card title="Connections">

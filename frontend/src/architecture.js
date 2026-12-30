@@ -85,8 +85,8 @@ export const PARTS = {
     tech: 'backtester.py, simulator.py',
   },
   daytrader: {
-    title: 'Day Trader', short: 'practice', sub: 'practice, every day', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
-    text: 'Follows the day-trader skill: finds the stocks with the most unusual volume, waits for a breakout, lets an LLM on Snowflake read the newest headlines, checks the risk, and closes everything the same day. It lost money in tests, so it only practises.',
+    title: 'Day Trader', short: 'every day', sub: 'every trading day', wide: [34, 560, 160, 70], tall: [8, 592, 112, 56],
+    text: 'Follows the day-trader skill: finds the stocks with the most unusual volume, waits for a breakout, lets an LLM on Snowflake read the newest headlines, checks the risk, and closes everything the same day. It lost money in tests.',
     tech: 'day_trader.py and the skill\'s own tools',
   },
   orders: {
@@ -96,7 +96,7 @@ export const PARTS = {
   },
   accounts: {
     title: '13 paper accounts', short: 'cash and holdings', sub: 'cash, holdings, trades', wide: [618, 560, 228, 70], tall: [148, 684, 164, 56],
-    text: 'Trend Investor and AI Investor are your total. The day trader and the ten accounts of the AI arena are practice. Everything is saved, so a restart carries on where it stopped.',
+    text: 'Trend Investor, AI Investor, Day Trader and the ten of the AI arena. All of them count towards the total. Everything is saved, so a restart carries on where it stopped.',
     tech: 'SQLite, data/trading.db',
   },
   web: {
@@ -164,7 +164,7 @@ export const FLOWS = [
   },
   {
     id: 'day', name: 'The Day Trader', parts: ['yahoo', 'alpaca', 'snowflake', 'live', 'daytrader', 'orders', 'accounts'],
-    intro: 'Runs from the opening in New York until five minutes before the close. It has its own practice account.',
+    intro: 'Runs from the opening in New York until five minutes before the close. It has its own account.',
     steps: [
       ['live', 'It scans the 300 most traded US stocks for unusual volume in the first 15 minutes.'],
       ['watch', 'It waits for a price to break out, and plans the stop and the target before it buys.'],

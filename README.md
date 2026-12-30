@@ -16,10 +16,10 @@ The dashboard needs a login. Its certificate comes from [Let's Encrypt](https://
 |---|---|---|
 | Trend Investor | €10,000 | **XNAS and SMH Trend** holds XNAS and SMH while each is above its 200-day average. **Strongest Markets** holds the 5 strongest of 18 euro funds: stocks, commodities, bonds. Half the money each |
 | AI Investor | $10,000 | The **AI Company Finder** picks the large US companies that sell into AI data centers |
-| AI arena, ten accounts | €10,000 each, practice | Three AI methods in three markets, next to the same trade without AI and next to buying and waiting |
-| Day Trader | $10,000, practice | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
+| AI arena, ten accounts | €10,000 each | Three AI methods in three markets, next to the same trade without AI and next to buying and waiting |
+| Day Trader | $10,000 | The [day-trader skill](https://github.com/Jakeschincariol/day-trader-skill) from scan to paper fill. It lost money in tests |
 
-Only Trend Investor and AI Investor count towards the total. The accounts opened on 23 and 24 December 2026, so they are too young to judge.
+All 13 accounts count towards the total. They opened on 23 and 24 December 2026, so they are too young to judge.
 
 **What it costs to run**
 
@@ -106,7 +106,7 @@ Everything that was tried, good and bad, is on the [results page](https://prince
 
 ## Screenshots
 
-The dashboard with the paper accounts of 25 December 2026. Select a picture to see it larger.
+The dashboard with the paper accounts of late December 2026. Select a picture to see it larger.
 
 <table>
   <tr>

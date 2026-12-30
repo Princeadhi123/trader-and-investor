@@ -3,8 +3,8 @@
 Every approach has its own book, so that each shows its own result:
     investor   euros     euro funds, held for months
     trader     dollars   US stocks, held for weeks to months
-    daytrade   dollars   opening-range breakouts, closed the same day. Practice: not part of the total
-    arena_...  euros     one per contestant of the AI arena (arena.py). Practice too
+    daytrade   dollars   opening-range breakouts, closed the same day
+    arena_...  euros     one per contestant of the AI arena (arena.py)
 
 Prices are always passed in the book's own currency. A euro book pays for changing money when it trades US stocks.
 """
@@ -35,15 +35,15 @@ class BookInfo:
     title: str
     currency: str
     start_cash: float
-    practice: bool = False
+    about: str
 
 
-MAIN = ("investor", "trader", "daytrade")
+MAIN = ("investor", "trader", "daytrade")                     # looked at every 20 seconds, the ten of the arena every two minutes
 BOOKS = {
-    "investor": BookInfo("investor", "Trend Investor", "EUR", config.INVESTOR_CASH_EUR),
-    "trader": BookInfo("trader", "AI Investor", "USD", config.TRADER_CASH_USD),
-    "daytrade": BookInfo("daytrade", "Day Trader", "USD", config.TRADER_CASH_USD, practice=True),
-    **{name: BookInfo(name, STRATEGIES[c.strategy].name, "EUR", arena.START_CASH, practice=True) for name, c in arena.ACCOUNTS.items()},
+    "investor": BookInfo("investor", "Trend Investor", "EUR", config.INVESTOR_CASH_EUR, "Funds that are rising, by plain rules"),
+    "trader": BookInfo("trader", "AI Investor", "USD", config.TRADER_CASH_USD, "US companies that sell to AI data centers, chosen by AI"),
+    "daytrade": BookInfo("daytrade", "Day Trader", "USD", config.TRADER_CASH_USD, "US stocks, bought and sold the same day"),
+    **{name: BookInfo(name, STRATEGIES[c.strategy].name, "EUR", arena.START_CASH, f"{arena.MARKETS[c.market]}: {arena.ROLES[c.role]}") for name, c in arena.ACCOUNTS.items()},
 }
 
 
@@ -245,8 +245,6 @@ class Book:
     def _log(self, symbol: str, side: str, quantity: float, price: float, fee: float, reason: str, time: Optional[str] = None) -> None:
         self.db.run("INSERT INTO orders (time, book, symbol, side, quantity, price, fee, reason) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                     time or now(), self.info.name, symbol, side, quantity, price, fee, reason)
-        if self.info.name not in MAIN:                        # ten accounts at once would bury the news of the others
-            return
         name, currency = display_name(symbol), self.info.currency
         text = (f"{self.info.title}: dividend of {quantity * price - fee:,.2f} {currency} from {name}" if side == "dividend"
                 else f"{self.info.title}: {'bought' if side == 'buy' else 'sold'} {quantity:g} {name} at {price:,.2f} {currency}")

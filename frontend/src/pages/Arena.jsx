@@ -4,7 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import { useApi } from '../api'
 import { Lines } from '../components/charts'
 import { Card, Change, day, Loading, money, moment, Notice, Page, Pnl, Tabs } from '../components/ui'
-import { Positions } from './Dashboard'
+import { Holdings } from '../components/holdings'
 
 // A method keeps its color in every chart of its market
 const COLOR = {
@@ -18,21 +18,6 @@ const Method = ({ row, roles }) => (
     <div><div className="font-medium">{row.name}</div><div className="text-xs text-ink-3">{roles[row.role] || row.role}{row.decides && row.role !== 'hold' && `, ${row.decides.toLowerCase()}`}</div></div>
   </div>
 )
-
-function Holdings({ account }) {
-  const { data, error } = useApi(`/books/${account}`)
-  if (!data) return <Positions error={error} />
-  const planned = data.positions.length ? [] : data.plan?.rows.filter(r => r.target > 0.01) || []
-  if (!planned.length) return <Positions book={data} />
-  return (
-    <div className="px-5 py-4">
-      <div className="text-xs font-medium text-ink-2">Will be bought at the next opening</div>
-      <ul className="mt-2 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-1 text-[13px]">
-        {planned.map(r => <li key={r.symbol} className="flex justify-between gap-2"><span className="truncate" title={r.name}>{r.name}</span><span className="num text-ink-3">{(r.target * 100).toFixed(1)}%</span></li>)}
-      </ul>
-    </div>
-  )
-}
 
 function LiveMarket({ market, roles, start }) {
   const [open, setOpen] = useState('')
@@ -107,7 +92,7 @@ export default function Arena() {
       {data.models_old && <Notice>The AI Stock Ranker or the Trend Encoder has not been trained for this year. Run python -m research.yearly in the backend folder.</Notice>}
       {data.markets.map(m => view === 'live' ? <LiveMarket key={m.key} market={m} roles={data.roles} start={data.start_cash} /> : <TestedMarket key={m.key} market={m} roles={data.roles} />)}
       <p className="text-xs text-ink-3">{view === 'live'
-        ? `Running since ${moment(since)}. None of this counts towards your total. A few weeks of results are mostly luck; judge the methods over months.`
+        ? `Running since ${moment(since)}. They count towards the total on the Dashboard like every other account. A few weeks of results are mostly luck; judge the methods over months.`
         : `Calculated ${data.tested_on ? `on ${day(data.tested_on)}` : ''} with the same code, costs and order sizes as the live accounts, in euros. A Sharpe ratio is growth for each unit of ups and downs: above 1 is good. t says how sure a difference is: between -2 and 2 it can be chance. The past is no promise.`}</p>
     </Page>
   )

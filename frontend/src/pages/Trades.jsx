@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useApi } from '../api'
 import { Card, Empty, Loading, moment, money, number, Page, Pnl, Result, Tabs, whySold } from '../components/ui'
-
-const ACCOUNTS = [['all', 'All'], ['investor', 'Trend Investor'], ['trader', 'AI Investor'], ['daytrade', 'Day Trader'], ['arena', 'AI arena']]
 
 // The arena's accounts are named after their method, so they say where they belong
 const Account = ({ row }) => <>{row.account}{row.book.startsWith('arena_') && <div className="text-xs font-normal text-ink-3">AI arena</div>}</>
@@ -52,14 +50,15 @@ function Orders({ rows }) {
 
 export default function Trades() {
   const [view, setView] = useState('closed')
-  const [book, setBook] = useState('all')
+  const [query, setQuery] = useSearchParams(), book = query.get('account') || 'all'
+  const { data: status } = useApi('/status')
   const { data, error } = useApi(`/trades?account=${book}`)
   const rows = data?.[view]
   return (
-    <Page title="Trades" error={data && error} subtitle={<>A trade is finished when it has been sold. What an account still holds, and its profit so far, is on the page {book === 'daytrade' ? <Link className="underline" to="/day-trader">Day Trader</Link>
-      : <>{book !== 'arena' && <Link className="underline" to="/">Dashboard</Link>}{book === 'all' && ' or '}{['all', 'arena'].includes(book) && <Link className="underline" to="/arena">AI arena</Link>}</>}.</>}
+    <Page title="Trades" error={data && error} subtitle={<>A trade is finished when it has been sold. What an account still holds, and its profit so far, is on the <Link className="underline" to="/">Dashboard</Link>.</>}
       actions={<><Tabs label="Kind" value={view} options={[['closed', 'Finished trades'], ['orders', 'All orders']]} onChange={setView} />
-        <Tabs label="Account" value={book} options={ACCOUNTS} onChange={setBook} /></>}>
+        <select aria-label="Account" className="field !w-auto" value={book} onChange={e => setQuery(e.target.value === 'all' ? {} : { account: e.target.value }, { replace: true })}>
+          <option value="all">All accounts</option>{Object.values(status?.books || {}).map(b => <option key={b.name} value={b.name}>{b.title}</option>)}<option value="arena">Only the AI arena</option></select></>}>
       {!data ? <Loading error={error} /> : <>
         {view === 'closed' && data.results.length > 0 && <Results rows={data.results} />}
         <Card flush>

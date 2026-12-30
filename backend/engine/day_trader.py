@@ -1,4 +1,4 @@
-"""The Day Trader skill, run end to end on a practice book.
+"""The Day Trader skill, run end to end on a paper account.
 
     scanner       rank the 300 most traded US stocks at 9:45 New York time by relative volume, keep 20
     entry         wait for the first 5-minute bar that closes above the 15-minute opening range
@@ -9,7 +9,7 @@
     risk          PASS or BLOCK; only a PASS is filled, on paper
 
 Each step is the skill's own code (backend/skill). In the test on the last 43 trading days this strategy
-LOST money (research/README.md), so its book is practice: it never counts towards your total.
+LOST money (research/README.md), so do not expect a profit from it.
 """
 import datetime as dt
 import json

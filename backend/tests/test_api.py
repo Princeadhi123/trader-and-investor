@@ -40,7 +40,7 @@ def test_a_plan_is_traded_once_and_shown(client, db):
     assert book["positions"][0]["symbol"] == "XNAS.DE" and book["plan"]["done"] == ["XNAS.DE"]
     assert db.row("SELECT strategy FROM positions")["strategy"] == "XNAS and SMH Trend"
     status = client.get("/api/status").json()
-    assert status["total"] == pytest.approx(status["books"]["investor"]["value"] + 10_000 / 1.25)      # practice is left out
+    assert status["together"]["value"] == pytest.approx(status["books"]["investor"]["value"] + 10 * 10_000 + 2 * 10_000 / 1.25)
 
 
 def test_a_newer_plan_is_not_marked_as_done(client, db):
@@ -99,7 +99,7 @@ def test_the_arena_page(client, db):
     row = next(r for m in body["markets"] for r in m["rows"] if r["account"] == "arena_trend_rule")
     assert row["positions"] == 1 and row["role"] == "rule" and 9_990 < row["value"] < 10_000 and row["line"]
     assert client.get("/api/books/arena_trend_rule").json()["positions"][0]["symbol"] == "XNAS.DE"
-    assert client.get("/api/trades").json()["orders"] == []                          # practice stays apart
+    assert client.get("/api/trades").json()["orders"][0]["account"] == "Trend Rule"
     assert [o["account"] for o in client.get("/api/trades?account=arena").json()["orders"]] == ["Trend Rule"]
     db.set("plan:arena_trend_rule", {**client.engine.planner.current("arena_trend_rule"), "signals": {"trend_rule": [{"symbol": "XNAS.DE", "in_trend": True}]}})
     shown = {s["key"]: s for s in client.get("/api/strategies").json()["strategies"]}
@@ -143,7 +143,7 @@ def test_every_account_shows_its_own_newest_trades(client, db):
     for book in ("investor", *["trader"] * 5):
         db.run("INSERT INTO orders (time, book, symbol, side, quantity, price, fee, reason) VALUES ('2026-12-01', ?, 'AAPL', 'buy', 1, 1, 0, 'test')", book)
     count = lambda account: len(client.get(f"/api/trades?limit=3&account={account}").json()["orders"])
-    assert [count(a) for a in ("main", "trader", "investor", "daytrade", "arena")] == [3, 3, 1, 0, 0]
+    assert [count(a) for a in ("all", "trader", "investor", "daytrade", "arena", "arena_trend_rule")] == [3, 3, 1, 0, 0, 0]
 
 
 def test_old_events_show_the_new_name_of_the_account(client, db):
@@ -269,7 +269,7 @@ def test_a_finished_trade_shows_its_profit_or_loss_everywhere(client, db):
     practice.sell("IBM", 120.0, "test")
     everything = client.get("/api/trades?account=all").json()
     assert [r["book"] for r in everything["results"]] == ["daytrade", "arena_stock_ranker"] and len(everything["closed"]) == 3
-    assert everything["orders"][0]["pnl"] > 190 and len(client.get("/api/trades?account=main").json()["closed"]) == 2
+    assert everything["orders"][0]["pnl"] > 190 and len(client.get("/api/trades?account=arena_stock_ranker").json()["closed"]) == 1
 
 
 def test_shares_a_split_added_do_not_show_the_result_twice(client, db):
@@ -279,3 +279,33 @@ def test_shares_a_split_added_do_not_show_the_result_twice(client, db):
     sale = db.row("SELECT * FROM trades")
     book._log("IBM", "sell", 10, sale["exit_price"], 0.0, "split 2 for 1, listed after the sale", sale["closed_at"])
     assert [o["pnl"] for o in client.get("/api/trades?account=trader").json()["orders"]] == [None, sale["pnl"], None]
+
+
+def test_the_overview_adds_up(client, db):
+    start = 11 * 10_000 + 2 * 10_000 / 1.25
+    db.run("INSERT INTO equity VALUES ('total', '2026-01-01T00:00:00+00:00', ?)", start)
+    db.run("INSERT INTO equity VALUES ('daytrade', '2026-01-01T00:00:00+00:00', 9900)")
+    client.engine.tick()                                                                # reads the prices
+    client.engine.books["daytrade"].buy("SPY", 0, 690.0, "test", quantity=5)
+    client.engine.books["arena_trend_rule"].buy("XNAS.DE", 0, 50.0, "test", quantity=20)
+    client.engine.books["arena_trend_rule"].sell("XNAS.DE", 55.0, "test", quantity=10)
+    status = client.get("/api/status").json()
+    books, together = status["books"], status["together"]
+    assert len(books) == 13
+    for b in books.values():
+        assert b["pnl"] == pytest.approx(b["held_pnl"] + b["closed_pnl"])
+    assert books["daytrade"]["today"] == pytest.approx(books["daytrade"]["value"] - 9900) and books["daytrade"]["holds"] == 1
+    assert (books["arena_trend_rule"]["trades"], books["arena_trend_rule"]["won"], together["trades"], together["won"], together["holds"]) == (1, 1, 1, 1, 2)
+    assert together["pnl"] == pytest.approx(together["value"] - start) == pytest.approx(together["held_pnl"] + together["closed_pnl"])
+
+
+def test_old_totals_are_worked_out_again_with_every_account(db):
+    db.run("DELETE FROM store")
+    for book, time, value in (("total", "2026-12-23T16:00:00", 18_000), ("investor", "2026-12-23T16:00:00", 10_000),                       # no price of the trader yet
+                              ("total", "2026-12-24T16:00:00", 18_500), ("investor", "2026-12-24T16:00:00", 10_100), ("trader", "2026-12-24T16:00:00", 10_500),
+                              ("daytrade", "2026-12-24T15:00:00", 10_250), ("arena_trend_rule", "2026-12-24T15:59:00", 10_040)):
+        db.run("INSERT INTO equity VALUES (?, ?, ?)", book, time, value)
+    for _ in range(2):                                                                  # only once
+        TradingEngine(db)
+        assert [r["value"] for r in db.rows("SELECT value FROM equity WHERE book = 'total' ORDER BY time")] == pytest.approx(
+            [11 * 10_000 + 20_000 / 1.25, 10_100 + 10_040 + 9 * 10_000 + 20_750 / 1.25])

@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
 from engine import alpaca, arena, backtester, config, costs, llm_client, market_data, universe
-from engine.book import BOOKS, MAIN
+from engine.book import BOOKS
 from engine.db import now
 from engine.instruments import CORE, FUND_BY_SYMBOL, FX_SYMBOL, display_name
 from engine.planner import SHADOW
@@ -43,16 +43,9 @@ def notices() -> list[str]:
 @router.get("/status")
 def status(request: Request):
     engine = engine_of(request)
-    values = {n: engine.books[n].value(engine.prices(n)) for n in MAIN}
-    start = engine.books["investor"].info.start_cash
-    rate = engine.dollars_per_euro()
-    first = engine.db.row("SELECT value FROM equity WHERE book = 'total' ORDER BY time LIMIT 1")
-    total = engine.total(values)
-    begun = first["value"] if first else (start + engine.books["trader"].info.start_cash / rate if rate else None)
     return {"version": engine.version, "settings": engine.settings, "last_tick": engine.last_tick, "error": engine.error,
-            "plan_errors": engine.planner.errors, "busy": engine.busy(), "markets": engine.markets(), "total": total,
-            "total_start": begun, "dollars_per_euro": rate, "snowflake": llm_client.is_configured(), "backup_prices": alpaca.state(), "notices": notices(),
-            "books": {n: {k: v for k, v in engine.book_view(n).items() if k != "positions"} for n in MAIN},
+            "plan_errors": engine.planner.errors, "busy": engine.busy(), "markets": engine.markets(), **engine.overview(),
+            "dollars_per_euro": engine.dollars_per_euro(), "snowflake": llm_client.is_configured(), "backup_prices": alpaca.state(), "notices": notices(),
             "day_trader_phase": engine.day_trader.phase, "paper": True}
 
 
@@ -87,9 +80,9 @@ SOLD = """SELECT o.*, t.pnl, t.pnl_pct FROM orders o LEFT JOIN trades t ON o.sid
 
 
 @router.get("/trades")
-def trades(request: Request, limit: int = 300, account: Literal[("all", "main", "arena", *MAIN)] = "main"):
+def trades(request: Request, limit: int = 300, account: Literal[("all", "arena", *BOOKS)] = "all"):
     """The newest ones of an account, or of a group of them."""
-    db, books = engine_of(request).db, {"all": (*MAIN, *arena.ACCOUNTS), "main": MAIN, "arena": tuple(arena.ACCOUNTS)}.get(account, (account,))
+    db, books = engine_of(request).db, {"all": tuple(BOOKS), "arena": tuple(arena.ACCOUNTS)}.get(account, (account,))
     limit, which = min(max(limit, 1), 2000), ", ".join("?" * len(books))
     closed = db.rows(f"SELECT * FROM trades WHERE book IN ({which}) ORDER BY id DESC LIMIT ?", *books, limit)
     orders = db.rows(f"{SOLD} WHERE o.book IN ({which}) ORDER BY o.id DESC LIMIT ?", *books, limit)
@@ -112,8 +105,7 @@ def events(request: Request, limit: int = 60):
     db = engine_of(request).db
     rows = db.rows("SELECT * FROM events ORDER BY id DESC LIMIT ?", min(max(limit, 1), 500))
     sales = {}
-    for t in db.rows(f"SELECT book, symbol, quantity, exit_price, pnl FROM trades WHERE book IN ({', '.join('?' * len(MAIN))}) AND closed_at >= ?",
-                     *MAIN, min((r["time"] for r in rows), default="")[:10]):
+    for t in db.rows("SELECT book, symbol, quantity, exit_price, pnl FROM trades WHERE closed_at >= ?", min((r["time"] for r in rows), default="")[:10]):
         info = BOOKS[t["book"]]
         sales[f"{info.title}: sold {t['quantity']:g} {display_name(t['symbol'])} at {t['exit_price']:,.2f} {info.currency}"] = t["pnl"], info.currency
     for row in rows:
@@ -222,7 +214,7 @@ def strategies(request: Request):
             continue
         name, account = book_of(key), f"arena_{key}"
         plan = engine.planner.current(name) or {}
-        if key not in plan.get("parts", {}) and account in arena.ACCOUNTS:      # without a share of your money: from its practice account
+        if key not in plan.get("parts", {}) and account in arena.ACCOUNTS:      # without a share of your money: from its account in the arena
             plan = engine.planner.current(account) or {}
         rows = [{**r, "name": display_name(r["symbol"]), "target": plan["parts"][key].get(r["symbol"], 0.0)}
                 for r in plan.get("signals", {}).get(key, [])]

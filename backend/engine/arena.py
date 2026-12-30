@@ -6,7 +6,6 @@
 
 Each contestant has a paper account of its own with 10,000 euros. They all trade by the same clock, costs and minimum
 orders, so a difference between them comes from the method. In every market one account just buys and waits.
-None of it counts towards your total.
 """
 from dataclasses import dataclass
 

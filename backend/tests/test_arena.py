@@ -36,7 +36,7 @@ def test_every_contestant_starts_equal_and_has_a_twin_without_ai():
         assert "ai" in roles and "rule" in roles and roles.count("hold") == 1
     for name, c in arena.ACCOUNTS.items():
         info = BOOKS[name]
-        assert (info.currency, info.start_cash, info.practice) == ("EUR", 10_000, True) and name not in MAIN
+        assert (info.currency, info.start_cash) == ("EUR", 10_000) and name not in MAIN
         assert STRATEGIES[c.strategy].uses_ai == (c.role == "ai")
 
 
@@ -68,11 +68,11 @@ def test_nothing_american_is_traded_while_the_rate_is_unknown(engine, db):
     assert engine.planner.current("arena_stock_ranker")["done"] == []                     # tried again later
 
 
-def test_the_arena_leaves_the_real_accounts_and_the_news_alone(engine, db):
+def test_the_arena_counts_like_every_other_account(engine, db):
     db.set("plan:arena_trend_rule", plan("trend_rule", {"XNAS.DE": 0.5}))
     engine.tick()
-    assert db.rows("SELECT * FROM orders WHERE book = 'arena_trend_rule'") and not db.rows("SELECT * FROM events WHERE kind = 'trade'")
-    assert engine.total({n: engine.books[n].value(engine.prices(n)) for n in MAIN}) == pytest.approx(10_000 + 10_000 / RATE)
+    assert db.rows("SELECT * FROM orders WHERE book = 'arena_trend_rule'") and len(db.rows("SELECT * FROM events WHERE kind = 'trade'")) == 1
+    assert engine.total({n: engine.books[n].value(engine.prices(n)) for n in BOOKS}) == pytest.approx(11 * 10_000 + 2 * 10_000 / RATE, abs=15)
     names = {r["book"] for r in db.rows("SELECT DISTINCT book FROM equity")}
     assert names == {*MAIN, "total", *arena.ACCOUNTS}
 
@@ -83,7 +83,7 @@ def test_a_big_loss_does_not_stop_a_contestant(engine, db):
     for price in (50, 40, 32, 25, 20, 16, 13, 10, 8, 6):
         old = engine.known["XNAS.DE"]
         engine.known["XNAS.DE"] = replace(old, price=price, time=old.time + pd.Timedelta(seconds=1), volume=1000)
-        engine._arena_done = engine._arena_recorded = 0.0
+        engine._arena_done = engine._recorded = 0.0
         engine.tick()
     assert engine.book_view("arena_trend_rule")["pnl_pct"] < -70 and not engine.books["arena_trend_rule"].account["halted"]
 

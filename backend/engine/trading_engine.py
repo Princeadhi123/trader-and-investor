@@ -8,6 +8,7 @@ What fails is shown on the dashboard until it works again, and never stops the o
 import asyncio
 import logging
 import time
+from datetime import datetime, timezone
 from typing import Optional
 
 import pandas as pd
@@ -25,8 +26,7 @@ from engine.strategies import STRATEGIES
 logger = logging.getLogger(__name__)
 
 TICK_SECONDS = 20
-RECORD_SECONDS = 300
-ARENA_SECONDS, ARENA_RECORD_SECONDS = 120, 1800
+RECORD_SECONDS, ARENA_SECONDS = 300, 120
 SOON = pd.Timedelta(days=7)                               # a holding with a newer price than this will trade again; Easter takes 5 days
 RATE_AGE = pd.Timedelta(days=4)                           # currencies are traded from Sunday evening to Friday evening
 GONE = pd.Timedelta(days=14)                              # one without a new price for so long was taken over or delisted,
@@ -45,11 +45,12 @@ class TradingEngine:
         self.last_tick: Optional[str] = None
         self.orders_from = pd.Timestamp.now(tz="UTC")      # no order was given before
         self.errors: dict[str, str] = {}                  # what does not work at the moment
-        self._recorded = self._arena_done = self._arena_recorded = 0.0
+        self._recorded = self._arena_done = 0.0
         self._silent: dict[str, set[str]] = {}            # symbol -> the hours in which Yahoo had prices, but no new one of it
         self._tidied = ""
         self._loop_task: Optional[asyncio.Task] = None
         self._jobs: dict[str, asyncio.Task] = {}
+        self._count_every_account()
 
     # ── Settings ─────────────────────────────────────────────────────────────
     @property
@@ -154,14 +155,16 @@ class TradingEngine:
             try:
                 self._arena_tick()
                 self._works("AI arena")
-            except Exception as exc:                          # your own accounts go on
+            except Exception as exc:                          # the other accounts go on
                 self._failed("AI arena", exc)
             self._arena_done = time.monotonic()
         if time.monotonic() - self._recorded > RECORD_SECONDS or not self._recorded:
             stamp = now()
+            if self.settings["arena"]:                        # they are never stopped after a loss: that would compare the brake, not the methods
+                values |= {n: self.books[n].mark(self.prices(n), 100) for n in arena.ACCOUNTS if self._priced(n)}
             for name, value in values.items():
                 self.db.run("INSERT OR REPLACE INTO equity VALUES (?, ?, ?)", name, stamp, value)
-            total = self.total(values)
+            total = self.total({**{n: self.books[n].value(self.prices(n)) for n in BOOKS if not self.books[n].unpriced(self.prices(n))}, **values})
             if total is not None:
                 self.db.run("INSERT OR REPLACE INTO equity VALUES ('total', ?, ?)", stamp, total)
             self.latest.store()
@@ -233,17 +236,10 @@ class TradingEngine:
                 self.books[name].sell(symbol, prices[symbol], "delisted")
 
     def _arena_tick(self) -> None:
-        """The side-by-side accounts. They follow the same rules but are never stopped after a loss, because that
-        would compare the brake instead of the methods."""
+        """The side-by-side accounts. They follow the same rules."""
         usable = self._read_quotes({MARKET, FX_SYMBOL}, arena.ACCOUNTS)
         if self.settings["running"]:
             self._trade(arena.ACCOUNTS, usable)
-        if time.monotonic() - self._arena_recorded > ARENA_RECORD_SECONDS or not self._arena_recorded:
-            stamp = now()
-            for name in arena.ACCOUNTS:
-                if self._priced(name):
-                    self.db.run("INSERT OR REPLACE INTO equity VALUES (?, ?, ?)", name, stamp, self.books[name].mark(self.prices(name), 100))
-            self._arena_recorded = time.monotonic()
 
     @staticmethod
     def _reasons(plan: dict) -> dict[str, str]:
@@ -269,9 +265,47 @@ class TradingEngine:
         return self.latest.dollars_per_euro()
 
     def total(self, values: dict[str, float]) -> Optional[float]:
-        """Investor and trader together, in euros. The practice book does not count."""
+        """All accounts together, in euros."""
         rate = self.dollars_per_euro()
-        return values["investor"] + values["trader"] / rate if rate and {"investor", "trader"} <= values.keys() else None
+        return sum(values[n] / (rate if info.currency == "USD" else 1) for n, info in BOOKS.items()) if rate and BOOKS.keys() <= values.keys() else None
+
+    def _count_every_account(self) -> None:
+        """Until 30 December 2026 the total was only Trend Investor and AI Investor. Its saved values are worked out again with all
+        accounts, at the euro rate they were made with. One that was not open yet counts with the money it started with."""
+        if self.db.get("total_of") == "all":
+            return
+        with self.db.transaction():
+            rows = pd.DataFrame(self.db.rows("SELECT * FROM equity"), columns=["book", "time", "value"])
+            table = rows.pivot(index="time", columns="book", values="value").sort_index()
+            if {"total", "investor", "trader"} <= set(table):
+                rate = (table["trader"] / (table["total"] - table["investor"])).ffill().bfill()
+                known = table.reindex(columns=list(BOOKS)).ffill().fillna({n: i.start_cash for n, i in BOOKS.items()})
+                total = sum(known[n] / (rate if i.currency == "USD" else 1) for n, i in BOOKS.items())[table["total"].notna()].dropna()
+                for time_, value in total.items():
+                    self.db.run("UPDATE equity SET value = ? WHERE book = 'total' AND time = ?", float(value), time_)
+            self.db.set("total_of", "all")
+
+    def overview(self) -> dict:
+        """The state of every account in numbers, and all of them together in euros."""
+        midnight = datetime.now().replace(hour=0, minute=0, second=0).astimezone(timezone.utc).isoformat(timespec="seconds")
+        before = lambda name: (self.db.row("SELECT value FROM equity WHERE book = ? AND time < ? ORDER BY time DESC LIMIT 1", name, midnight) or {}).get("value")
+        sold = {r["book"]: r for r in self.db.rows("SELECT book, COUNT(*) AS trades, SUM(pnl > 0) AS won, SUM(pnl) AS pnl FROM trades GROUP BY book")}
+        rate, books = self.dollars_per_euro(), {}
+        for name in BOOKS:
+            view = self.book_view(name)
+            held, done, value = view.pop("positions"), sold.get(name, {}), view["value"]
+            morning = before(name) or view["start_cash"]
+            books[name] = {**view, "holds": len(held), "held_pnl": sum(p["pnl"] for p in held), "today": value - morning, "today_pct": (value / morning - 1) * 100,
+                           "trades": done.get("trades", 0), "won": done.get("won", 0), "closed_pnl": done.get("pnl", 0.0)}
+        euros = lambda key: sum(b[key] / (rate if b["currency"] == "USD" else 1) for b in books.values()) if rate else None
+        together = {key: euros(key) for key in ("value", "cash", "held_pnl", "closed_pnl")}
+        together |= {key: sum(b[key] for b in books.values()) for key in ("holds", "trades", "won")}
+        first = self.db.row("SELECT value FROM equity WHERE book = 'total' ORDER BY time LIMIT 1")
+        start, morning = first["value"] if first else euros("start_cash"), before("total")
+        gain = lambda since: (together["value"] - since, (together["value"] / since - 1) * 100) if rate and since else (None, None)
+        together["pnl"], together["pnl_pct"] = gain(start)
+        together["today"], together["today_pct"] = gain(morning or start)
+        return {"books": books, "together": together}
 
     def book_view(self, name: str) -> dict:
         book, prices = self.books[name], self.prices(name)
@@ -288,7 +322,7 @@ class TradingEngine:
         value_all = book.value(prices)
         for row in rows:
             row["weight"] = row["value"] / value_all
-        return {"name": name, "title": info.title, "currency": info.currency, "practice": info.practice, "value": value_all,
+        return {"name": name, "title": info.title, "currency": info.currency, "about": info.about, "value": value_all,
                 "cash": account["cash"], "start_cash": account["start_cash"], "pnl": value_all - account["start_cash"],
                 "pnl_pct": (value_all / account["start_cash"] - 1) * 100, "halted": bool(account["halted"]),
                 "opened_at": account["opened_at"], "positions": sorted(rows, key=lambda r: -r["value"])}

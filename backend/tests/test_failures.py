@@ -60,7 +60,7 @@ class World:
             self.quotes[symbol] = q if self.closed else replace(q, time=self.at)
 
     def step(self):
-        self.engine._arena_done = self.engine._recorded = self.engine._arena_recorded = 0.0
+        self.engine._arena_done = self.engine._recorded = 0.0
         self.engine.tick()
 
     def view(self, book="investor"):
